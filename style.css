@@ -146,6 +146,7 @@ details.match[open] > summary .row { border-bottom: 0; padding-left: 12px; paddi
 .detail li .ev { font-size: 0.8rem; color: var(--navy-2); text-align: right; }
 .detail .meta { font-size: 0.8rem; color: var(--navy-2); margin: 0 0 16px; }
 .detail .compare { margin-top: 20px; }
+.goal { width: 10px; height: 10px; image-rendering: pixelated; vertical-align: 0; margin-left: 3px; }
 .card { display: inline-block; width: 8px; height: 11px; border-radius: 1px; vertical-align: -1px; margin-left: 3px; }
 .card.y { background: #e8b100; } .card.r { background: #c23b2e; }
 

@@ -9,6 +9,7 @@ const fmt1 = new Intl.NumberFormat("sv-SE", { minimumFractionDigits: 1, maximumF
 const compact = new Intl.NumberFormat("sv-SE", { notation: "compact", maximumFractionDigits: 1 });
 const RES_TEXT = { V: "Vinst", O: "Oavgjort", F: "Förlust", K: "Kommande" };
 const VIEWS = ["oversikt", "matcher", "spelare"];
+const GOAL = '<img class="goal" src="assets/goal.png" alt="mål" width="10" height="10">';
 
 let data = null;
 const state = { view: "oversikt", cat: "all", sort: { key: "apps", dir: -1 }, open: null };
@@ -211,7 +212,7 @@ function matchDetail(m) {
   const ps = m.stats?.players ?? {};
   const side = (t) => `<div><h4><span>${t.id === tid ? NAME() : esc(t.name)}</span><span class="num">${t.goals}</span></h4><ul>${t.players.map((p) => {
     const bits = [];
-    if (p.goals) bits.push("●".repeat(p.goals));
+    if (p.goals) bits.push(GOAL.repeat(p.goals));
     if (p.own) bits.push("självmål");
     if (ps[p.id]?.assists) bits.push(`${ps[p.id].assists} assist`);
     if (p.yellow) bits.push('<span class="card y" title="Gult kort"></span>');
@@ -223,7 +224,7 @@ function matchDetail(m) {
   const [a, b] = [...m.info.teams].sort((x) => (x.id === tid ? -1 : 1));
   const st = m.stats?.teams;
   return `<div class="detail">
-    <p class="meta">${comp(m)} · ${longDay(m.date)}${m.info.spectators ? ` · ${fmt.format(m.info.spectators)} åskådare` : ""} · ● mål ·
+    <p class="meta">${comp(m)} · ${longDay(m.date)}${m.info.spectators ? ` · ${fmt.format(m.info.spectators)} åskådare` : ""} · ${GOAL} mål ·
       <a href="https://www.managerzone.com/?p=match&amp;sub=result&amp;mid=${m.id}" target="_blank" rel="noopener">Öppna i ManagerZone</a></p>
     <div class="lineups">${side(a)}${side(b)}</div>
     ${st ? compare(st[a.id] ?? {}, st[b.id] ?? {}, NAME(), esc(b.name)) : ""}
