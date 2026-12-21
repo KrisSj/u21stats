@@ -21,9 +21,8 @@ Designen går i klubbens färger: marinblått `#1f2f4a`, vitt och krämbeige `#f
 1. **Slå på GitHub Pages:** Settings → Pages → *Deploy from a branch*. Välj grenen och mappen `/ (root)`.
 2. **Ge flödet rätt att pusha:** Settings → Actions → General → *Workflow permissions* → *Read and write*.
 3. **Hämta data:** Actions → *Uppdatera U21-data* → *Run workflow*.
-4. **När nästa säsong börjar:**
-   - sätt `season_start` i `config.json` till säsongens första dag, t.ex. `"2027-02-01"`, så visas bara den säsongens matcher;
-   - slå på automatisk hämtning varannan timme genom att ta bort `#` framför `schedule` i `.github/workflows/update.yml`.
+4. **Ny säsong:** sätt `season_start` i `config.json` till säsongens första dag, så visas bara den säsongens matcher.
+   Flödet hämtar automatiskt varannan timme (`schedule` i `.github/workflows/update.yml`).
 
 ## Inställningar (`config.json`)
 - `sport_id` (1 = fotboll), `team_id`, `username`
