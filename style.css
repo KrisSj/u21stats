@@ -32,7 +32,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 /* Tidningshuvud */
-.mast { display: flex; align-items: center; gap: 14px; padding: 22px 0 16px; border-bottom: 2px solid var(--navy); }
+.mast { display: flex; position: relative; align-items: center; gap: 14px; padding: 22px 0 16px; border-bottom: 2px solid var(--navy); }
+/* Berg under lagnamnet, i två nyanser som i emblemet */
+.mast .ridge { position: absolute; left: 60px; bottom: 0; width: 72px; height: 20px; pointer-events: none; }
 .mast .home { display: flex; align-items: center; gap: 14px; color: inherit; text-decoration: none; }
 .mast img { width: 46px; height: 46px; }
 .mast .name { font: 700 1.5rem/1.1 var(--serif); letter-spacing: -0.01em; margin: 0; }
@@ -195,6 +197,7 @@ table.players { width: 100%; border-collapse: collapse; margin-top: 8px; }
   .page { padding: 0 20px; }
   .mast { flex-wrap: wrap; gap: 10px 12px; padding-top: 16px; }
   .mast img { width: 38px; height: 38px; }
+  .mast .ridge { display: none; }
   .mast .name { font-size: 1.3rem; }
   .views { margin-left: 0; width: 100%; gap: 22px; }
   .hero { margin-top: 24px; padding: 28px 0; }
