@@ -129,7 +129,7 @@ function overview() {
   const spect = last.info?.spectators ? ` · ${fmt.format(last.info.spectators)} åskådare` : "";
 
   return `
-  <section class="hero"><div class="hc out" aria-hidden="true"><img src="assets/logo.png" alt=""></div><div class="hc in" aria-hidden="true"><img src="assets/logo.png" alt=""></div><div class="page grid">
+  <section class="hero"><div class="hc in" aria-hidden="true"><img src="assets/logo.png" alt=""></div><div class="page grid">
     <div class="kicker">${res(last.result)}<span><b>Senaste match</b> · ${comp(last)} · ${longDay(last.date)}${spect}</span></div>
     <div class="score num" aria-label="Resultat ${hg}–${ag}">${hg}–${ag}</div>
     <div class="teams">
@@ -179,7 +179,7 @@ function beforeSeason(upcoming) {
     ? `Första matchen: <strong>${esc(next.opponent)}</strong>, ${next.home ? "hemma" : "borta"} ${longDay(next.date)}.`
     : "Resultat, form och skytteliga visas här när den första U21-matchen är spelad.";
   return `
-  <section class="hero pre"><div class="hc out" aria-hidden="true"><img src="assets/logo.png" alt=""></div><div class="hc in" aria-hidden="true"><img src="assets/logo.png" alt=""></div><div class="page grid">
+  <section class="hero pre"><div class="hc in" aria-hidden="true"><img src="assets/logo.png" alt=""></div><div class="page grid">
     <div class="kicker"><span><b>${start ? "U21-säsongen börjar" : "U21-säsongen"}</b>${state.cat === "all" ? "" : ` · ${state.cat === "serie" ? "U21-serien" : "U21-cuper"}`}</span></div>
     <div class="score date">${title}</div>
     <div class="teams"><p class="lead">${lead}</p></div>
