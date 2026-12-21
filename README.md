@@ -34,6 +34,7 @@ för rubriker och resultat och IBM Plex Sans för text och siffror. Typsnitten l
 - `cup_pattern`: reguljärt uttryck som cupens namn ska matcha för att räknas som U21-cup (`\bU21\b`)
 - `cup_exclude_types`: matchtyper som aldrig tas med (`u21_world_league`)
 - `season_start`: datum. Matcher före datumet visas inte. Lämna tomt för att visa allt i arkivet.
+  *Just nu (tillfälligt):* `2026-12-16`, så att de två senaste seriematcherna syns medan designen tas fram. Ändras till `2026-12-29` innan den nya säsongen börjar.
 
 ## Så hämtas datan
 | Skript | Källa hos ManagerZone | Sparar |
