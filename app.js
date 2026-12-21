@@ -145,9 +145,9 @@ function overview() {
     </section>
     <section class="lower grid">
       <div class="col main">
-        <h2>Senaste matcherna</h2>${P.slice(-8).reverse().map(row).join("")}
+        <h2>Senaste matcherna</h2>${P.slice(-8).reverse().map((m) => row(m)).join("")}
         <p><a href="#matcher">Alla matcher med laguppställningar</a></p>
-        ${upcoming.length ? `<h2>Kommande</h2>${upcoming.slice(0, 5).map(row).join("")}` : ""}
+        ${upcoming.length ? `<h2>Kommande</h2>${upcoming.slice(0, 5).map((m) => row(m)).join("")}` : ""}
         ${s.withStats ? `<h2>Matchstatistik, snitt per match</h2><p class="muted">Bygger på ${s.withStats} av ${s.played} matcher.</p>
           ${compare(avg(s.sums, s.withStats), avg(s.opp, s.withStats), name, "Motståndare", (v) => fmt1.format(v))}` : ""}
       </div>
@@ -188,7 +188,7 @@ function beforeSeason(upcoming) {
     <section class="lower grid">
       <div class="col main">
         <h2>Kommande matcher</h2>
-        ${upcoming.length ? upcoming.slice(0, 8).map(row).join("") : `<p class="empty">Inga kommande U21-matcher hittades än.</p>`}
+        ${upcoming.length ? upcoming.slice(0, 8).map((m) => row(m)).join("") : `<p class="empty">Inga kommande U21-matcher hittades än.</p>`}
       </div>
       <aside class="col side">
         <h3>Truppen</h3>
