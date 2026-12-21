@@ -34,7 +34,7 @@ för rubriker och resultat och IBM Plex Sans för text och siffror. Typsnitten l
 - `cup_pattern`: reguljärt uttryck som cupens namn ska matcha för att räknas som U21-cup (`\bU21\b`)
 - `cup_exclude_types`: matchtyper som aldrig tas med (`u21_world_league`)
 - `season_start`: datum. Matcher före datumet visas inte. Lämna tomt för att visa allt i arkivet.
-  *Just nu (tillfälligt):* `2026-12-16`, så att de två senaste seriematcherna syns medan designen tas fram. Ändras till `2026-12-29` innan den nya säsongen börjar.
+  *Just nu (tillfälligt):* `2026-12-09`, så att alla sex U21-matcher som finns i arkivet syns medan designen tas fram. Ändras till `2026-12-29` innan den nya säsongen börjar.
 
 ## Så hämtas datan
 | Skript | Källa hos ManagerZone | Sparar |
@@ -42,6 +42,7 @@ för rubriker och resultat och IBM Plex Sans för text och siffror. Typsnitten l
 | `scripts/fetch.mjs` | `manager_data`, `team_playerlist`, `team_matchlist` (spelade + kommande) | `data/team.json`, `data/players.json` (U21-truppen), `data/player_history.json` (ålder/värde/lön per dag), `data/matches.json` (arkivet) |
 | `scripts/details.mjs` | `match_info.php` | `data/match/<id>.json`: laguppställningar, mål, självmål, kort, publik |
 | `scripts/stats.mjs` | matchviewerns `getMatchFiles.php?type=stats` | `data/match/<id>-stats.json`: bollinnehav, skott, passningar, tacklingar, assist, räddningar, byten, taktikbyten, bästa spelare |
+| `scripts/badges.mjs` | `dynimg/badge.php` | `data/badges/<lag-id>.png`: lagemblem för vårt lag och varje motståndare, beskurna utan genomskinlig kant |
 | `scripts/bundle.mjs` | – | `data/bundle.json`, den enda fil sidan läser |
 
 MZ:s matchlista räcker bara ett par veckor bakåt. Därför sparas matcherna i `data/matches.json` mellan körningarna,

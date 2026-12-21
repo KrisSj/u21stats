@@ -7,11 +7,13 @@
     "fetch:fixtures": "node scripts/fetch.mjs --fixtures",
     "details": "node scripts/details.mjs",
     "stats": "node scripts/stats.mjs",
+    "badges": "node scripts/badges.mjs",
     "bundle": "node scripts/bundle.mjs",
-    "update": "node scripts/fetch.mjs && node scripts/details.mjs && node scripts/stats.mjs && node scripts/bundle.mjs",
+    "update": "node scripts/fetch.mjs && node scripts/details.mjs && node scripts/stats.mjs && node scripts/badges.mjs && node scripts/bundle.mjs",
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
-    "fast-xml-parser": "^4.5.0"
+    "fast-xml-parser": "^4.5.0",
+    "pngjs": "^7.0.0"
   }
 }
