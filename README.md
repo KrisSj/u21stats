@@ -14,6 +14,9 @@ Datan hämtas från ManagerZones XML-flöden av en GitHub Action och sparas som 
 
 Alla vyer kan filtreras på *Alla U21*, *U21-serien* eller *U21-cuper*.
 
+Designen går i klubbens färger: marinblått `#1f2f4a`, vitt och krämbeige `#f3ead8`. Logotypen ligger i
+`assets/logo.png` och fliken använder `assets/favicon.png`. Sidan har ett mörkt läge som följer enhetens inställning.
+
 ## Kom igång
 1. **Slå på GitHub Pages:** Settings → Pages → *Deploy from a branch*. Välj grenen och mappen `/ (root)`.
 2. **Ge flödet rätt att pusha:** Settings → Actions → General → *Workflow permissions* → *Read and write*.

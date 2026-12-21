@@ -121,7 +121,7 @@ function renderOverview() {
         .join("")}</tbody></table>`
     : `<p class="empty">Inga mål än.</p>`;
 
-  $("#recent").innerHTML = matchRows(list.slice(0, 6), false);
+  $("#recent").innerHTML = matchRows(list.slice(0, 8), false);
 
   // Lagstatistik ur matchviewern (bara när den finns)
   $("#team-stats-card").hidden = !s.withStats;
@@ -276,7 +276,7 @@ fetch("data/bundle.json", { cache: "no-cache" })
   .then((d) => {
     data = d;
     const t = d.team;
-    if (t.name) { $("#team-name").textContent = `${t.name} · U21`; document.title = `${t.name} · U21-satsningen`; }
+    document.title = "Honung SK · U21";
     $("#team-sub").textContent = `U21-serien och U21-cuper på ManagerZone · ${d.squad.length} spelare i truppen (högst ${d.config.max_age} år)`;
     $("#updated").textContent = `Data hämtad ${new Date(t.updated ?? d.generated).toLocaleString("sv-SE")} från ManagerZone.`;
     if (d.config.season_start) {
