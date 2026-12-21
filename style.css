@@ -66,7 +66,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* Bernie, biet i emblemet, flyger ut ur loggan med en streckad bana bakom sig */
 .hc .bernie { position: absolute; left: -26%; top: 26%; width: 7.5%; height: auto; }
 .hc .trail { position: absolute; left: -19.5%; top: 28.5%; width: 26%; height: 9%; overflow: visible; }
-.hc .trail path { fill: none; stroke: var(--navy-2); stroke-width: 1.6; stroke-dasharray: 4 5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.hc .trail path { fill: none; stroke: #d9c9a8; stroke-width: 2.4; stroke-dasharray: 6 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 @media (max-width: 899px) { .hc .crest-box { height: 120%; } }
 @media (max-width: 819px) { .hc .crest-box { height: 90%; } }
 @media (max-width: 1239px) { .hero.pre .hc { display: none; } }
