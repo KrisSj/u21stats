@@ -1,11 +1,11 @@
 name: Uppdatera U21-data
 
 # Hämtar U21-matcherna från ManagerZone och sparar dem i data/.
-# Just nu körs flödet bara manuellt: Actions → Uppdatera U21-data → Run workflow.
-# När nästa säsong börjar: ta bort # framför de två schedule-raderna nedan, så hämtas data varannan timme.
+# Körs varannan timme och kan också köras manuellt: Actions → Uppdatera U21-data → Run workflow.
+# Matcher före config.json:s season_start visas inte på sidan.
 on:
-  # schedule:
-  #   - cron: "23 */2 * * *"
+  schedule:
+    - cron: "23 */2 * * *"
   workflow_dispatch:
     inputs:
       force:
