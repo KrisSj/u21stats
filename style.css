@@ -62,7 +62,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 html, body { overflow-x: clip; }
 .hc { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .hc.in { overflow: hidden; }
-.hc img { position: absolute; right: 0; top: 50%; height: 175%; transform: translate(49.67%, -50%); }
+.hc img { position: absolute; right: 0; top: 50%; height: 175%; transform: translate(49.85%, -50%); }
 .hc.out img { opacity: 0.82; }
 @media (max-width: 1399px) { .hc img { height: 84%; } }
 .kicker { grid-column: 2 / 12; display: flex; align-items: center; gap: 10px; font-size: 0.82rem; color: var(--navy-2); }
