@@ -146,9 +146,10 @@ table.compare { width: 100%; border-collapse: collapse; margin-top: 8px; font-si
 details.match > summary { list-style: none; cursor: pointer; }
 details.match > summary::-webkit-details-marker { display: none; }
 details.match > summary:hover .o { text-decoration: underline; text-decoration-thickness: 1px; }
-details.match[open] { background: var(--cream-2); }
-details.match[open] > summary .row { border-bottom: 0; padding-left: 12px; padding-right: 12px; }
-.detail { padding: 0 22px 26px 48px; border-bottom: 1px solid var(--rule); }
+/* Bakgrunden växer utåt i stället för att raden får marginal, så att innehållet står kvar */
+details.match[open] { background: var(--cream-2); margin: 0 -12px; padding: 0 12px; }
+details.match[open] > summary .row { border-bottom: 0; }
+.detail { padding: 0 0 26px 36px; border-bottom: 1px solid var(--rule); }
 .lineups { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; }
 .lineups > * { min-width: 0; }
 .detail h4 { font: 600 1rem/1.3 var(--serif); margin: 6px 0 8px; display: flex; justify-content: space-between; border-bottom: 1px solid var(--navy); padding-bottom: 6px; }
@@ -207,7 +208,7 @@ table.players { width: 100%; border-collapse: collapse; margin-top: 8px; }
   .row .r { grid-area: r; }
   .row.has-crest { grid-template-columns: 22px 26px 1fr auto; grid-template-areas: "res crest o r" "res crest d r"; }
   .row.has-crest .crest { grid-area: crest; }
-  .detail { padding: 0 12px 20px; }
+  .detail { padding: 0 0 20px; }
   .lineups { grid-template-columns: 1fr; }
   .intro { margin-top: 28px; gap: 16px 32px; }
   .intro .big { font-size: 2.4rem; }
