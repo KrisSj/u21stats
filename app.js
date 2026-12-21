@@ -5,29 +5,37 @@
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const fmt = new Intl.NumberFormat("sv-SE");
-const fmt1 = new Intl.NumberFormat("sv-SE", { maximumFractionDigits: 1 });
+const fmt1 = new Intl.NumberFormat("sv-SE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const compact = new Intl.NumberFormat("sv-SE", { notation: "compact", maximumFractionDigits: 1 });
-const RES_TEXT = { V: "Vinst", O: "Oavgjort", F: "Förlust" };
+const RES_TEXT = { V: "Vinst", O: "Oavgjort", F: "Förlust", K: "Kommande" };
+const VIEWS = ["oversikt", "matcher", "spelare"];
 
 let data = null;
-const state = { view: "overview", cat: "all", sort: { key: "apps", dir: -1 }, onlySquad: true };
+const state = { view: "oversikt", cat: "all", sort: { key: "apps", dir: -1 }, open: null };
 
-const catLabel = (c) => (c === "serie" ? "U21-serien" : c === "cup" ? "U21-cup" : c);
-const matchesFor = (cat) => data.matches.filter((m) => cat === "all" || m.category === cat);
-const played = (list) => list.filter((m) => m.played);
-const resBadge = (r) => (r ? `<span class="res ${r}" title="${RES_TEXT[r]}">${r}</span>` : `<span class="pill">kommande</span>`);
-const score = (m) => (m.played ? `${m.goalsFor}–${m.goalsAgainst}` : "–");
-const date = (d) => String(d ?? "").slice(0, 16);
-const flag = (c) => (c ? `<span class="pill" title="Land">${esc(c.toUpperCase())}</span>` : "");
+// ---------- Hjälpare ----------
+
+const toDate = (d) => new Date(String(d).replace(" ", "T"));
+const day = (d) => toDate(d).toLocaleDateString("sv-SE", { day: "numeric", month: "short" }).replace(".", "");
+const longDay = (d) => toDate(d).toLocaleDateString("sv-SE", { day: "numeric", month: "long" });
+const monthName = (d) => toDate(d).toLocaleDateString("sv-SE", { month: "long", year: "numeric" });
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const comp = (m) => (m.category === "serie" ? `U21-serien, ${esc(m.typeName)}` : esc(m.typeName ?? "U21-cup"));
+const res = (r) => `<span class="res ${r}" title="${RES_TEXT[r]}">${r === "K" ? "" : r}</span>`;
+const resOf = (m) => (m.played ? m.result : "K");
+const us = (m) => m.info?.teams?.find((t) => t.id === data.team.id);
+const NAME = () => "Honung SK";
+
+const inCat = () => data.matches.filter((m) => state.cat === "all" || m.category === state.cat);
+const playedOf = (list) => list.filter((m) => m.played);
 
 // ---------- Uträkningar ----------
 
 function summarize(list) {
-  const s = { played: 0, V: 0, O: 0, F: 0, gf: 0, ga: 0, clean: 0, scoreless: 0, spectators: 0, specN: 0, withStats: 0, sums: {}, opp: {} };
-  for (const m of played(list)) {
+  const s = { played: 0, V: 0, O: 0, F: 0, gf: 0, ga: 0, clean: 0, spectators: 0, specN: 0, withStats: 0, sums: {}, opp: {} };
+  for (const m of playedOf(list)) {
     s.played++; s[m.result]++; s.gf += m.goalsFor; s.ga += m.goalsAgainst;
     if (m.goalsAgainst === 0) s.clean++;
-    if (m.goalsFor === 0) s.scoreless++;
     if (m.info?.spectators) { s.spectators += m.info.spectators; s.specN++; }
     const st = m.stats?.teams;
     if (!st) continue;
@@ -43,251 +51,289 @@ function playerStats(list) {
   const tid = data.team.id;
   const out = new Map();
   const get = (id, name, shirt) => {
-    if (!out.has(id)) out.set(id, { id, name, shirt, apps: 0, goals: 0, own: 0, yellow: 0, red: 0, V: 0, O: 0, F: 0,
-      statN: 0, assists: 0, passes: 0, lost: 0, saves: 0, best: 0, subIn: 0, subOut: 0 });
+    if (!out.has(id)) out.set(id, { id, name, shirt, apps: 0, goals: 0, own: 0, yellow: 0, red: 0, V: 0, O: 0, F: 0, assists: 0, best: 0 });
     return out.get(id);
   };
-  for (const m of played(list)) {
-    const us = m.info?.teams?.find((t) => t.id === tid);
-    for (const p of us?.players ?? []) {
+  for (const m of playedOf(list)) {
+    for (const p of us(m)?.players ?? []) {
       const s = get(p.id, p.name, p.shirt);
       s.apps++; s.goals += p.goals; s.own += p.own; s.yellow += p.yellow; s.red += p.red; s[m.result]++;
     }
     if (!m.stats) continue;
-    for (const [pid, ps] of Object.entries(m.stats.players)) {
-      if (Number(ps.team) !== tid) continue;
-      const s = get(Number(pid), "?", null);
-      s.statN++; s.assists += ps.assists; s.passes += ps.passes; s.lost += ps.lost; s.saves += ps.saves;
+    for (const [pid, ps] of Object.entries(m.stats.players ?? {})) {
+      if (Number(ps.team) === tid && out.has(Number(pid))) out.get(Number(pid)).assists += ps.assists ?? 0;
     }
     const best = Number(m.stats.best?.[tid]);
     if (best && out.has(best)) out.get(best).best++;
-    for (const e of m.stats.events) {
-      if (e.type !== "sub" || Number(e.team) !== tid) continue;
-      if (out.has(Number(e.pid))) out.get(Number(e.pid)).subIn++;
-      if (out.has(Number(e.out))) out.get(Number(e.out)).subOut++;
-    }
   }
-  // Truppinfo (ålder, värde osv.) för spelare som är kvar i klubben. Spelare utan U21-match tas också med.
   for (const p of data.squad) {
     const s = get(p.id, p.name, p.shirt);
-    Object.assign(s, { inSquad: true, age: p.age, country: p.country, value: p.value, salary: p.salary, height: p.height, injury: p.injury });
-    s.name = p.name; s.shirt = p.shirt;
-  }
-  for (const s of out.values()) {
-    s.passPct = s.passes + s.lost ? Math.round((100 * s.passes) / (s.passes + s.lost)) : null;
-    s.winPct = s.apps ? Math.round((100 * s.V) / s.apps) : null;
+    Object.assign(s, { inSquad: true, name: p.name, shirt: p.shirt, age: p.age, value: p.value, injury: p.injury });
   }
   return [...out.values()];
 }
 
-// ---------- Vyer ----------
+// ---------- Delar ----------
 
-function tile(label, value, detail = "") {
-  return `<div class="tile"><div class="label">${label}</div><div class="value">${value}</div>${detail ? `<div class="detail">${detail}</div>` : ""}</div>`;
+function row(m) {
+  const r = resOf(m);
+  return `<div class="row ${r}">${res(r)}<span class="d">${day(m.date)}</span>
+    <span class="o">${esc(m.opponent)}<small>${m.home ? "hemma" : "borta"}</small></span>
+    <span class="c">${m.category === "serie" ? "Serien" : "Cup"}</span>
+    <span class="r num">${m.played ? `${m.goalsFor}–${m.goalsAgainst}` : "kommande"}</span></div>`;
 }
 
-function renderOverview() {
-  const list = matchesFor(state.cat);
+const STAT_ROWS = [["possession", "Bollinnehav (%)"], ["shotsOnGoal", "Skott på mål"], ["shotsWide", "Skott utanför"], ["goodPasses", "Lyckade passningar"],
+  ["interceptedPasses", "Brutna passningar"], ["tacklesWon", "Vunna tacklingar"], ["saves", "Räddningar"], ["corners", "Hörnor"], ["freekicks", "Frisparkar"]];
+
+function compare(a, b, left, right, f = (v) => fmt.format(v)) {
+  const rows = STAT_ROWS.filter(([k]) => a[k] !== undefined || b[k] !== undefined);
+  return `<table class="compare num"><thead><tr><th>${left}</th><th></th><th>${right}</th></tr></thead><tbody>${rows
+    .map(([k, l]) => `<tr><td>${a[k] === undefined ? "–" : f(a[k])}</td><td>${l}</td><td>${b[k] === undefined ? "–" : f(b[k])}</td></tr>`).join("")}</tbody></table>`;
+}
+
+function strip(ms) {
+  const max = Math.max(...ms.map((m) => Math.abs(m.goalsFor - m.goalsAgainst)), 1);
+  const cols = `grid-template-columns: repeat(${ms.length}, minmax(48px, 96px))`;
+  const slots = ms.map((m) => {
+    const d = m.goalsFor - m.goalsAgainst, h = (Math.abs(d) / max) * 38, sc = `${m.goalsFor}–${m.goalsAgainst}`;
+    const t = `${RES_TEXT[m.result]} mot ${esc(m.opponent)}, ${sc}`;
+    if (m.result === "O") return `<div class="slot" title="${t}"><div class="bar O"></div><div class="lab num" style="bottom:calc(50% + 10px)">${sc}</div></div>`;
+    const bar = d > 0 ? `bottom:50%;height:${h}%` : `top:50%;height:${h}%`;
+    const lab = d > 0 ? `bottom:calc(50% + ${h}% + 6px)` : `top:calc(50% + ${h}% + 6px)`;
+    return `<div class="slot" title="${t}"><div class="bar ${m.result}" style="${bar}"></div><div class="lab num" style="${lab}">${sc}</div></div>`;
+  }).join("");
+  return `<div class="strip-scroll"><div class="strip" style="${cols}" role="img" aria-label="Målskillnad per match">${slots}</div>
+    <div class="axis" style="${cols}">${ms.map((m) => `<span>${day(m.date)}</span>`).join("")}</div></div>`;
+}
+
+// ---------- Översikt ----------
+
+function overview() {
+  const list = inCat().slice().sort((a, b) => a.date.localeCompare(b.date));
+  const P = playedOf(list);
+  const upcoming = list.filter((m) => !m.played);
+  if (!P.length) return beforeSeason(upcoming);
+
   const s = summarize(list);
-  const diff = s.gf - s.ga;
-  $("#tiles").innerHTML = s.played
-    ? [
-        tile("Spelade matcher", fmt.format(s.played), `${list.length - s.played} kommande`),
-        tile("Vinst–oavgjort–förlust", `${s.V}–${s.O}–${s.F}`, `${Math.round((100 * s.V) / s.played)} % vinster`),
-        tile("Poäng", fmt.format(s.points), `${fmt1.format(s.points / s.played)} per match`),
-        tile("Målskillnad", `${diff > 0 ? "+" : ""}${diff}`, `${s.gf} gjorda, ${s.ga} insläppta`),
-        tile("Mål per match", fmt1.format(s.gf / s.played), `${fmt1.format(s.ga / s.played)} insläppta per match`),
-        tile("Hållna nollor", fmt.format(s.clean), `${s.scoreless} matcher utan eget mål`),
-        tile("Publik, snitt", s.specN ? fmt.format(Math.round(s.spectators / s.specN)) : "–", s.specN ? `${fmt.format(s.spectators)} totalt` : ""),
-      ].join("")
-    : `<p class="empty">Inga spelade U21-matcher än.</p>`;
+  const last = P.at(-1);
+  const name = NAME();
+  const [h, a] = last.home ? [name, esc(last.opponent)] : [esc(last.opponent), name];
+  const [hg, ag] = last.home ? [last.goalsFor, last.goalsAgainst] : [last.goalsAgainst, last.goalsFor];
+  const scorers = (us(last)?.players ?? []).filter((p) => p.goals).map((p) => esc(p.name) + (p.goals > 1 ? ` ${p.goals}` : "")).join(", ");
+  const goals = playerStats(list).filter((p) => p.goals).sort((x, y) => y.goals - x.goals || x.apps - y.apps).slice(0, 5);
+  const top = goals[0]?.goals || 1;
+  const spect = last.info?.spectators ? ` · ${fmt.format(last.info.spectators)} åskådare` : "";
 
-  // Per tävling
-  const comps = {};
-  for (const m of list) (comps[m.typeName ?? m.type] ??= []).push(m);
-  const rows = Object.entries(comps).map(([name, ms]) => {
-    const c = summarize(ms);
-    return `<tr><td class="l">${esc(name)} <span class="pill">${catLabel(ms[0].category)}</span></td><td>${c.played}</td><td>${c.V}</td><td>${c.O}</td><td>${c.F}</td><td>${c.gf}–${c.ga}</td><td>${c.points}</td></tr>`;
-  });
-  $("#competitions").innerHTML = rows.length
-    ? `<table class="data"><thead><tr><th class="l">Tävling</th><th>M</th><th>V</th><th>O</th><th>F</th><th>Mål</th><th>P</th></tr></thead><tbody>${rows.join("")}</tbody></table>`
-    : `<p class="empty">Inga matcher.</p>`;
-
-  // Skytteliga
-  const scorers = playerStats(list).filter((p) => p.goals > 0).sort((a, b) => b.goals - a.goals || a.apps - b.apps).slice(0, 10);
-  $("#scorers").innerHTML = scorers.length
-    ? `<table class="data"><thead><tr><th class="l">Spelare</th><th>Matcher</th><th>Mål</th><th>Mål/match</th></tr></thead><tbody>${scorers
-        .map((p) => `<tr class="${p.inSquad ? "" : "dim"}"><td class="l">${esc(p.name)}</td><td>${p.apps}</td><td>${p.goals}</td><td>${fmt1.format(p.goals / p.apps)}</td></tr>`)
-        .join("")}</tbody></table>`
-    : `<p class="empty">Inga mål än.</p>`;
-
-  $("#recent").innerHTML = matchRows(list.slice(0, 8), false);
-
-  // Lagstatistik ur matchviewern (bara när den finns)
-  $("#team-stats-card").hidden = !s.withStats;
-  if (s.withStats) {
-    const L = [["possession", "Bollinnehav (%)"], ["shotsOnGoal", "Skott på mål"], ["shotsWide", "Skott utanför"], ["goodPasses", "Lyckade passningar"],
-      ["interceptedPasses", "Brutna passningar"], ["tacklesWon", "Vunna tacklingar"], ["saves", "Räddningar"], ["corners", "Hörnor"], ["freekicks", "Frisparkar"], ["distance", "Löpt sträcka (m)"]];
-    const avg = (o, k) => (o[k] === undefined ? "–" : fmt1.format(o[k] / s.withStats));
-    $("#team-stats").innerHTML = `<p class="muted small">Bygger på ${s.withStats} av ${s.played} matcher.</p>
-      <table class="data stat-compare"><thead><tr><th>Vi</th><th></th><th>Motståndare</th></tr></thead><tbody>${L
-        .map(([k, l]) => `<tr><td>${avg(s.sums, k)}</td><td>${l}</td><td>${avg(s.opp, k)}</td></tr>`).join("")}</tbody></table>`;
-  }
+  return `
+  <section class="hero"><div class="page grid">
+    <div class="kicker">${res(last.result)}<span><b>Senaste match</b> · ${comp(last)} · ${longDay(last.date)}${spect}</span></div>
+    <div class="score num" aria-label="Resultat ${hg}–${ag}">${hg}–${ag}</div>
+    <div class="teams">
+      <p class="vs">${last.home ? `<strong>${h}</strong>` : h}<br>${last.home ? a : `<strong>${a}</strong>`}</p>
+      ${scorers ? `<p class="goals">Mål: <span>${scorers}</span></p>` : ""}
+    </div>
+  </div></section>
+  <div class="page">
+    <section class="band">
+      <div class="head"><h2>Säsongen hittills</h2><div class="sum"><b>${s.played}</b> ${s.played === 1 ? "match" : "matcher"} · <b>${s.points}</b> poäng · mål <b class="num">${s.gf}–${s.ga}</b></div></div>
+      ${strip(P)}
+      <div class="legend"><span>${res("V")} Vinst</span><span>${res("O")} Oavgjort</span><span>${res("F")} Förlust</span><span>Stapelns höjd = målskillnad</span></div>
+    </section>
+    <section class="lower grid">
+      <div class="col main">
+        <h2>Senaste matcherna</h2>${P.slice(-8).reverse().map(row).join("")}
+        <p><a href="#matcher">Alla matcher med laguppställningar</a></p>
+        ${upcoming.length ? `<h2>Kommande</h2>${upcoming.slice(0, 5).map(row).join("")}` : ""}
+        ${s.withStats ? `<h2>Matchstatistik, snitt per match</h2><p class="muted">Bygger på ${s.withStats} av ${s.played} matcher.</p>
+          ${compare(avg(s.sums, s.withStats), avg(s.opp, s.withStats), name, "Motståndare", (v) => fmt1.format(v))}` : ""}
+      </div>
+      <aside class="col side">
+        <h3>Form, senaste fem</h3>
+        <div class="form">${P.slice(-5).map((m) => res(m.result)).join("")}</div>
+        <h3>Säsongen</h3>
+        <div class="figs">
+          <div class="fig"><b class="num">${s.V}–${s.O}–${s.F}</b><span>vinst–oavgjort–förlust</span></div>
+          <div class="fig"><b class="num">${fmt1.format(s.gf / s.played)}</b><span>mål per match</span></div>
+          <div class="fig"><b class="num">${s.clean}</b><span>${s.clean === 1 ? "hållen nolla" : "hållna nollor"}</span></div>
+          <div class="fig"><b class="num">${s.specN ? fmt.format(Math.round(s.spectators / s.specN)) : "–"}</b><span>i publiksnitt</span></div>
+        </div>
+        <h3>Skytteliga</h3>
+        ${goals.length ? goals.map((p) => `<div class="scorer"><span>${esc(p.name)}</span><b class="num">${p.goals}</b><i style="--w:${(100 * p.goals) / top}%"></i></div>`).join("") : `<p class="empty">Inga mål än.</p>`}
+      </aside>
+    </section>
+  </div>`;
 }
 
-function matchRows(list, open = false) {
-  if (!list.length) return `<p class="empty">Inga matcher.</p>`;
-  return list.map((m) => `
-    <details class="match" ${open ? "open" : ""} data-id="${m.id}">
-      <summary>
-        <span class="date">${date(m.date)}</span>
-        ${resBadge(m.result)}
-        <span class="opp">${m.home ? "Hemma mot" : "Borta mot"} <strong>${esc(m.opponent)}</strong> ${flag(m.opponentCountry)}</span>
-        <span class="comp"><span class="pill">${esc(m.typeName ?? catLabel(m.category))}</span></span>
-        <span class="score">${score(m)}</span>
-      </summary>
-      <div class="match-body"></div>
-    </details>`).join("");
+const avg = (o, n) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v / n]));
+
+function beforeSeason(upcoming) {
+  const start = data.config.season_start;
+  const next = upcoming[0];
+  const ages = data.squad.map((p) => p.age).filter(Boolean);
+  const title = start ? longDay(start) : "Snart";
+  const lead = next
+    ? `Första matchen: <strong>${esc(next.opponent)}</strong>, ${next.home ? "hemma" : "borta"} ${longDay(next.date)}.`
+    : "Resultat, form och skytteliga visas här när den första U21-matchen är spelad.";
+  return `
+  <section class="hero"><div class="page grid">
+    <div class="kicker"><span><b>${start ? "U21-säsongen börjar" : "U21-säsongen"}</b>${state.cat === "all" ? "" : ` · ${state.cat === "serie" ? "U21-serien" : "U21-cuper"}`}</span></div>
+    <div class="score date">${title}</div>
+    <div class="teams"><p class="lead">${lead}</p></div>
+  </div></section>
+  <div class="page">
+    <section class="lower grid">
+      <div class="col main">
+        <h2>Kommande matcher</h2>
+        ${upcoming.length ? upcoming.slice(0, 8).map(row).join("") : `<p class="empty">Inga kommande U21-matcher hittades än.</p>`}
+      </div>
+      <aside class="col side">
+        <h3>Truppen</h3>
+        <div class="figs">
+          <div class="fig"><b class="num">${data.squad.length}</b><span>spelare, högst ${data.config.max_age} år</span></div>
+          <div class="fig"><b class="num">${ages.length ? fmt1.format(ages.reduce((t, a) => t + a, 0) / ages.length) : "–"}</b><span>år i snitt</span></div>
+        </div>
+        <a class="more" href="#spelare">Se hela truppen</a>
+      </aside>
+    </section>
+  </div>`;
 }
+
+// ---------- Matcher ----------
 
 function matchDetail(m) {
-  if (!m.played) return `<p class="empty">Matchen är inte spelad än.</p>`;
-  if (!m.info) return `<p class="empty">Matchdetaljerna är inte hämtade än.</p>`;
+  if (!m.played) return `<div class="detail"><p class="meta">Matchen är inte spelad än.</p></div>`;
+  if (!m.info) return `<div class="detail"><p class="meta">Matchdetaljerna är inte hämtade än.</p></div>`;
   const tid = data.team.id;
   const ev = m.stats?.events ?? [];
   const subsIn = new Map(ev.filter((e) => e.type === "sub").map((e) => [Number(e.pid), e.min]));
   const subsOut = new Map(ev.filter((e) => e.type === "sub").map((e) => [Number(e.out), e.min]));
-  const goalMins = {};
-  for (const e of ev) if (e.type === "goal") (goalMins[e.pid] ??= []).push(e.min);
   const ps = m.stats?.players ?? {};
-  const best = m.stats?.best ?? {};
-
-  const side = (t) => `
-    <div>
-      <h3>${esc(t.name)} ${t.field === "home" ? "(hemma)" : "(borta)"} · ${t.goals}</h3>
-      <ul>${t.players.map((p) => {
-        const bits = [];
-        if (p.goals) bits.push(`⚽ ${p.goals > 1 ? p.goals + "×" : ""}${goalMins[p.id] ? " " + goalMins[p.id].join("’, ") + "’" : ""}`);
-        if (p.own) bits.push(`självmål${p.own > 1 ? " ×" + p.own : ""}`);
-        if (ps[p.id]?.assists) bits.push(`assist ${ps[p.id].assists}`);
-        if (p.yellow) bits.push(`<span class="card-icon y" title="Gult kort"></span>${p.yellow > 1 ? "×" + p.yellow : ""}`);
-        if (p.red) bits.push(`<span class="card-icon r" title="Rött kort"></span>`);
-        if (subsIn.has(p.id)) bits.push(`in ${subsIn.get(p.id)}’`);
-        if (subsOut.has(p.id)) bits.push(`ut ${subsOut.get(p.id)}’`);
-        if (String(best[t.id]) === String(p.id)) bits.push(`★ bäst i laget`);
-        return `<li><span class="no">${p.shirt ?? ""}</span><span>${esc(p.name)}</span><span class="ev small">${bits.join(" · ")}</span></li>`;
-      }).join("")}</ul>
-    </div>`;
+  const side = (t) => `<div><h4><span>${t.id === tid ? NAME() : esc(t.name)}</span><span class="num">${t.goals}</span></h4><ul>${t.players.map((p) => {
+    const bits = [];
+    if (p.goals) bits.push("●".repeat(p.goals));
+    if (p.own) bits.push("självmål");
+    if (ps[p.id]?.assists) bits.push(`${ps[p.id].assists} assist`);
+    if (p.yellow) bits.push('<span class="card y" title="Gult kort"></span>');
+    if (p.red) bits.push('<span class="card r" title="Rött kort"></span>');
+    if (subsIn.has(p.id)) bits.push(`in ${subsIn.get(p.id)}’`);
+    if (subsOut.has(p.id)) bits.push(`ut ${subsOut.get(p.id)}’`);
+    return `<li><span class="no num">${p.shirt ?? ""}</span><span>${esc(p.name)}</span><span class="ev">${bits.join(" ")}</span></li>`;
+  }).join("")}</ul></div>`;
   const [a, b] = [...m.info.teams].sort((x) => (x.id === tid ? -1 : 1));
-  let stats = "";
   const st = m.stats?.teams;
-  if (st) {
-    const L = [["possession", "Bollinnehav (%)"], ["shotsOnGoal", "Skott på mål"], ["shotsWide", "Skott utanför"], ["goodPasses", "Lyckade passningar"],
-      ["interceptedPasses", "Brutna passningar"], ["tacklesWon", "Vunna tacklingar"], ["saves", "Räddningar"], ["corners", "Hörnor"], ["freekicks", "Frisparkar"], ["distance", "Löpt sträcka (m)"]];
-    stats = `<table class="data stat-compare"><thead><tr><th>${esc(a.name)}</th><th></th><th>${esc(b.name)}</th></tr></thead><tbody>${L
-      .map(([k, l]) => `<tr><td>${fmt.format(st[a.id]?.[k] ?? 0)}</td><td>${l}</td><td>${fmt.format(st[b.id]?.[k] ?? 0)}</td></tr>`).join("")}</tbody></table>`;
-  } else {
-    stats = `<p class="muted small">Matchstatistik (bollinnehav, skott, passningar, byten) saknas för den här matchen.</p>`;
+  return `<div class="detail">
+    <p class="meta">${comp(m)} · ${longDay(m.date)}${m.info.spectators ? ` · ${fmt.format(m.info.spectators)} åskådare` : ""} · ● mål ·
+      <a href="https://www.managerzone.com/?p=match&amp;sub=result&amp;mid=${m.id}" target="_blank" rel="noopener">Öppna i ManagerZone</a></p>
+    <div class="lineups">${side(a)}${side(b)}</div>
+    ${st ? compare(st[a.id] ?? {}, st[b.id] ?? {}, NAME(), esc(b.name)) : ""}
+  </div>`;
+}
+
+function matchesView() {
+  const list = inCat().slice().sort((a, b) => b.date.localeCompare(a.date));
+  const s = summarize(list);
+  if (!list.length) return `<div class="page"><p class="empty" style="margin:44px 0 60px">Inga U21-matcher den här säsongen än.</p></div>`;
+  const months = [];
+  for (const m of list) {
+    const k = monthName(m.date);
+    if (months.at(-1)?.k !== k) months.push({ k, ms: [] });
+    months.at(-1).ms.push(m);
   }
-  return `<p class="muted small">${esc(m.typeName ?? "")} · ${date(m.date)} · Publik ${m.info.spectators ? fmt.format(m.info.spectators) : "–"} · <a href="https://www.managerzone.com/?p=match&sub=result&mid=${m.id}" target="_blank" rel="noopener">Öppna i ManagerZone</a></p>
-    <div class="lineups">${side(a)}${side(b)}</div>${stats}`;
+  return `<div class="page">
+    <div class="intro">
+      <div class="big num">${s.played}<small>${s.played === 1 ? "spelad match" : "spelade matcher"}</small></div>
+      ${s.played ? `<div class="big num">${s.V}–${s.O}–${s.F}<small>vinst–oavgjort–förlust</small></div><div class="big num">${s.gf}–${s.ga}<small>mål</small></div>` : ""}
+    </div>
+    ${months.map(({ k, ms }, i) => `<section class="month"><div class="head"><h2>${cap(k)}</h2>${i === 0 ? `<div class="sum">Klicka på en match för laguppställningar</div>` : ""}</div>
+      ${ms.map((m) => `<details class="match" data-id="${m.id}"${state.open === String(m.id) ? " open" : ""}><summary>${row(m)}</summary></details>`).join("")}</section>`).join("")}
+  </div>`;
 }
 
-function renderMatches() {
-  const list = matchesFor(state.cat);
-  $("#match-count").textContent = `(${list.length})`;
-  $("#match-list").innerHTML = matchRows(list);
-}
+// ---------- Spelare ----------
 
-const COLS = [
-  ["shirt", "Nr", "r"], ["name", "Spelare", "l"], ["age", "Ålder"], ["apps", "Matcher"], ["V", "V"], ["O", "O"], ["F", "F"], ["winPct", "Vinst %"],
-  ["goals", "Mål"], ["assists", "Assist"], ["own", "Självmål"], ["yellow", "Gula"], ["red", "Röda"], ["passes", "Lyckade pass"], ["passPct", "Pass %"],
-  ["saves", "Räddn."], ["best", "Bäst i laget"], ["subIn", "In"], ["subOut", "Ut"], ["value", "Värde"], ["salary", "Lön"],
-];
+const COLS = [["shirt", "Nr", "l"], ["name", "Spelare", "l"], ["age", "Ålder"], ["apps", "Matcher"], ["V", "Vinster"], ["goals", "Mål"],
+  ["assists", "Assist", "stats"], ["best", "Bäst i laget", "stats"], ["yellow", "Gula"], ["red", "Röda"], ["value", "Värde"]];
 
-function renderPlayers() {
-  let rows = playerStats(matchesFor(state.cat));
-  if (state.onlySquad) rows = rows.filter((p) => p.inSquad);
+function playersView() {
+  const list = inCat();
+  const hasStats = list.some((m) => m.stats);
+  const cols = COLS.filter(([, , t]) => t !== "stats" || hasStats);
+  const ps = playerStats(list).filter((p) => p.inSquad || p.apps);
   const { key, dir } = state.sort;
-  rows.sort((a, b) => {
+  ps.sort((a, b) => {
     const x = a[key], y = b[key];
     if (x == null && y == null) return 0;
     if (x == null) return 1;
     if (y == null) return -1;
-    return (typeof x === "string" ? x.localeCompare(y, "sv") : x - y) * dir;
+    return (typeof x === "string" ? x.localeCompare(y, "sv") : x - y) * dir || (b.apps - a.apps) || ((a.shirt ?? 999) - (b.shirt ?? 999));
   });
+  const used = ps.filter((p) => p.apps && p.inSquad).length;
   const cell = (p, k) => {
     const v = p[k];
+    if (k === "name") return `${esc(v)}${p.injury ? '<span class="tag">skadad</span>' : ""}${p.inSquad ? "" : '<span class="tag">lämnat</span>'}`;
     if (v == null) return "–";
-    if (k === "name") return `${esc(v)}${p.injury ? ` <span class="pill" title="Skadad">skadad</span>` : ""}`;
-    if (k === "value" || k === "salary") return compact.format(v);
-    if (k === "passPct" || k === "winPct") return `${v} %`;
+    if (k === "value") return v ? compact.format(v) : "–";
     return typeof v === "number" ? fmt.format(v) : esc(v);
   };
-  const head = COLS.map(([k, l, a]) =>
-    `<th class="sortable ${a === "l" ? "l" : ""}" data-key="${k}" ${k === key ? `aria-sort="${dir < 0 ? "descending" : "ascending"}"` : ""}>${l}${k === key ? (dir < 0 ? " ▼" : " ▲") : ""}</th>`).join("");
-  const body = rows.map((p) => `<tr class="${p.inSquad ? "" : "dim"}">${COLS.map(([k, , a]) => `<td class="${a === "l" ? "l" : ""}">${cell(p, k)}</td>`).join("")}</tr>`).join("");
-  $("#player-table").innerHTML = `<thead><tr>${head}</tr></thead><tbody>${body || `<tr><td class="l" colspan="${COLS.length}">Inga spelare.</td></tr>`}</tbody>`;
+  return `<div class="page">
+    <div class="intro"><div class="big num">${data.squad.length}<small>spelare i U21-truppen</small></div><div class="big num">${used}<small>har spelat U21-match</small></div></div>
+    <div class="table-scroll"><table class="players num">
+      <thead><tr>${cols.map(([k, l, a]) => `<th class="${a === "l" ? "l" : ""}" ${k === key ? `aria-sort="${dir < 0 ? "descending" : "ascending"}"` : ""}><button data-sort="${k}">${l}${k === key ? (dir < 0 ? " ▼" : " ▲") : ""}</button></th>`).join("")}</tr></thead>
+      <tbody>${ps.map((p) => `<tr class="${p.apps ? "" : "zero"}">${cols.map(([k, , a]) => `<td class="${a === "l" ? "l" : ""} ${k === "name" ? "name" : ""} ${k === "shirt" ? "no" : ""} ${k === key ? "on" : ""}">${cell(p, k)}</td>`).join("")}</tr>`).join("")}</tbody>
+    </table></div>
+  </div>`;
 }
+
+// ---------- Rendering och händelser ----------
 
 function render() {
-  for (const v of ["overview", "matches", "players"]) $(`#view-${v}`).hidden = v !== state.view;
-  if (state.view === "overview") renderOverview();
-  if (state.view === "matches") renderMatches();
-  if (state.view === "players") renderPlayers();
+  document.querySelectorAll(".views a").forEach((a) => (a.dataset.view === state.view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+  $("#view").innerHTML = state.view === "matcher" ? matchesView() : state.view === "spelare" ? playersView() : overview();
+  document.querySelectorAll("details.match[open]").forEach(fillDetail);
 }
 
-// ---------- Händelser ----------
+function fillDetail(d) {
+  if (d.querySelector(".detail")) return;
+  d.insertAdjacentHTML("beforeend", matchDetail(data.matches.find((m) => String(m.id) === d.dataset.id)));
+}
+
+function route() {
+  const v = location.hash.slice(1);
+  state.view = VIEWS.includes(v) ? v : "oversikt";
+  if (data) { render(); window.scrollTo(0, 0); }
+}
 
 document.addEventListener("click", (e) => {
-  const tab = e.target.closest(".tabs button");
-  if (tab) {
-    state.view = tab.dataset.view;
-    document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", String(b === tab)));
-    history.replaceState(null, "", `#${state.view}`);
-    render();
-  }
-  const f = e.target.closest(".filters button");
+  const f = e.target.closest(".sub button");
   if (f) {
     state.cat = f.dataset.cat;
-    document.querySelectorAll(".filters button").forEach((b) => b.setAttribute("aria-pressed", String(b === f)));
+    document.querySelectorAll(".sub button").forEach((b) => b.setAttribute("aria-pressed", String(b === f)));
     render();
   }
-  const th = e.target.closest("th.sortable");
+  const th = e.target.closest("button[data-sort]");
   if (th) {
-    const k = th.dataset.key;
-    state.sort = state.sort.key === k ? { key: k, dir: -state.sort.dir } : { key: k, dir: ["name", "shirt"].includes(k) ? 1 : -1 };
-    renderPlayers();
+    const k = th.dataset.sort;
+    state.sort = state.sort.key === k ? { key: k, dir: -state.sort.dir } : { key: k, dir: ["name", "shirt", "age"].includes(k) ? 1 : -1 };
+    render();
   }
 });
-// Matchdetaljer byggs först när matchen öppnas.
 document.addEventListener("toggle", (e) => {
   const d = e.target;
-  if (!d.classList?.contains("match") || !d.open) return;
-  const body = d.querySelector(".match-body");
-  if (!body.innerHTML) body.innerHTML = matchDetail(data.matches.find((m) => String(m.id) === d.dataset.id));
+  if (!d.classList?.contains("match")) return;
+  if (d.open) { state.open = d.dataset.id; fillDetail(d); }
+  else if (state.open === d.dataset.id) state.open = null;
 }, true);
-$("#only-squad").addEventListener("change", (e) => { state.onlySquad = e.target.checked; renderPlayers(); });
-
-// ---------- Start ----------
+window.addEventListener("hashchange", route);
 
 fetch("data/bundle.json", { cache: "no-cache" })
   .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
   .then((d) => {
     data = d;
-    const t = d.team;
-    document.title = "Honung SK · U21";
-    $("#team-sub").textContent = `U21-serien och U21-cuper på ManagerZone · ${d.squad.length} spelare i truppen (högst ${d.config.max_age} år)`;
-    $("#updated").textContent = `Data hämtad ${new Date(t.updated ?? d.generated).toLocaleString("sv-SE")} från ManagerZone.`;
-    if (d.config.season_start) {
-      $("#notice").hidden = false;
-      $("#notice").textContent = `Visar matcher från ${d.config.season_start}.`;
-    }
-    const v = location.hash.slice(1);
-    if (["overview", "matches", "players"].includes(v)) document.querySelector(`.tabs button[data-view="${v}"]`).click();
-    else render();
+    const when = new Date(d.team.updated ?? d.generated);
+    $("#updated").textContent = `Data från ManagerZone, hämtad ${when.toLocaleString("sv-SE", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}.`;
+    route();
   })
   .catch((err) => {
-    $("#notice").hidden = false;
-    $("#notice").textContent = `Kunde inte läsa data/bundle.json (${err.message}). Kör hämtningen först.`;
+    $("#view").innerHTML = `<div class="page"><p class="empty" style="margin:44px 0">Kunde inte läsa datan (${esc(err.message)}).</p></div>`;
   });
