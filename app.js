@@ -76,9 +76,11 @@ function playerStats(list) {
 
 // ---------- Delar ----------
 
-function row(m) {
+const crest = (id, cls = "") => `<img class="crest ${cls}" src="data/badges/${id}.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`;
+
+function row(m, withCrest = false) {
   const r = resOf(m);
-  return `<div class="row ${r}">${res(r)}<span class="d">${day(m.date)}</span>
+  return `<div class="row ${r}${withCrest ? " has-crest" : ""}">${res(r)}<span class="d">${day(m.date)}</span>${withCrest ? crest(m.opponentId) : ""}
     <span class="o">${esc(m.opponent)}<small>${m.home ? "hemma" : "borta"}</small></span>
     <span class="c">${m.category === "serie" ? "Serien" : "Cup"}</span>
     <span class="r num">${m.played ? `${m.goalsFor}–${m.goalsAgainst}` : "kommande"}</span></div>`;
@@ -210,7 +212,7 @@ function matchDetail(m) {
   const subsIn = new Map(ev.filter((e) => e.type === "sub").map((e) => [Number(e.pid), e.min]));
   const subsOut = new Map(ev.filter((e) => e.type === "sub").map((e) => [Number(e.out), e.min]));
   const ps = m.stats?.players ?? {};
-  const side = (t) => `<div><h4><span>${t.id === tid ? NAME() : esc(t.name)}</span><span class="num">${t.goals}</span></h4><ul>${t.players.map((p) => {
+  const side = (t) => `<div><h4>${crest(t.id, "small")}<span class="tn">${t.id === tid ? NAME() : esc(t.name)}</span><span class="num">${t.goals}</span></h4><ul>${t.players.map((p) => {
     const bits = [];
     if (p.goals) bits.push(GOAL.repeat(p.goals));
     if (p.own) bits.push("självmål");
@@ -247,7 +249,7 @@ function matchesView() {
       ${s.played ? `<div class="big num">${s.V}–${s.O}–${s.F}<small>vinst–oavgjort–förlust</small></div><div class="big num">${s.gf}–${s.ga}<small>mål</small></div>` : ""}
     </div>
     ${months.map(({ k, ms }, i) => `<section class="month"><div class="head"><h2>${cap(k)}</h2>${i === 0 ? `<div class="sum">Klicka på en match för laguppställningar</div>` : ""}</div>
-      ${ms.map((m) => `<details class="match" data-id="${m.id}"${state.open === String(m.id) ? " open" : ""}><summary>${row(m)}</summary></details>`).join("")}</section>`).join("")}
+      ${ms.map((m) => `<details class="match" data-id="${m.id}"${state.open === String(m.id) ? " open" : ""}><summary>${row(m, true)}</summary></details>`).join("")}</section>`).join("")}
   </div>`;
 }
 

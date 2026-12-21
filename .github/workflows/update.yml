@@ -33,6 +33,7 @@ jobs:
       - run: node scripts/fetch.mjs
       - run: node scripts/details.mjs ${{ inputs.force && '--force' || '' }}
       - run: node scripts/stats.mjs ${{ inputs.force && '--force' || '' }}
+      - run: node scripts/badges.mjs
       - run: node scripts/bundle.mjs
       - name: Spara ny data
         run: |
