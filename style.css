@@ -185,7 +185,7 @@ table.players { width: 100%; border-collapse: collapse; margin-top: 8px; }
 .players th[aria-sort] { color: var(--navy); font-weight: 700; }
 .players th.l, .players td.l { text-align: left; }
 .players td { text-align: right; padding: 10px 8px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
-.players td.on { background: var(--cream-2); font-weight: 600; }
+.players td.on { background: rgb(243 234 216 / 0.45); font-weight: 600; }
 .players td.name { font: 400 1.08rem/1.3 var(--serif); }
 .players td.no { color: var(--navy-2); width: 46px; }
 .players tr.zero td { color: var(--navy-3); }
@@ -230,3 +230,10 @@ table.players { width: 100%; border-collapse: collapse; margin-top: 8px; }
   .intro { margin-top: 28px; gap: 16px 32px; }
   .intro .big { font-size: 2.4rem; }
 }
+
+/* Emblemet bakom spelarlistan: under rubrikraden, alltid helt synligt */
+.squad-wrap { position: relative; margin-bottom: 60px; }
+.squad-wrap .table-scroll { margin-bottom: 0; }
+.players { position: relative; z-index: 1; }
+.squad-bg { position: absolute; left: 0; right: 0; bottom: 0; pointer-events: none; }
+.squad-bg img { position: sticky; top: calc(50vh - min(30vh, 280px)); display: block; margin: 0 auto; width: min(60vh, 560px); max-width: 100%; max-height: 100%; aspect-ratio: 1; object-fit: contain; }
