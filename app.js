@@ -6,7 +6,6 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const fmt = new Intl.NumberFormat("sv-SE");
 const fmt1 = new Intl.NumberFormat("sv-SE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const compact = new Intl.NumberFormat("sv-SE", { notation: "compact", maximumFractionDigits: 1 });
 const RES_TEXT = { V: "Vinst", O: "Oavgjort", F: "Förlust", K: "Kommande" };
 const VIEWS = ["oversikt", "matcher", "spelare"];
 const GOAL = '<img class="goal" src="assets/goal.png" alt="mål" width="10" height="10">';
@@ -52,7 +51,7 @@ function playerStats(list) {
   const tid = data.team.id;
   const out = new Map();
   const get = (id, name, shirt) => {
-    if (!out.has(id)) out.set(id, { id, name, shirt, apps: 0, goals: 0, own: 0, yellow: 0, red: 0, V: 0, O: 0, F: 0, assists: 0, best: 0 });
+    if (!out.has(id)) out.set(id, { id, name, shirt, apps: 0, goals: 0, own: 0, yellow: 0, red: 0, V: 0, O: 0, F: 0, assists: 0, passes: 0, lost: 0, best: 0 });
     return out.get(id);
   };
   for (const m of playedOf(list)) {
@@ -62,11 +61,15 @@ function playerStats(list) {
     }
     if (!m.stats) continue;
     for (const [pid, ps] of Object.entries(m.stats.players ?? {})) {
-      if (Number(ps.team) === tid && out.has(Number(pid))) out.get(Number(pid)).assists += ps.assists ?? 0;
+      if (Number(ps.team) !== tid || !out.has(Number(pid))) continue;
+      const s = out.get(Number(pid));
+      s.assists += ps.assists ?? 0; s.passes += ps.passes ?? 0; s.lost += ps.lost ?? 0;
     }
     const best = Number(m.stats.best?.[tid]);
     if (best && out.has(best)) out.get(best).best++;
   }
+  // Passningsprocent = lyckade passningar / (lyckade + brutna). Saknas när spelaren inte har några passningar i statistiken.
+  for (const s of out.values()) s.passPct = s.passes + s.lost ? Math.round((s.passes / (s.passes + s.lost)) * 100) : null;
   for (const p of data.squad) {
     const s = get(p.id, p.name, p.shirt);
     Object.assign(s, { inSquad: true, name: p.name, shirt: p.shirt, age: p.age, value: p.value, injury: p.injury });
@@ -255,8 +258,8 @@ function matchesView() {
 
 // ---------- Spelare ----------
 
-const COLS = [["shirt", "Nr", "l"], ["name", "Spelare", "l"], ["age", "Ålder"], ["apps", "Matcher"], ["V", "Vinster"], ["goals", "Mål"],
-  ["assists", "Assist", "stats"], ["best", "Bäst i laget", "stats"], ["yellow", "Gula"], ["red", "Röda"], ["value", "Värde"]];
+const COLS = [["shirt", "Nr", "l"], ["name", "Spelare", "l"], ["age", "Ålder"], ["apps", "Matcher"], ["goals", "Mål"],
+  ["assists", "Assist", "stats"], ["passPct", "Passning %", "stats"], ["best", "Bäst i laget", "stats"], ["yellow", "Gula"], ["red", "Röda"]];
 
 function playersView() {
   const list = inCat();
@@ -276,7 +279,7 @@ function playersView() {
     const v = p[k];
     if (k === "name") return `${esc(v)}${p.injury ? '<span class="tag">skadad</span>' : ""}${p.inSquad ? "" : '<span class="tag">lämnat</span>'}`;
     if (v == null) return "–";
-    if (k === "value") return v ? compact.format(v) : "–";
+    if (k === "passPct") return `${fmt.format(v)} %`;
     return typeof v === "number" ? fmt.format(v) : esc(v);
   };
   return `<div class="page">
