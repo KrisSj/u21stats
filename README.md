@@ -5,17 +5,20 @@ Sidan samlar all data vi kan få ut från lagets **U21-seriematcher** och **U21-
 Datan hämtas från ManagerZones XML-flöden av en GitHub Action och sparas som JSON i `data/`.
 
 ## Det här visar sidan
-- **Översikt:** spelade matcher, V–O–F, poäng, målskillnad, mål per match, hållna nollor, publiksnitt,
-  resultat per tävling, skytteliga och lagets snittstatistik (bollinnehav, skott, passningar osv.).
-- **Matcher:** alla U21-matcher. Klicka på en match för att se laguppställningar för båda lagen,
-  mål med minut, assist, kort, byten, lagets bästa spelare och matchstatistik.
-- **Spelare:** sorterbar tabell med matcher, V/O/F, mål, assist, kort, passningar, räddningar,
-  ålder, värde och lön. Spelare som lämnat truppen kan visas också.
+- **Översikt:** senaste resultatet stort överst, ett säsongsband med målskillnaden per match,
+  de senaste matcherna, form, V–O–F, mål per match, hållna nollor, publiksnitt, skytteliga och
+  lagets snittstatistik (bollinnehav, skott, passningar osv.) när den finns.
+  Innan första matchen visar översikten när säsongen börjar, kommande matcher och truppen.
+- **Matcher:** alla U21-matcher per månad. Klicka på en match för att se laguppställningar för båda lagen,
+  mål, assist, kort, byten och matchstatistik.
+- **Spelare:** sorterbar tabell med ålder, matcher, vinster, mål, assist, bäst i laget, kort och värde.
+  Assist och bäst i laget visas bara när matchstatistiken finns.
 
 Alla vyer kan filtreras på *Alla U21*, *U21-serien* eller *U21-cuper*.
 
-Designen går i klubbens färger: marinblått `#1f2f4a`, vitt och krämbeige `#f3ead8`. Logotypen ligger i
-`assets/logo.png` och fliken använder `assets/favicon.png`. Sidan har ett mörkt läge som följer enhetens inställning.
+Designen går i klubbens färger: marinblått `#1f2f4a`, vitt och krämbeige `#f3ead8`, med Source Serif 4
+för rubriker och resultat och IBM Plex Sans för text och siffror. Typsnitten ligger i `assets/fonts/`
+(båda under SIL Open Font License). Logotypen ligger i `assets/logo.png` och fliken använder `assets/favicon.png`.
 
 ## Kom igång
 1. **Slå på GitHub Pages:** Settings → Pages → *Deploy from a branch*. Välj grenen och mappen `/ (root)`.
