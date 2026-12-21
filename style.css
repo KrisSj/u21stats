@@ -20,6 +20,7 @@
   --sans: "IBM Plex Sans", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
+html { scrollbar-gutter: stable; }
 body { margin: 0; background: var(--paper); color: var(--navy); font: 15px/1.5 var(--sans); }
 a { color: var(--navy); text-underline-offset: 2px; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
@@ -36,7 +37,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .mast .name { font: 700 1.5rem/1.1 var(--serif); letter-spacing: -0.01em; margin: 0; }
 .mast .name span { font: 500 0.78rem/1 var(--sans); letter-spacing: 0.16em; margin-left: 8px; color: var(--navy-2); vertical-align: 3px; }
 .views { margin-left: auto; display: flex; gap: 28px; font-size: 0.9rem; }
-.views a { color: var(--navy-2); text-decoration: none; padding-bottom: 3px; border-bottom: 2px solid transparent; }
+.views a { color: var(--navy-2); text-decoration: none; padding-bottom: 3px; border-bottom: 2px solid transparent; display: inline-flex; flex-direction: column; align-items: center; }
+/* Reservera bredden för fet text, så att menyn inte flyttar sig när en vy väljs */
+.sub button { display: inline-flex; flex-direction: column; align-items: center; }
+.views a::after, .sub button::after { content: attr(data-label); font-weight: 600; height: 0; overflow: hidden; visibility: hidden; }
 .views a[aria-current="page"] { color: var(--navy); font-weight: 600; border-bottom-color: var(--navy); }
 .sub { display: flex; gap: 20px; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 0.82rem; color: var(--navy-2); }
 .sub button[aria-pressed="true"] { color: var(--navy); font-weight: 600; }
