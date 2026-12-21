@@ -64,7 +64,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hc .crest-box { position: absolute; right: 0; top: 50%; height: 175%; aspect-ratio: 1; transform: translate(49.85%, -50%); }
 .hc .crest { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* Bernie, biet i emblemet, flyger ut ur loggan med en streckad bana bakom sig */
-.hc .bernie { position: absolute; left: -26%; top: 26%; width: 7.5%; height: auto; }
+.hc .bernie { position: absolute; left: -24.5%; top: 26.7%; width: 6%; height: auto; }
 .hc .trail { position: absolute; left: -19.5%; top: 28.5%; width: 26%; height: 9%; overflow: visible; }
 .hc .trail path { fill: none; stroke: #d9c9a8; stroke-width: 2.4; stroke-dasharray: 6 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 @media (max-width: 899px) { .hc .crest-box { height: 120%; } }
