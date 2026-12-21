@@ -55,7 +55,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .res.K { border: 1.5px dashed var(--navy-3); }
 
 /* Rubrikresultatet */
-.hero { background: var(--cream); margin-top: 36px; padding: 40px 0 36px; }
+.hero { background: var(--cream); margin-top: 36px; padding: 40px 0 36px; position: relative; }
+.hero > .page { position: relative; z-index: 3; }
+/* Klubbens emblem, kapat mitt i H:et vid skärmkanten. Inuti rutan helt täckande,
+   utanför den lätt genomskinligt så att rutans kant syns genom emblemet. */
+html, body { overflow-x: clip; }
+.hc { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.hc.in { overflow: hidden; }
+.hc img { position: absolute; right: 0; top: 50%; height: 175%; transform: translate(49.67%, -50%); }
+.hc.out img { opacity: 0.82; }
+@media (max-width: 1399px) { .hc img { height: 84%; } }
 .kicker { grid-column: 2 / 12; display: flex; align-items: center; gap: 10px; font-size: 0.82rem; color: var(--navy-2); }
 .kicker b { color: var(--navy); font-weight: 600; }
 .score { grid-column: 2 / 6; font: 600 10.5rem/0.82 var(--serif); letter-spacing: -0.04em; margin: 20px 0 0; white-space: nowrap; }
@@ -191,6 +200,8 @@ table.players { width: 100%; border-collapse: collapse; margin-top: 8px; }
   .mast .name { font-size: 1.3rem; }
   .views { margin-left: 0; width: 100%; gap: 22px; }
   .hero { margin-top: 24px; padding: 28px 0; }
+  .hc img { height: 210px; }
+  .hero.pre .hc { display: none; }
   .kicker, .score, .score.date, .teams, .score.date + .teams { grid-column: 1 / -1; }
   .kicker { align-items: flex-start; }
   .score { font-size: 6.5rem; margin-top: 18px; }
