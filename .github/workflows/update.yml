@@ -1,0 +1,48 @@
+name: Uppdatera U21-data
+
+# Hämtar U21-matcherna från ManagerZone och sparar dem i data/.
+# Just nu körs flödet bara manuellt: Actions → Uppdatera U21-data → Run workflow.
+# När nästa säsong börjar: ta bort # framför de två schedule-raderna nedan, så hämtas data varannan timme.
+on:
+  # schedule:
+  #   - cron: "23 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Hämta om detaljer och statistik för alla matcher"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/fetch.mjs
+      - run: node scripts/details.mjs ${{ inputs.force && '--force' || '' }}
+      - run: node scripts/stats.mjs ${{ inputs.force && '--force' || '' }}
+      - run: node scripts/bundle.mjs
+      - name: Spara ny data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "Ingen ny data."
+          else
+            git commit -m "Uppdatera U21-data"
+            git pull --rebase
+            git push
+          fi

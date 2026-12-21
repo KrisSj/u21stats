@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ManagerZone_MatchList>
+<Match id="1639513354" date="2026-12-21 14:00" status="playing" type="friendly_series" typeName="[Pool] U18 - Daily #7334" typeId="815115">
+ <Team field="home" goals="0" teamId="1013662" teamName="Vinará FC" countryShortname="ar"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1639482976" date="2026-12-21 14:00" status="playing" type="friendly_series" typeName="[Pool] U18 - Daily #7324" typeId="815031">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="677101" teamName="东方环宇股份队" countryShortname="cn"/>
+</Match><Match id="1638921438" date="2026-12-21 15:45" status="playing" type="u18_world_league" typeName="Top Series" typeId="1">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="39827" teamName="MAFFIAN" countryShortname="se"/>
+</Match><Match id="1640843934" date="2026-12-21 17:00" status="scheduled" type="cup_playoff" typeName="U18 Season Break Cup - S100" typeId="35012">
+ <Team field="home" goals="0" teamId="453676" teamName="Ipro Demiga Fútbol Club" countryShortname="ar"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1639094914" date="2026-12-21 17:00" status="scheduled" type="cup_group" typeName="Keepers Cup - S100" typeId="35005">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="230681" teamName="BUZZIDA FC" countryShortname="br"/>
+</Match><Match id="1638881309" date="2026-12-21 17:30" status="scheduled" type="world_league" typeName="div1.1" typeId="2">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="35928" teamName="Six Pac FC" countryShortname="se"/>
+</Match><Match id="1639020980" date="2026-12-21 18:00" status="scheduled" type="u23_world_league" typeName="div5.100" typeId="221">
+ <Team field="home" goals="0" teamId="667545" teamName="【№1】动感超淫之※红魔鬼※红霸天下" countryShortname="cn"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1640740993" date="2026-12-21 19:00" status="scheduled" type="private_cup_playoff" typeName="Angels Cup, Gothenburg 2026" typeId="313450">
+ <Team field="home" goals="0" teamId="1166136" teamName="Sr. Neri FC" countryShortname="br"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1639206532" date="2026-12-21 19:00" status="scheduled" type="private_cup_group" typeName="Headquarters Cup, Linköping 2026" typeId="313471">
+ <Team field="home" goals="0" teamId="473653" teamName="Paso FC" countryShortname="ar"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1640584039" date="2026-12-21 19:00" status="scheduled" type="cup_playoff" typeName="Season Break Cup - S100" typeId="35010">
+ <Team field="home" goals="0" teamId="164283" teamName="Chelsea Headhunters" countryShortname="sx"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1640844789" date="2026-12-21 19:00" status="scheduled" type="friendly" typeName="" typeId="">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="936058" teamName="köy takımı fk" countryShortname="tr"/>
+</Match><Match id="1639391776" date="2026-12-21 22:00" status="scheduled" type="cup_group" typeName="Federation Tour 41 Cup - All 4 one United To Be The Best" typeId="35017">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="229885" teamName="Lupere FC" countryShortname="br"/>
+</Match><Match id="1638846261" date="2026-12-22 11:00" status="scheduled" type="friendly_series" typeName="U-18 Top Elo" typeId="812844">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="215691" teamName="JFSP" countryShortname="br"/>
+</Match><Match id="1639513360" date="2026-12-22 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7334" typeId="815115">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="414406" teamName="Twierdza Wroclaw" countryShortname="pl"/>
+</Match><Match id="1639482986" date="2026-12-22 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7324" typeId="815031">
+ <Team field="home" goals="0" teamId="1172570" teamName="Base Flamengo" countryShortname="br"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1639094916" date="2026-12-22 17:00" status="scheduled" type="cup_group" typeName="Keepers Cup - S100" typeId="35005">
+ <Team field="home" goals="0" teamId="365805" teamName="FC Cobra" countryShortname="ee"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1639206533" date="2026-12-22 19:00" status="scheduled" type="private_cup_group" typeName="Headquarters Cup, Linköping 2026" typeId="313471">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="996219" teamName="Falckner FC" countryShortname="ar"/>
+</Match><Match id="1640750086" date="2026-12-22 21:00" status="scheduled" type="cup_playoff" typeName="Winter Cup - 2026" typeId="34701">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="200730" teamName="Reklinek SSA" countryShortname="pl"/>
+</Match><Match id="1639391780" date="2026-12-22 22:00" status="scheduled" type="cup_group" typeName="Federation Tour 41 Cup - All 4 one United To Be The Best" typeId="35017">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="70003" teamName="Protegéerna" countryShortname="se"/>
+</Match><Match id="1638846264" date="2026-12-23 11:00" status="scheduled" type="friendly_series" typeName="U-18 Top Elo" typeId="812844">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="378643" teamName="Modlau" countryShortname="pl"/>
+</Match><Match id="1639513366" date="2026-12-23 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7334" typeId="815115">
+ <Team field="home" goals="0" teamId="801863" teamName="Star State Warriors" countryShortname="tr"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1639482994" date="2026-12-23 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7324" typeId="815031">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="101966" teamName="12 Monkeys" countryShortname="dk"/>
+</Match><Match id="1638846277" date="2026-12-24 11:00" status="scheduled" type="friendly_series" typeName="U-18 Top Elo" typeId="812844">
+ <Team field="home" goals="0" teamId="373367" teamName="Yelonki Juniors" countryShortname="pl"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1639483003" date="2026-12-24 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7324" typeId="815031">
+ <Team field="home" goals="0" teamId="31411" teamName="VfL Wolfsburg" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1639513375" date="2026-12-24 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7334" typeId="815115">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="50689" teamName="Hermanö Oilers" countryShortname="se"/>
+</Match><Match id="1639094922" date="2026-12-24 17:00" status="scheduled" type="cup_group" typeName="Keepers Cup - S100" typeId="35005">
+ <Team field="home" goals="0" teamId="1411648" teamName="Gala" countryShortname="id"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1638846282" date="2026-12-25 11:00" status="scheduled" type="friendly_series" typeName="U-18 Top Elo" typeId="812844">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="284748" teamName="MUSHIBA FC" countryShortname="br"/>
+</Match><Match id="1639483011" date="2026-12-25 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7324" typeId="815031">
+ <Team field="home" goals="0" teamId="105841" teamName="Chelmza Team" countryShortname="pl"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1639513384" date="2026-12-25 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7334" typeId="815115">
+ <Team field="home" goals="0" teamId="21633" teamName="Malmö White Knights" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1639094926" date="2026-12-25 17:00" status="scheduled" type="cup_group" typeName="Keepers Cup - S100" typeId="35005">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="427345" teamName="Amboy FC" countryShortname="ar"/>
+</Match><Match id="1639391785" date="2026-12-25 22:00" status="scheduled" type="cup_group" typeName="Federation Tour 41 Cup - All 4 one United To Be The Best" typeId="35017">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="704244" teamName="☆冰谷☆〓战狼〓让掩月宗再次伟大" countryShortname="cn"/>
+</Match><Match id="1638846293" date="2026-12-26 11:00" status="scheduled" type="friendly_series" typeName="U-18 Top Elo" typeId="812844">
+ <Team field="home" goals="0" teamId="411008" teamName="SocceroS Zory" countryShortname="pl"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1639513395" date="2026-12-26 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7334" typeId="815115">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="994547" teamName="Bigote" countryShortname="ar"/>
+</Match><Match id="1639483017" date="2026-12-26 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7324" typeId="815031">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="153716" teamName="Gotnord" countryShortname="pl"/>
+</Match><Match id="1639391790" date="2026-12-26 22:00" status="scheduled" type="cup_group" typeName="Federation Tour 41 Cup - All 4 one United To Be The Best" typeId="35017">
+ <Team field="home" goals="0" teamId="272319" teamName="Diamante Negro DK - VV" countryShortname="br"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1638846301" date="2026-12-27 11:00" status="scheduled" type="friendly_series" typeName="U-18 Top Elo" typeId="812844">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="51951" teamName="Kingpins" countryShortname="se"/>
+</Match><Match id="1639483024" date="2026-12-27 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7324" typeId="815031">
+ <Team field="home" goals="0" teamId="861720" teamName="Saco FC" countryShortname="dk"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1639513402" date="2026-12-27 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7334" typeId="815115">
+ <Team field="home" goals="0" teamId="230899" teamName="Zuera Never End MZC" countryShortname="br"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1638846308" date="2026-12-28 11:00" status="scheduled" type="friendly_series" typeName="U-18 Top Elo" typeId="812844">
+ <Team field="home" goals="0" teamId="39827" teamName="MAFFIAN" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1639483034" date="2026-12-28 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7324" typeId="815031">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="380919" teamName="Newcastle United" countryShortname="pl"/>
+</Match><Match id="1639513408" date="2026-12-28 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7334" typeId="815115">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="1254429" teamName="Pagos FC" countryShortname="gr"/>
+</Match><Match id="1639094930" date="2026-12-28 17:00" status="scheduled" type="cup_group" typeName="Keepers Cup - S100" typeId="35005">
+ <Team field="home" goals="0" teamId="286266" teamName="☆ PERÓXIDOS ☆" countryShortname="br"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1639391792" date="2026-12-28 22:00" status="scheduled" type="cup_group" typeName="Federation Tour 41 Cup - All 4 one United To Be The Best" typeId="35017">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="415874" teamName="Sielce Warszawa" countryShortname="pl"/>
+</Match><Match id="1638846318" date="2026-12-29 11:00" status="scheduled" type="friendly_series" typeName="U-18 Top Elo" typeId="812844">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="553858" teamName="Ⅎɔ Ⅎı̣ɹɐʇꓤoɯ" countryShortname="tr"/>
+</Match><Match id="1639483043" date="2026-12-29 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7324" typeId="815031">
+ <Team field="home" goals="0" teamId="64115" teamName="Team Rocco" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1639513416" date="2026-12-29 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7334" typeId="815115">
+ <Team field="home" goals="0" teamId="341165" teamName="THE CRYSTAL SHIP" countryShortname="ro"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1639094934" date="2026-12-29 17:00" status="scheduled" type="cup_group" typeName="Keepers Cup - S100" typeId="35005">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="424364" teamName="Golondrinas Akd FC" countryShortname="ar"/>
+</Match><Match id="1639391795" date="2026-12-29 22:00" status="scheduled" type="cup_group" typeName="Federation Tour 41 Cup - All 4 one United To Be The Best" typeId="35017">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="710400" teamName="☆冰谷☆〓嗜血〓杀戮ヤ艺术" countryShortname="cn"/>
+</Match><Match id="1639483051" date="2026-12-30 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7324" typeId="815031">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="772465" teamName="Aysouraguán" countryShortname="es"/>
+</Match><Match id="1639513430" date="2026-12-30 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7334" typeId="815115">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="35470" teamName="Gullbergs Kaj" countryShortname="se"/>
+</Match><Match id="1639483057" date="2026-12-31 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7324" typeId="815031">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="854068" teamName="Barnten" countryShortname="de"/>
+</Match><Match id="1639513438" date="2026-12-31 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7334" typeId="815115">
+ <Team field="home" goals="0" teamId="770913" teamName="As Melfi 1929" countryShortname="it"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1639094936" date="2026-12-31 17:00" status="scheduled" type="cup_group" typeName="Keepers Cup - S100" typeId="35005">
+ <Team field="home" goals="0" teamId="130335" teamName="Cuerva fc ...... a tope" countryShortname="ar"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1639391797" date="2026-12-31 22:00" status="scheduled" type="cup_group" typeName="Federation Tour 41 Cup - All 4 one United To Be The Best" typeId="35017">
+ <Team field="home" goals="0" teamId="229885" teamName="Lupere FC" countryShortname="br"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1639483067" date="2027-01-01 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7324" typeId="815031">
+ <Team field="home" goals="0" teamId="18346" teamName="Nytäppet Fc" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1639513439" date="2027-01-01 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7334" typeId="815115">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="138887" teamName="Violent Waves" countryShortname="us"/>
+</Match><Match id="1639094941" date="2027-01-01 17:00" status="scheduled" type="cup_group" typeName="Keepers Cup - S100" typeId="35005">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="60295" teamName="Idrottsklubben -03" countryShortname="se"/>
+</Match><Match id="1639391801" date="2027-01-01 22:00" status="scheduled" type="cup_group" typeName="Federation Tour 41 Cup - All 4 one United To Be The Best" typeId="35017">
+ <Team field="home" goals="0" teamId="70003" teamName="Protegéerna" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1639513453" date="2027-01-02 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7334" typeId="815115">
+ <Team field="home" goals="0" teamId="209209" teamName="Fc White Angels" countryShortname="pl"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1639483076" date="2027-01-02 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7324" typeId="815031">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="230899" teamName="Zuera Never End MZC" countryShortname="br"/>
+</Match><Match id="1639483082" date="2027-01-03 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7324" typeId="815031">
+ <Team field="home" goals="0" teamId="17510" teamName="Juoksengi" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1639513458" date="2027-01-03 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7334" typeId="815115">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="574092" teamName="◇Mz.梦◆Parma Calcio 1913" countryShortname="cn"/>
+</Match><Match id="1639513465" date="2027-01-04 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7334" typeId="815115">
+ <Team field="home" goals="0" teamId="384990" teamName="FC Norkins" countryShortname="pl"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1639483092" date="2027-01-04 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7324" typeId="815031">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="340979" teamName="FC UNIREA Alba Iulia" countryShortname="ro"/>
+</Match><Match id="1639483096" date="2027-01-05 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7324" typeId="815031">
+ <Team field="home" goals="0" teamId="677101" teamName="东方环宇股份队" countryShortname="cn"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1639513475" date="2027-01-05 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7334" typeId="815115">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="1013662" teamName="Vinará FC" countryShortname="ar"/>
+</Match><Match id="1639513481" date="2027-01-06 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7334" typeId="815115">
+ <Team field="home" goals="0" teamId="414406" teamName="Twierdza Wroclaw" countryShortname="pl"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1639483106" date="2027-01-06 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7324" typeId="815031">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="1172570" teamName="Base Flamengo" countryShortname="br"/>
+</Match><Match id="1639483114" date="2027-01-07 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7324" typeId="815031">
+ <Team field="home" goals="0" teamId="101966" teamName="12 Monkeys" countryShortname="dk"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1639513487" date="2027-01-07 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7334" typeId="815115">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="801863" teamName="Star State Warriors" countryShortname="tr"/>
+</Match><Match id="1639513496" date="2027-01-08 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7334" typeId="815115">
+ <Team field="home" goals="0" teamId="50689" teamName="Hermanö Oilers" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+</Match><Match id="1639483123" date="2027-01-08 14:00" status="scheduled" type="friendly_series" typeName="[Pool] U18 - Daily #7324" typeId="815031">
+ <Team field="home" goals="0" teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se"/>
+ <Team field="away" goals="0" teamId="31411" teamName="VfL Wolfsburg" countryShortname="se"/>
+</Match></ManagerZone_MatchList>

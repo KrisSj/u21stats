@@ -1,0 +1,315 @@
+{
+  "id": 1636825335,
+  "date": "2026-12-09 13:30:00",
+  "spectators": 163,
+  "teams": [
+    {
+      "id": 19258,
+      "name": "Worst Team Ever FC",
+      "short": "WTE",
+      "country": "SE",
+      "field": "home",
+      "goals": 1,
+      "players": [
+        {
+          "id": 232897373,
+          "name": "Milosz Majorski",
+          "shirt": 22,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 232650401,
+          "name": "Sture Biörnberg",
+          "shirt": 25,
+          "goals": 1,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 232732022,
+          "name": "Erik Sundström",
+          "shirt": 30,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234018020,
+          "name": "Vilhelm Grelsson",
+          "shirt": 182,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 232916763,
+          "name": "Frank Smitt",
+          "shirt": 24,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 233603048,
+          "name": "Tommy Lundgren",
+          "shirt": 14,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 233675045,
+          "name": "Lucas Klack",
+          "shirt": 8,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 232691199,
+          "name": "Sten Do Dachri",
+          "shirt": 21,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 232567699,
+          "name": "Agne Forssberg",
+          "shirt": 29,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 1
+        },
+        {
+          "id": 232559455,
+          "name": "Langsam Killer",
+          "shirt": 174,
+          "goals": 0,
+          "own": 0,
+          "yellow": 1,
+          "red": 0
+        },
+        {
+          "id": 234586312,
+          "name": "Conrado Braga",
+          "shirt": 181,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 233826579,
+          "name": "Cristofer Morales",
+          "shirt": 173,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 233806264,
+          "name": "Björn Hellqvist",
+          "shirt": 10,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 233659122,
+          "name": "Bernt Hedling",
+          "shirt": 16,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 233520717,
+          "name": "Ralf Lundin",
+          "shirt": 168,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 232893285,
+          "name": "Ingvar Colin",
+          "shirt": 177,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        }
+      ]
+    },
+    {
+      "id": 46272,
+      "name": "ʱᵒᶰᶹᶰᶢ ᶳᵏ",
+      "short": "HN",
+      "country": "SE",
+      "field": "away",
+      "goals": 1,
+      "players": [
+        {
+          "id": 234440832,
+          "name": "Xavier Angel Poe",
+          "shirt": 106,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235379026,
+          "name": "Mikael Brandin",
+          "shirt": 232,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235379027,
+          "name": "Elliot Åman",
+          "shirt": 222,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235482524,
+          "name": "Calle Kihlman",
+          "shirt": 241,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234940399,
+          "name": "Anders Runeberg",
+          "shirt": 237,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235648758,
+          "name": "Nils Vidman",
+          "shirt": 216,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234940186,
+          "name": "Verner Hjälm",
+          "shirt": 227,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234440833,
+          "name": "Ási Brzęczyszczykiewicz",
+          "shirt": 247,
+          "goals": 1,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235723357,
+          "name": "Andy Sjögren",
+          "shirt": 246,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235761518,
+          "name": "Hugo Skålberg",
+          "shirt": 235,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 232713456,
+          "name": "Hp Fyra",
+          "shirt": 250,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234940265,
+          "name": "Hudik Seabode",
+          "shirt": 224,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234940338,
+          "name": "Magnus Termander",
+          "shirt": 231,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235604932,
+          "name": "Mattias Lindström",
+          "shirt": 25,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234940249,
+          "name": "Aytuğ Včelák",
+          "shirt": 225,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235671664,
+          "name": "Detlef í Lon Jacobsen",
+          "shirt": 229,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        }
+      ]
+    }
+  ]
+}

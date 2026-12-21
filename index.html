@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U21-satsningen</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="brand">
+        <span class="badge">U21</span>
+        <div>
+          <h1 id="team-name">U21-satsningen</h1>
+          <p class="sub" id="team-sub">Laddar…</p>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-view="overview" aria-selected="true">Översikt</button>
+        <button role="tab" data-view="matches">Matcher</button>
+        <button role="tab" data-view="players">Spelare</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="notice" class="notice" hidden></div>
+
+    <div class="filters" role="group" aria-label="Tävling">
+      <span class="filter-label">Tävling</span>
+      <button data-cat="all" aria-pressed="true">Alla U21</button>
+      <button data-cat="serie" aria-pressed="false">U21-serien</button>
+      <button data-cat="cup" aria-pressed="false">U21-cuper</button>
+    </div>
+
+    <section id="view-overview" class="view">
+      <div class="tiles" id="tiles"></div>
+      <div class="grid2">
+        <div class="card">
+          <h2>Per tävling</h2>
+          <div id="competitions"></div>
+        </div>
+        <div class="card">
+          <h2>Skytteliga</h2>
+          <div id="scorers"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Senaste matcherna</h2>
+        <div id="recent"></div>
+      </div>
+      <div class="card" id="team-stats-card" hidden>
+        <h2>Matchstatistik, snitt per match</h2>
+        <div id="team-stats"></div>
+      </div>
+    </section>
+
+    <section id="view-matches" class="view" hidden>
+      <div class="card">
+        <h2>Matcher <span class="muted" id="match-count"></span></h2>
+        <p class="muted small">Klicka på en match för laguppställningar, mål, kort och statistik.</p>
+        <div id="match-list"></div>
+      </div>
+    </section>
+
+    <section id="view-players" class="view" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>Spelare</h2>
+          <label class="check"><input type="checkbox" id="only-squad" checked> Bara spelare i truppen</label>
+        </div>
+        <p class="muted small">Klicka på en rubrik för att sortera. Passningar, assist och räddningar kräver matchstatistik.</p>
+        <div class="table-scroll"><table id="player-table" class="data"></table></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p class="muted small" id="updated"></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

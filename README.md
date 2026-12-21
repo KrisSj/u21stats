@@ -1,0 +1,54 @@
+# U21-satsningen
+
+En statisk sida för U21-satsningen i fotbollslaget (team-ID **46272**) på ManagerZone.
+Sidan samlar all data vi kan få ut från lagets **U21-seriematcher** och **U21-cuper**.
+Datan hämtas från ManagerZones XML-flöden av en GitHub Action och sparas som JSON i `data/`.
+
+## Det här visar sidan
+- **Översikt:** spelade matcher, V–O–F, poäng, målskillnad, mål per match, hållna nollor, publiksnitt,
+  resultat per tävling, skytteliga och lagets snittstatistik (bollinnehav, skott, passningar osv.).
+- **Matcher:** alla U21-matcher. Klicka på en match för att se laguppställningar för båda lagen,
+  mål med minut, assist, kort, byten, lagets bästa spelare och matchstatistik.
+- **Spelare:** sorterbar tabell med matcher, V/O/F, mål, assist, kort, passningar, räddningar,
+  ålder, värde och lön. Spelare som lämnat truppen kan visas också.
+
+Alla vyer kan filtreras på *Alla U21*, *U21-serien* eller *U21-cuper*.
+
+## Kom igång
+1. **Slå på GitHub Pages:** Settings → Pages → *Deploy from a branch*. Välj grenen och mappen `/ (root)`.
+2. **Ge flödet rätt att pusha:** Settings → Actions → General → *Workflow permissions* → *Read and write*.
+3. **Hämta data:** Actions → *Uppdatera U21-data* → *Run workflow*.
+4. **När nästa säsong börjar:**
+   - sätt `season_start` i `config.json` till säsongens första dag, t.ex. `"2027-02-01"`, så visas bara den säsongens matcher;
+   - slå på automatisk hämtning varannan timme genom att ta bort `#` framför `schedule` i `.github/workflows/update.yml`.
+
+## Inställningar (`config.json`)
+- `sport_id` (1 = fotboll), `team_id`, `username`
+- `max_age`: äldsta ålder som räknas till U21-truppen (21)
+- `series_types`: matchtyper som räknas som U21-serien (`u21_league`)
+- `cup_pattern`: reguljärt uttryck som cupens namn ska matcha för att räknas som U21-cup (`\bU21\b`)
+- `cup_exclude_types`: matchtyper som aldrig tas med (`u21_world_league`)
+- `season_start`: datum. Matcher före datumet visas inte. Lämna tomt för att visa allt i arkivet.
+
+## Så hämtas datan
+| Skript | Källa hos ManagerZone | Sparar |
+|---|---|---|
+| `scripts/fetch.mjs` | `manager_data`, `team_playerlist`, `team_matchlist` (spelade + kommande) | `data/team.json`, `data/players.json` (U21-truppen), `data/player_history.json` (ålder/värde/lön per dag), `data/matches.json` (arkivet) |
+| `scripts/details.mjs` | `match_info.php` | `data/match/<id>.json`: laguppställningar, mål, självmål, kort, publik |
+| `scripts/stats.mjs` | matchviewerns `getMatchFiles.php?type=stats` | `data/match/<id>-stats.json`: bollinnehav, skott, passningar, tacklingar, assist, räddningar, byten, taktikbyten, bästa spelare |
+| `scripts/bundle.mjs` | – | `data/bundle.json`, den enda fil sidan läser |
+
+MZ:s matchlista räcker bara ett par veckor bakåt. Därför sparas matcherna i `data/matches.json` mellan körningarna,
+och flödet behöver köras regelbundet under säsongen så att inga matcher missas.
+
+Matchviewerns statistik svarar ibland tomt, och från vissa nätverk alltid tomt. Från GitHub Actions brukar den fungera.
+Matcher som saknar statistik försöker hämtas igen vid nästa körning.
+
+## Lokalt
+```bash
+npm install
+npm run update           # hämtar allt från managerzone.com och bygger data/bundle.json
+npm test                 # testar tolkningen av MZ:s XML
+npx serve .              # öppna http://localhost:3000
+```
+`npm run fetch:fixtures` läser exempel-XML i `test/fixtures/` i stället för MZ. Observera att det skriver över `data/`.
