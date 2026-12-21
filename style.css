@@ -73,7 +73,7 @@ h2 { font: 600 1.2rem/1.3 var(--serif); margin: 0; }
 .band { margin-top: 34px; }
 .strip-scroll { overflow-x: auto; }
 .strip, .axis { display: grid; grid-auto-flow: column; }
-.strip { height: 150px; position: relative; margin-top: 14px; }
+.strip { height: 170px; position: relative; margin-top: 14px; }
 .strip::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--navy-3); }
 .slot { position: relative; }
 .bar { position: absolute; left: 25%; right: 25%; border-radius: 2px; z-index: 1; }
