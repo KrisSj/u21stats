@@ -1,0 +1,17 @@
+{
+  "name": "u21stats",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch": "node scripts/fetch.mjs",
+    "fetch:fixtures": "node scripts/fetch.mjs --fixtures",
+    "details": "node scripts/details.mjs",
+    "stats": "node scripts/stats.mjs",
+    "bundle": "node scripts/bundle.mjs",
+    "update": "node scripts/fetch.mjs && node scripts/details.mjs && node scripts/stats.mjs && node scripts/bundle.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^4.5.0"
+  }
+}

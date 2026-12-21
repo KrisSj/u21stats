@@ -1,0 +1,10 @@
+{
+  "sport_id": 1,
+  "team_id": 46272,
+  "username": "nnybfu",
+  "max_age": 21,
+  "series_types": ["u21_league"],
+  "cup_pattern": "\\bU21\\b",
+  "cup_exclude_types": ["u21_world_league"],
+  "season_start": ""
+}

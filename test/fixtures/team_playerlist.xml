@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ManagerZone_PlayerList>
+ <TeamPlayers teamId="46272" teamName="ʱᵒᶰᶹᶰᶢ ᶳᵏ" countryShortname="se" teamCurrency="SEK">
+  <Player id="219768846" name="Staffan Eckegren" shirtNo="1" age="35" birthSeason="65" birthDay="1" height="194" weight="96" value="13390704" salary="156570" countryShortname="se" injuryType="" injuryDays="" junior="0"/>
+  <Player id="220252708" name="Gong Lin Yin" shirtNo="2" age="34" birthSeason="66" birthDay="1" height="172" weight="80" value="13301883" salary="203351" countryShortname="cn" injuryType="" injuryDays="" junior="0"/>
+  <Player id="222816777" name="Yerko Rey" shirtNo="3" age="31" birthSeason="69" birthDay="1" height="179" weight="79" value="13270608" salary="191569" countryShortname="cl" injuryType="" injuryDays="" junior="0"/>
+  <Player id="221843208" name="Loris Pier" shirtNo="4" age="32" birthSeason="68" birthDay="1" height="161" weight="59" value="12716415" salary="194984" countryShortname="de" injuryType="" injuryDays="" junior="0"/>
+  <Player id="220551061" name="Malcolm Lindström" shirtNo="5" age="34" birthSeason="66" birthDay="1" height="186" weight="82" value="13143006" salary="156325" countryShortname="se" injuryType="" injuryDays="" junior="0"/>
+  <Player id="223554749" name="Lamine Jamal" shirtNo="6" age="31" birthSeason="69" birthDay="1" height="193" weight="91" value="13450752" salary="388317" countryShortname="es" injuryType="" injuryDays="" junior="0"/>
+  <Player id="221543044" name="Jakob Lundin" shirtNo="7" age="33" birthSeason="67" birthDay="1" height="180" weight="82" value="13835434" salary="174629" countryShortname="se" injuryType="" injuryDays="" junior="0"/>
+  <Player id="222515483" name="Patrik Wahlström" shirtNo="8" age="32" birthSeason="68" birthDay="1" height="166" weight="75" value="18039420" salary="262761" countryShortname="se" injuryType="" injuryDays="" junior="0"/>
+  <Player id="220629548" name="Rune Fredriksson" shirtNo="9" age="34" birthSeason="66" birthDay="1" height="188" weight="84" value="14116284" salary="154346" countryShortname="se" injuryType="" injuryDays="" junior="0"/>
+  <Player id="220846339" name="Juan Manuel Vargas" shirtNo="10" age="34" birthSeason="66" birthDay="1" height="167" weight="70" value="15807636" salary="172431" countryShortname="pe" injuryType="" injuryDays="" junior="0"/>
+  <Player id="220662381" name="Sten Wennersten" shirtNo="11" age="34" birthSeason="66" birthDay="1" height="181" weight="84" value="13792275" salary="166892" countryShortname="se" injuryType="" injuryDays="" junior="0"/>
+  <Player id="221505297" name="Markus Wallman" shirtNo="12" age="33" birthSeason="67" birthDay="1" height="173" weight="73" value="12062767" salary="161272" countryShortname="se" injuryType="" injuryDays="" junior="0"/>
+  <Player id="223428176" name="Kristján Kipper" shirtNo="13" age="31" birthSeason="69" birthDay="1" height="161" weight="66" value="12003345" salary="223465" countryShortname="ee" injuryType="" injuryDays="" junior="0"/>
+  <Player id="220604168" name="Osvald Ennegren" shirtNo="14" age="34" birthSeason="66" birthDay="1" height="176" weight="71" value="14891904" salary="177597" countryShortname="se" injuryType="" injuryDays="" junior="0"/>
+  <Player id="226869245" name="Ryszard Rawa" shirtNo="15" age="27" birthSeason="73" birthDay="1" height="190" weight="95" value="12313593" salary="251963" countryShortname="pl" injuryType="" injuryDays="" junior="0"/>
+  <Player id="220821661" name="Christoffer Axelsson" shirtNo="20" age="34" birthSeason="66" birthDay="1" height="166" weight="62" value="13908618" salary="171870" countryShortname="se" injuryType="" injuryDays="" junior="0"/>
+  <Player id="220126883" name="Angel Lehoi" shirtNo="22" age="34" birthSeason="66" birthDay="1" height="162" weight="58" value="13595868" salary="163710" countryShortname="ar" injuryType="" injuryDays="" junior="0"/>
+  <Player id="220945963" name="Wen Bing Yue" shirtNo="24" age="33" birthSeason="67" birthDay="1" height="174" weight="79" value="13607752" salary="196635" countryShortname="cn" injuryType="" injuryDays="" junior="0"/>
+  <Player id="235604932" name="Mattias Lindström" shirtNo="25" age="18" birthSeason="82" birthDay="1" height="163" weight="72" value="3838068" salary="0" countryShortname="se" injuryType="" injuryDays="" junior="1"/>
+  <Player id="234440832" name="Xavier Angel Poe" shirtNo="106" age="19" birthSeason="81" birthDay="1" height="190" weight="98" value="7005600" salary="75230" countryShortname="se" injuryType="" injuryDays="" junior="0"/>
+  <Player id="234594554" name="Gabriel Lindqvist" shirtNo="107" age="19" birthSeason="81" birthDay="1" height="169" weight="68" value="5581962" salary="62332" countryShortname="se" injuryType="" injuryDays="" junior="0"/>
+  <Player id="235648758" name="Nils Vidman" shirtNo="216" age="18" birthSeason="82" birthDay="1" height="199" weight="107" value="4229631" salary="0" countryShortname="se" injuryType="" injuryDays="" junior="1"/>
+  <Player id="237648788" name="Robert Forsberg" shirtNo="221" age="16" birthSeason="84" birthDay="1" height="174" weight="70" value="1000800" salary="0" countryShortname="se" injuryType="" injuryDays="" junior="1"/>
+  <Player id="235379027" name="Elliot Åman" shirtNo="222" age="18" birthSeason="82" birthDay="1" height="180" weight="75" value="6128023" salary="0" countryShortname="se" injuryType="" injuryDays="" junior="1"/>
+  <Player id="234940470" name="Andréas Hellström" shirtNo="223" age="18" birthSeason="82" birthDay="1" height="169" weight="69" value="5464368" salary="0" countryShortname="se" injuryType="" injuryDays="" junior="1"/>
+  <Player id="234940265" name="Hudik Seabode" shirtNo="224" age="18" birthSeason="82" birthDay="1" height="181" weight="82" value="3736737" salary="0" countryShortname="se" injuryType="" injuryDays="" junior="1"/>
+  <Player id="234940249" name="Aytuğ Včelák" shirtNo="225" age="18" birthSeason="82" birthDay="1" height="165" weight="60" value="4065750" salary="0" countryShortname="se" injuryType="" injuryDays="" junior="1"/>
+  <Player id="236602896" name="Anders Jelm" shirtNo="226" age="17" birthSeason="83" birthDay="1" height="189" weight="84" value="2101680" salary="0" countryShortname="se" injuryType="" injuryDays="" junior="1"/>
+  <Player id="234940186" name="Verner Hjälm" shirtNo="227" age="18" birthSeason="82" birthDay="1" height="169" weight="77" value="3149392" salary="0" countryShortname="se" injuryType="" injuryDays="" junior="1"/>
+  <Player id="234940234" name="Conny Lindblom" shirtNo="228" age="18" birthSeason="82" birthDay="1" height="195" weight="97" value="4033224" salary="0" countryShortname="se" injuryType="" injuryDays="" junior="1"/>
+  <Player id="235671664" name="Detlef í Lon Jacobsen" shirtNo="229" age="18" birthSeason="82" birthDay="1" height="164" weight="64" value="1681344" salary="0" countryShortname="se" injuryType="" injuryDays="" junior="1"/>
+  <Player id="234940338" name="Magnus Termander" shirtNo="231" age="18" birthSeason="82" birthDay="1" height="180" weight="84" value="3285126" salary="0" countryShortname="se" injuryType="" injuryDays="" junior="1"/>
+  <Player id="235379026" name="Mikael Brandin" shirtNo="232" age="18" birthSeason="82" birthDay="1" height="175" weight="81" value="4045734" salary="0" countryShortname="se" injuryType="" injuryDays="" junior="1"/>
+  <Player id="235761518" name="Hugo Skålberg" shirtNo="235" age="18" birthSeason="82" birthDay="1" height="184" weight="92" value="2992392" salary="0" countryShortname="se" injuryType="" injuryDays="" junior="1"/>
+  <Player id="234940399" name="Anders Runeberg" shirtNo="237" age="18" birthSeason="82" birthDay="1" height="186" weight="89" value="4381002" salary="0" countryShortname="se" injuryType="" injuryDays="" junior="1"/>
+  <Player id="235482524" name="Calle Kihlman" shirtNo="241" age="18" birthSeason="82" birthDay="1" height="173" weight="72" value="4045734" salary="0" countryShortname="se" injuryType="" injuryDays="" junior="1"/>
+  <Player id="235580638" name="Harry Samuelsson" shirtNo="243" age="18" birthSeason="82" birthDay="1" height="197" weight="92" value="2641486" salary="0" countryShortname="se" injuryType="" injuryDays="" junior="1"/>
+  <Player id="235723357" name="Andy Sjögren" shirtNo="246" age="18" birthSeason="82" birthDay="1" height="163" weight="61" value="3664179" salary="0" countryShortname="se" injuryType="" injuryDays="" junior="1"/>
+  <Player id="234440833" name="Ási Brzęczyszczykiewicz" shirtNo="247" age="19" birthSeason="81" birthDay="1" height="186" weight="89" value="5742090" salary="61296" countryShortname="se" injuryType="" injuryDays="" junior="0"/>
+  <Player id="237422796" name="Håkan Hansson" shirtNo="249" age="16" birthSeason="84" birthDay="1" height="172" weight="81" value="694930" salary="0" countryShortname="se" injuryType="" injuryDays="" junior="1"/>
+  <Player id="232713456" name="Hp Fyra" shirtNo="250" age="21" birthSeason="79" birthDay="1" height="160" weight="60" value="5942250" salary="62944" countryShortname="se" injuryType="" injuryDays="" junior="0"/>
+  <Player id="236682910" name="Sakarias Sjödin" shirtNo="252" age="17" birthSeason="83" birthDay="1" height="185" weight="81" value="1921536" salary="0" countryShortname="se" injuryType="" injuryDays="" junior="1"/>
+  <Player id="237581675" name="Per-Oskar Jansson" shirtNo="253" age="16" birthSeason="84" birthDay="1" height="198" weight="100" value="837544" salary="0" countryShortname="se" injuryType="" injuryDays="" junior="1"/>
+  <Player id="236847230" name="Marko Termander" shirtNo="254" age="16" birthSeason="84" birthDay="1" height="162" weight="63" value="455364" salary="0" countryShortname="se" injuryType="" injuryDays="" junior="1"/>
+  <Player id="237499207" name="Jörn Klintæus" shirtNo="255" age="16" birthSeason="84" birthDay="1" height="171" weight="80" value="446607" salary="0" countryShortname="se" injuryType="" injuryDays="" junior="1"/>
+ </TeamPlayers>
+</ManagerZone_PlayerList>

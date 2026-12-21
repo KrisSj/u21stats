@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ManagerZone>
+<Match id="1636825353" date="2026-12-20 11:30:00" type="1" sport="soccer" spectators="161">
+<Team id="46272" name="ʱᵒᶰᶹᶰᶢ ᶳᵏ" shortname="HN" country="SE" field="home" goals="2">
+<Player id="235761518" name="Hugo Skålberg" shirtno="235">
+</Player>
+<Player id="235723357" name="Andy Sjögren" shirtno="246">
+<Goals pro="1" own="0"/>
+</Player>
+<Player id="235379027" name="Elliot Åman" shirtno="222">
+</Player>
+<Player id="234440832" name="Xavier Angel Poe" shirtno="106">
+<Cards yellow="1" red="0"/>
+</Player>
+<Player id="235379026" name="Mikael Brandin" shirtno="232">
+</Player>
+<Player id="234940399" name="Anders Runeberg" shirtno="237">
+</Player>
+<Player id="235648758" name="Nils Vidman" shirtno="216">
+</Player>
+<Player id="234440833" name="Ási Brzęczyszczykiewicz" shirtno="247">
+<Goals pro="1" own="0"/>
+</Player>
+<Player id="234940186" name="Verner Hjälm" shirtno="227">
+<Cards yellow="0" red="1"/>
+</Player>
+<Player id="232713456" name="Hp Fyra" shirtno="250">
+</Player>
+<Player id="236847230" name="Marko Termander" shirtno="254">
+</Player>
+<Player id="234940265" name="Hudik Seabode" shirtno="224">
+</Player>
+<Player id="234940338" name="Magnus Termander" shirtno="231">
+</Player>
+<Player id="234940249" name="Aytuğ Včelák" shirtno="225">
+</Player>
+<Player id="235671664" name="Detlef í Lon Jacobsen" shirtno="229">
+</Player>
+</Team>
+<Team id="71681" name="Henley Utd" shortname="hufc" country="SE" field="away" goals="1">
+<Player id="233516590" name="Jeremy Hoogenkamp" shirtno="150">
+</Player>
+<Player id="235822976" name="Martin Biörkman" shirtno="183">
+</Player>
+<Player id="232132895" name="Franjo Van Der Hoorn" shirtno="2">
+</Player>
+<Player id="233071337" name="Elof Jonasson" shirtno="147">
+</Player>
+<Player id="232135321" name="Frank Engström" shirtno="143">
+</Player>
+<Player id="234455006" name="Fredrik Häll" shirtno="162">
+</Player>
+<Player id="235822913" name="Hjalmar Carlberg" shirtno="181">
+<Cards yellow="1" red="0"/>
+</Player>
+<Player id="232132967" name="Remy van Nistelrooij" shirtno="10">
+</Player>
+<Player id="234565106" name="Bernt Lindgren" shirtno="165">
+<Goals pro="1" own="0"/>
+</Player>
+<Player id="232132973" name="Karl Vedholm" shirtno="138">
+</Player>
+<Player id="233071346" name="Hugó Lloris" shirtno="149">
+</Player>
+<Player id="234941452" name="Alvar Qvarnström" shirtno="176">
+</Player>
+<Player id="233516586" name="Egil Forssell" shirtno="146">
+</Player>
+<Player id="232132908" name="Peder Lindström" shirtno="141">
+</Player>
+<Player id="234455011" name="Boris Wennerberg" shirtno="167">
+</Player>
+</Team>
+</Match>
+</ManagerZone>
