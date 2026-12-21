@@ -133,7 +133,7 @@ function overview() {
     <div class="kicker">${res(last.result)}<span><b>Senaste match</b> · ${comp(last)} · ${longDay(last.date)}${spect}</span></div>
     <div class="score num" aria-label="Resultat ${hg}–${ag}">${hg}–${ag}</div>
     <div class="teams">
-      <p class="vs">${last.home ? `<strong>${h}</strong>` : h}<br>${last.home ? a : `<strong>${a}</strong>`}</p>
+      <p class="vs">${hg > ag ? `<strong>${h}</strong>` : h}<br>${ag > hg ? `<strong>${a}</strong>` : a}</p>
       ${scorers ? `<p class="goals">Mål: <span>${scorers}</span></p>` : ""}
     </div>
   </div></section>
