@@ -96,7 +96,7 @@ function strip(ms) {
   const max = Math.max(...ms.map((m) => Math.abs(m.goalsFor - m.goalsAgainst)), 1);
   const cols = `grid-template-columns: repeat(${ms.length}, minmax(48px, 96px))`;
   const slots = ms.map((m) => {
-    const d = m.goalsFor - m.goalsAgainst, h = (Math.abs(d) / max) * 38, sc = `${m.goalsFor}–${m.goalsAgainst}`;
+    const d = m.goalsFor - m.goalsAgainst, h = (Math.abs(d) / max) * 30, sc = `${m.goalsFor}–${m.goalsAgainst}`;
     const t = `${RES_TEXT[m.result]} mot ${esc(m.opponent)}, ${sc}`;
     if (m.result === "O") return `<div class="slot" title="${t}"><div class="bar O"></div><div class="lab num" style="bottom:calc(50% + 10px)">${sc}</div></div>`;
     const bar = d > 0 ? `bottom:50%;height:${h}%` : `top:50%;height:${h}%`;
