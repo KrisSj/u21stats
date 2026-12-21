@@ -284,10 +284,10 @@ function playersView() {
   };
   return `<div class="page">
     <div class="intro"><div class="big num">${data.squad.length}<small>spelare i U21-truppen</small></div><div class="big num">${used}<small>har spelat U21-match</small></div></div>
-    <div class="squad-wrap"><div class="squad-bg" aria-hidden="true"><img src="assets/logo-faint.png" alt=""></div><div class="table-scroll"><table class="players num">
+    <div class="table-scroll"><table class="players num">
       <thead><tr>${cols.map(([k, l, a]) => `<th class="${a === "l" ? "l" : ""}" ${k === key ? `aria-sort="${dir < 0 ? "descending" : "ascending"}"` : ""}><button data-sort="${k}">${l}${k === key ? (dir < 0 ? " ▼" : " ▲") : ""}</button></th>`).join("")}</tr></thead>
       <tbody>${ps.map((p) => `<tr class="${p.apps ? "" : "zero"}">${cols.map(([k, , a]) => `<td class="${a === "l" ? "l" : ""} ${k === "name" ? "name" : ""} ${k === "shirt" ? "no" : ""} ${k === key ? "on" : ""}">${cell(p, k)}</td>`).join("")}</tr>`).join("")}</tbody>
-    </table></div></div>
+    </table></div>
   </div>`;
 }
 
@@ -297,15 +297,7 @@ function render() {
   document.querySelectorAll(".views a").forEach((a) => (a.dataset.view === state.view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   $("#view").innerHTML = state.view === "matcher" ? matchesView() : state.view === "spelare" ? playersView() : overview();
   document.querySelectorAll("details.match[open]").forEach(fillDetail);
-  placeSquadBg();
 }
-
-// Emblemet bakom spelarlistan börjar under kolumnrubrikernas tjocka linje.
-function placeSquadBg() {
-  const bg = document.querySelector(".squad-bg"), th = document.querySelector("table.players thead");
-  if (bg && th) bg.style.top = Math.ceil(th.getBoundingClientRect().bottom - bg.parentNode.getBoundingClientRect().top) + "px";
-}
-addEventListener("resize", placeSquadBg);
 
 function fillDetail(d) {
   if (d.querySelector(".detail")) return;
