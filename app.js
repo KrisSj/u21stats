@@ -162,9 +162,9 @@ function overview() {
     </section>
     <section class="lower grid">
       <div class="col main">
-        <h2>Senaste matcherna</h2>${P.slice(-8).reverse().map((m) => row(m)).join("")}
+        <h2>Senaste matcherna</h2>${P.slice(-6).reverse().map((m) => row(m)).join("")}
         <p><a href="#matcher">Alla matcher med laguppställningar</a></p>
-        ${upcoming.length ? `<h2>Kommande</h2>${upcoming.slice(0, 5).map((m) => row(m, false, true)).join("")}` : ""}
+        ${upcoming.length ? `<h2>Kommande</h2>${upcoming.slice(0, 4).map((m) => row(m, false, true)).join("")}` : ""}
       </div>
       <aside class="col side">
         ${upcoming.length ? nextMatch(upcoming[0]) : ""}<h3>Form, senaste fem</h3>
