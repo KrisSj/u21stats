@@ -169,6 +169,8 @@ details.match[open] > summary .row { border-bottom: 0; }
 .detail ul { list-style: none; padding: 0; margin: 0; }
 .detail li { display: grid; grid-template-columns: 38px 1fr auto; gap: 8px; padding: 4px 0; border-bottom: 1px dotted var(--rule); font-size: 0.88rem; }
 .detail li .no { color: var(--navy-2); }
+.detail li .role { margin-left: 8px; font: 400 0.74rem/1 var(--sans); color: var(--navy-3); }
+.detail li.role-end { border-bottom: 1.5px solid var(--navy-3); }
 .detail li .ev { font-size: 0.8rem; color: var(--navy-2); text-align: right; }
 .detail .meta { font-size: 0.8rem; color: var(--navy-2); margin: 0 0 16px; }
 .detail .compare { margin-top: 20px; }
