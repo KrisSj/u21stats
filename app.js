@@ -98,8 +98,8 @@ function row(m, withCrest = false, kick = false) {
     <span class="r num">${m.played ? `${m.goalsFor}–${m.goalsAgainst}` : kick ? `<span class="kick">${m.date.slice(11, 16)}</span>` : "kommande"}</span></div>`;
 }
 
-const STAT_ROWS = [["possession", "Bollinnehav (%)"], ["shotsOnGoal", "Skott på mål"], ["shotsWide", "Skott utanför"], ["goodPasses", "Lyckade passningar"],
-  ["interceptedPasses", "Brutna passningar"], ["tacklesWon", "Vunna tacklingar"], ["saves", "Räddningar"], ["corners", "Hörnor"], ["freekicks", "Frisparkar"]];
+const STAT_ROWS = [["shotsOnGoal", "Skott på mål"], ["shotsWide", "Skott utanför"], ["goodPasses", "Lyckade passningar"],
+  ["interceptedPasses", "Brutna passningar"], ["tacklesWon", "Vunna tacklingar"], ["saves", "Räddningar"], ["corners", "Hörnor"], ["freekicks", "Frisparkar"], ["possession", "Bollinnehav (%)"]];
 
 function compare(a, b, left, right, f = (v) => fmt.format(v)) {
   const rows = STAT_ROWS.filter(([k]) => a[k] !== undefined || b[k] !== undefined);
