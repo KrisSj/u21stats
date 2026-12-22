@@ -1,0 +1,306 @@
+{
+  "id": 1638973442,
+  "date": "2026-12-18 15:00:00",
+  "spectators": 7709,
+  "teams": [
+    {
+      "id": 495272,
+      "name": "Bacardi Black Bats",
+      "short": "Bats",
+      "country": "PT",
+      "field": "home",
+      "goals": 1,
+      "players": [
+        {
+          "id": 233752335,
+          "name": "Bruno Pacheco",
+          "shirt": 176,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 232130721,
+          "name": "Murilo Moutinho",
+          "shirt": 178,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235823823,
+          "name": "Donato Varela",
+          "shirt": 44,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 233798479,
+          "name": "Adão Tristão",
+          "shirt": 32,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 232130712,
+          "name": "Almiro Dantas",
+          "shirt": 195,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 233434422,
+          "name": "Isac Pádua",
+          "shirt": 105,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234009954,
+          "name": "Octávio Pinhal",
+          "shirt": 113,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 232880271,
+          "name": "Ramiro Valadares",
+          "shirt": 92,
+          "goals": 1,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234643636,
+          "name": "Rui Lamego",
+          "shirt": 15,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 232833053,
+          "name": "Damião Abreu",
+          "shirt": 112,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 232916908,
+          "name": "Renzo Valckenaers",
+          "shirt": 252,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235890668,
+          "name": "Basílio Rego",
+          "shirt": 251,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234009942,
+          "name": "Paulo Gueifão",
+          "shirt": 132,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 233775824,
+          "name": "Hipólito Vital",
+          "shirt": 33,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235310940,
+          "name": "Cristóvão Vilar",
+          "shirt": 196,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234373545,
+          "name": "Fábio Rangel",
+          "shirt": 114,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        }
+      ]
+    },
+    {
+      "id": 46272,
+      "name": "ʱᵒᶰᶹᶰᶢ ᶳᵏ",
+      "short": "HN",
+      "country": "SE",
+      "field": "away",
+      "goals": 2,
+      "players": [
+        {
+          "id": 235723357,
+          "name": "Andy Sjögren",
+          "shirt": 246,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235761518,
+          "name": "Hugo Skålberg",
+          "shirt": 235,
+          "goals": 0,
+          "own": 0,
+          "yellow": 1,
+          "red": 0
+        },
+        {
+          "id": 235379026,
+          "name": "Mikael Brandin",
+          "shirt": 232,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235379027,
+          "name": "Elliot Åman",
+          "shirt": 222,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235482524,
+          "name": "Calle Kihlman",
+          "shirt": 241,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234940399,
+          "name": "Anders Runeberg",
+          "shirt": 237,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235648758,
+          "name": "Nils Vidman",
+          "shirt": 216,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234940186,
+          "name": "Verner Hjälm",
+          "shirt": 227,
+          "goals": 0,
+          "own": 0,
+          "yellow": 1,
+          "red": 0
+        },
+        {
+          "id": 234440833,
+          "name": "Ási Brzęczyszczykiewicz",
+          "shirt": 247,
+          "goals": 2,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 232713456,
+          "name": "Hp Fyra",
+          "shirt": 250,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 236847230,
+          "name": "Marko Termander",
+          "shirt": 254,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234940265,
+          "name": "Hudik Seabode",
+          "shirt": 224,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234940338,
+          "name": "Magnus Termander",
+          "shirt": 231,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234940249,
+          "name": "Aytuğ Včelák",
+          "shirt": 225,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235671664,
+          "name": "Detlef í Lon Jacobsen",
+          "shirt": 229,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,288 @@
+{
+  "id": 1638973429,
+  "date": "2026-12-16 16:15:00",
+  "spectators": 7706,
+  "teams": [
+    {
+      "id": 214298,
+      "name": "Vila Ema Ravens",
+      "short": "VILA",
+      "country": "BR",
+      "field": "home",
+      "goals": 1,
+      "players": [
+        {
+          "id": 234570815,
+          "name": "Edgar Cerezo",
+          "shirt": 39,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234570817,
+          "name": "José Paulo Fernandez",
+          "shirt": 38,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234570492,
+          "name": "Rodriguinho Cruz",
+          "shirt": 43,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235543270,
+          "name": "Artur Arce",
+          "shirt": 24,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 233446096,
+          "name": "Ionică Gavra",
+          "shirt": 58,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 233751456,
+          "name": "Sílvio Luís Teles",
+          "shirt": 46,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235506780,
+          "name": "João Vítor Coelho",
+          "shirt": 29,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234609530,
+          "name": "Nando Monteiro",
+          "shirt": 37,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 233793260,
+          "name": "Raimundo Lara",
+          "shirt": 50,
+          "goals": 1,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234738901,
+          "name": "Thiago Paulista",
+          "shirt": 35,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235572898,
+          "name": "Waldemar Valadares",
+          "shirt": 30,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235063804,
+          "name": "Vitório Paranaense",
+          "shirt": 27,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235506771,
+          "name": "Claudinei Fantini",
+          "shirt": 28,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235063803,
+          "name": "Cristiano Siqueira",
+          "shirt": 26,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        }
+      ]
+    },
+    {
+      "id": 46272,
+      "name": "ʱᵒᶰᶹᶰᶢ ᶳᵏ",
+      "short": "HN",
+      "country": "SE",
+      "field": "away",
+      "goals": 4,
+      "players": [
+        {
+          "id": 235482524,
+          "name": "Calle Kihlman",
+          "shirt": 241,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234940399,
+          "name": "Anders Runeberg",
+          "shirt": 237,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 1
+        },
+        {
+          "id": 235648758,
+          "name": "Nils Vidman",
+          "shirt": 216,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234440833,
+          "name": "Ási Brzęczyszczykiewicz",
+          "shirt": 247,
+          "goals": 4,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235723357,
+          "name": "Andy Sjögren",
+          "shirt": 246,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235761518,
+          "name": "Hugo Skålberg",
+          "shirt": 235,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234440832,
+          "name": "Xavier Angel Poe",
+          "shirt": 106,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235379026,
+          "name": "Mikael Brandin",
+          "shirt": 232,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235379027,
+          "name": "Elliot Åman",
+          "shirt": 222,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 232713456,
+          "name": "Hp Fyra",
+          "shirt": 250,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 236847230,
+          "name": "Marko Termander",
+          "shirt": 254,
+          "goals": 0,
+          "own": 0,
+          "yellow": 1,
+          "red": 0
+        },
+        {
+          "id": 234940265,
+          "name": "Hudik Seabode",
+          "shirt": 224,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234940338,
+          "name": "Magnus Termander",
+          "shirt": 231,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234940249,
+          "name": "Aytuğ Včelák",
+          "shirt": 225,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235671664,
+          "name": "Detlef í Lon Jacobsen",
+          "shirt": 229,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        }
+      ]
+    }
+  ]
+}

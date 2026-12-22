@@ -1,0 +1,297 @@
+{
+  "id": 1638973388,
+  "date": "2026-12-09 18:30:00",
+  "spectators": 7688,
+  "teams": [
+    {
+      "id": 419905,
+      "name": "NIITTO",
+      "short": "PCR",
+      "country": "PL",
+      "field": "home",
+      "goals": 0,
+      "players": [
+        {
+          "id": 232496180,
+          "name": "Fabian Tomaszewski",
+          "shirt": 31,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 233476236,
+          "name": "Sune Skålberg",
+          "shirt": 57,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 233314209,
+          "name": "Shane Floyd",
+          "shirt": 42,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234529544,
+          "name": "Ryszard Terasek",
+          "shirt": 75,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 233910942,
+          "name": "Konstanty Zalipski",
+          "shirt": 59,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 233429935,
+          "name": "Mikolaj Sierocki",
+          "shirt": 44,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235888155,
+          "name": "Gwidon Kaczynski",
+          "shirt": 117,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 232816903,
+          "name": "Björn Björling",
+          "shirt": 33,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 233399609,
+          "name": "Cyprian Karaszkiewicz",
+          "shirt": 58,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 232129963,
+          "name": "Ludomir Kajfasz",
+          "shirt": 83,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234754095,
+          "name": "Michal Charlap",
+          "shirt": 61,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 233758047,
+          "name": "Ziemowit Jerzyk",
+          "shirt": 85,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 233984180,
+          "name": "Atalay Şahinalp",
+          "shirt": 62,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234531867,
+          "name": "Zeledon Tohias",
+          "shirt": 63,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234825655,
+          "name": "Andrzej Kordalewski",
+          "shirt": 74,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        }
+      ]
+    },
+    {
+      "id": 46272,
+      "name": "ʱᵒᶰᶹᶰᶢ ᶳᵏ",
+      "short": "HN",
+      "country": "SE",
+      "field": "away",
+      "goals": 6,
+      "players": [
+        {
+          "id": 235723357,
+          "name": "Andy Sjögren",
+          "shirt": 246,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234440832,
+          "name": "Xavier Angel Poe",
+          "shirt": 106,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235379026,
+          "name": "Mikael Brandin",
+          "shirt": 232,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235379027,
+          "name": "Elliot Åman",
+          "shirt": 222,
+          "goals": 1,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235482524,
+          "name": "Calle Kihlman",
+          "shirt": 241,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234940399,
+          "name": "Anders Runeberg",
+          "shirt": 237,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235648758,
+          "name": "Nils Vidman",
+          "shirt": 216,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234940186,
+          "name": "Verner Hjälm",
+          "shirt": 227,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234440833,
+          "name": "Ási Brzęczyszczykiewicz",
+          "shirt": 247,
+          "goals": 5,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 232713456,
+          "name": "Hp Fyra",
+          "shirt": 250,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234940338,
+          "name": "Magnus Termander",
+          "shirt": 231,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234940265,
+          "name": "Hudik Seabode",
+          "shirt": 224,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235604932,
+          "name": "Mattias Lindström",
+          "shirt": 25,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234940249,
+          "name": "Aytuğ Včelák",
+          "shirt": 225,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235671664,
+          "name": "Detlef í Lon Jacobsen",
+          "shirt": 229,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        }
+      ]
+    }
+  ]
+}

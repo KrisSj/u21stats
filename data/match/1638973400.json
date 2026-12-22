@@ -1,0 +1,306 @@
+{
+  "id": 1638973400,
+  "date": "2026-12-11 17:00:00",
+  "spectators": 7774,
+  "teams": [
+    {
+      "id": 46272,
+      "name": "ʱᵒᶰᶹᶰᶢ ᶳᵏ",
+      "short": "HN",
+      "country": "SE",
+      "field": "home",
+      "goals": 1,
+      "players": [
+        {
+          "id": 234440832,
+          "name": "Xavier Angel Poe",
+          "shirt": 106,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235379026,
+          "name": "Mikael Brandin",
+          "shirt": 232,
+          "goals": 0,
+          "own": 0,
+          "yellow": 1,
+          "red": 0
+        },
+        {
+          "id": 235379027,
+          "name": "Elliot Åman",
+          "shirt": 222,
+          "goals": 0,
+          "own": 0,
+          "yellow": 1,
+          "red": 0
+        },
+        {
+          "id": 235482524,
+          "name": "Calle Kihlman",
+          "shirt": 241,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234940399,
+          "name": "Anders Runeberg",
+          "shirt": 237,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235648758,
+          "name": "Nils Vidman",
+          "shirt": 216,
+          "goals": 0,
+          "own": 0,
+          "yellow": 2,
+          "red": 0
+        },
+        {
+          "id": 234940186,
+          "name": "Verner Hjälm",
+          "shirt": 227,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234440833,
+          "name": "Ási Brzęczyszczykiewicz",
+          "shirt": 247,
+          "goals": 1,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235723357,
+          "name": "Andy Sjögren",
+          "shirt": 246,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235761518,
+          "name": "Hugo Skålberg",
+          "shirt": 235,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 232713456,
+          "name": "Hp Fyra",
+          "shirt": 250,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234940265,
+          "name": "Hudik Seabode",
+          "shirt": 224,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234940338,
+          "name": "Magnus Termander",
+          "shirt": 231,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235604932,
+          "name": "Mattias Lindström",
+          "shirt": 25,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234940249,
+          "name": "Aytuğ Včelák",
+          "shirt": 225,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 235671664,
+          "name": "Detlef í Lon Jacobsen",
+          "shirt": 229,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        }
+      ]
+    },
+    {
+      "id": 211231,
+      "name": "Ogro F.C.",
+      "short": "OGRO",
+      "country": "BR",
+      "field": "away",
+      "goals": 3,
+      "players": [
+        {
+          "id": 233808062,
+          "name": "Carlos Fernando Linhares",
+          "shirt": 30,
+          "goals": 0,
+          "own": 0,
+          "yellow": 1,
+          "red": 0
+        },
+        {
+          "id": 233694987,
+          "name": "Uli Kush",
+          "shirt": 29,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 232652453,
+          "name": "Raimundo Branco",
+          "shirt": 24,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 232733292,
+          "name": "Enrique Valadares",
+          "shirt": 23,
+          "goals": 0,
+          "own": 0,
+          "yellow": 1,
+          "red": 0
+        },
+        {
+          "id": 232868915,
+          "name": "Vladimir Baiano",
+          "shirt": 25,
+          "goals": 3,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234123173,
+          "name": "Aílton Gaspar",
+          "shirt": 35,
+          "goals": 0,
+          "own": 0,
+          "yellow": 1,
+          "red": 0
+        },
+        {
+          "id": 233186263,
+          "name": "Bill Ward",
+          "shirt": 27,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 233807994,
+          "name": "Scott Travis",
+          "shirt": 28,
+          "goals": 0,
+          "own": 0,
+          "yellow": 1,
+          "red": 0
+        },
+        {
+          "id": 232652450,
+          "name": "Iggor Cavalera",
+          "shirt": 22,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234700498,
+          "name": "Vânderson Urbano",
+          "shirt": 34,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 232779177,
+          "name": "Dave Weckl",
+          "shirt": 21,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234123174,
+          "name": "Manuel Pires",
+          "shirt": 32,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 234606467,
+          "name": "Anísio Paranaense",
+          "shirt": 33,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 233080404,
+          "name": "Marcelinho Catarinense",
+          "shirt": 31,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        },
+        {
+          "id": 233080446,
+          "name": "Carlos Martins",
+          "shirt": 26,
+          "goals": 0,
+          "own": 0,
+          "yellow": 0,
+          "red": 0
+        }
+      ]
+    }
+  ]
+}
