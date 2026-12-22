@@ -5,7 +5,8 @@
   "max_age": 21,
   "series_types": ["u21_league"],
   "cup_pattern": "\\bU21\\b",
-  "cup_exclude_types": ["u21_world_league"],
+  "world_types": ["u21_world_league"],
+  "cup_exclude_types": [],
   "season_start": "2026-12-09",
   "cup_wins": 0
 }

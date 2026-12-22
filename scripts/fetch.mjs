@@ -117,4 +117,4 @@ await writeJSON("data/player_history.json", history, false);
 await writeJSON("data/matches.json", matches);
 
 const n = (c) => matches.filter((m) => m.category === c).length;
-console.log(`✔ ${team.name}: ${u21.length} U21-spelare, ${matches.length} U21-matcher i arkivet (serie ${n("serie")}, cup ${n("cup")})`);
+console.log(`✔ ${team.name}: ${u21.length} U21-spelare, ${matches.length} U21-matcher i arkivet (serie ${n("serie")}, världsliga ${n("vl")}, cup ${n("cup")})`);

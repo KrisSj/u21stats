@@ -1,5 +1,5 @@
 // U21-sidan: läser data/bundle.json och räknar ihop allt i webbläsaren,
-// så att varje vy kan filtreras på tävling (alla, U21-serien, U21-cuper).
+// så att varje vy kan filtreras på tävling (alla, U21-serien, U21-världsligan, U21-cuper).
 "use strict";
 
 const $ = (s) => document.querySelector(s);
@@ -28,7 +28,9 @@ function untilText(d) {
   const n = Math.round((b - a) / 864e5);
   return n <= 0 ? "i dag" : n === 1 ? "i morgon" : `om ${n} dagar`;
 }
-const comp = (m) => (m.category === "serie" ? `U21-serien, ${esc(m.typeName)}` : esc(m.typeName ?? "U21-cup"));
+const CAT_SHORT = { serie: "Serien", vl: "Världsliga", cup: "Cup" };
+const CAT_LONG = { serie: "U21-serien", vl: "U21-världsligan", cup: "U21-cuper" };
+const comp = (m) => (m.category === "cup" ? esc(m.typeName ?? "U21-cup") : `${CAT_LONG[m.category]}, ${esc(m.typeName)}`);
 const res = (r) => `<span class="res ${r}" title="${RES_TEXT[r]}">${r === "K" ? "" : r}</span>`;
 const resOf = (m) => (m.played ? m.result : "K");
 const us = (m) => m.info?.teams?.find((t) => t.id === data.team.id);
@@ -94,7 +96,7 @@ function row(m, withCrest = false, kick = false) {
   const r = resOf(m);
   return `<div class="row ${r}${withCrest ? " has-crest" : ""}">${res(r)}<span class="d">${day(m.date)}</span>${withCrest ? crest(m.opponentId) : ""}
     <span class="o">${esc(m.opponent)}<small>${m.home ? "hemma" : "borta"}</small></span>
-    <span class="c">${m.category === "serie" ? "Serien" : "Cup"}</span>
+    <span class="c">${CAT_SHORT[m.category] ?? "Cup"}</span>
     <span class="r num">${m.played ? `${m.goalsFor}–${m.goalsAgainst}` : kick ? `<span class="kick">${m.date.slice(11, 16)}</span>` : "kommande"}</span></div>`;
 }
 
@@ -186,7 +188,7 @@ function nextMatch(m) {
   return `<h3>Nästa match</h3><div class="nside">
     <div class="o">${esc(m.opponent)}</div>
     <div class="meta">${cap(wday(m.date))} ${day(m.date)} kl. ${m.date.slice(11, 16)} · ${untilText(m.date)}</div>
-    <div class="meta">${m.home ? "Hemma" : "Borta"} · ${m.category === "serie" ? "U21-serien" : "Cup"}</div></div>`;
+    <div class="meta">${m.home ? "Hemma" : "Borta"} · ${m.category === "cup" ? "Cup" : CAT_LONG[m.category]}</div></div>`;
 }
 
 function beforeSeason(upcoming) {
@@ -199,7 +201,7 @@ function beforeSeason(upcoming) {
     : "Resultat, form och skytteliga visas här när den första U21-matchen är spelad.";
   return `
   <section class="hero pre"><div class="hc in" aria-hidden="true"><div class="crest-box"><svg class="trail" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M2 14 C 22 30, 44 30, 62 20 S 90 10, 100 14"/></svg><img class="bernie" src="assets/bernie.png" alt=""><img class="crest" src="assets/logo.png" alt=""></div></div><div class="page grid">
-    <div class="kicker"><span><b>${start ? "U21-säsongen börjar" : "U21-säsongen"}</b>${state.cat === "all" ? "" : ` · ${state.cat === "serie" ? "U21-serien" : "U21-cuper"}`}</span></div>
+    <div class="kicker"><span><b>${start ? "U21-säsongen börjar" : "U21-säsongen"}</b>${state.cat === "all" ? "" : ` · ${CAT_LONG[state.cat]}`}</span></div>
     <div class="score date">${title}</div>
     <div class="teams"><p class="lead">${lead}</p></div>
   </div></section>

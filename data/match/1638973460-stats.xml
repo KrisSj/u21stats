@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SoccerStatistics matchId="1638973460" type="23" date="2026-12-21 12:00:00" enddate="2026-12-21 13:33:00" version="1.6" seed="1638973460" final="1">
+ <Team id="46272" name="ʱᵒᶰᶹᶰᶢ ᶳᵏ" shortname="HN" visiting="0" shirtPriRgb="f6f6f6" shortsPriRgb="243654" socksPriRgb="243654" shirtSecRgb="243654" shortsSecRgb="f6f6f6" socksSecRgb="f6f6f6" shirtpattern="11" logo="goal.com2.png" shirtPriRgbGoalie="f6f6f6" shortsPriRgbGoalie="243654" socksPriRgbGoalie="243654" shirtSecRgbGoalie="243654" shortsSecRgbGoalie="f6f6f6" socksSecRgbGoalie="f6f6f6" shirtpatternGoalie="16" logoGoalie="goal.com2.png" country="SE" series="121">
+  <MetaData country_name="SWEDEN" manager="nnybfu" series_name="Allsvenskan" team_assigned_date="2019-04-16 09:35:28" rank="134" highlight_player_id="235604932"/>
+  <HalfStatistics goals="0" freekicks="1" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="2" yellowCards="3" redCards="0" injuries="0" shotsOnGoal="6" shotsWide="2" interceptedPasses="26" goodPasses="27" oobPasses="0" tacklesWon="14" tacklesLost="13" possession="43" substitutions="0" possessionTicks="1558" distancesCovered="18830,462"/>
+  <Statistics goals="0" freekicks="2" offsides="0" corners="1" throwins="0" penaltyshots="0" saves="4" yellowCards="3" redCards="0" injuries="0" shotsOnGoal="11" shotsWide="3" interceptedPasses="58" goodPasses="53" oobPasses="0" tacklesWon="20" tacklesLost="26" possession="43" substitutions="1" possessionTicks="3084" distancesCovered="34173,803"/>
+ </Team>
+ <Team id="440348" name="Frontera AFC" shortname="FRA" visiting="1" shirtPriRgb="ffff00" shortsPriRgb="073763" socksPriRgb="073763" shirtSecRgb="073763" shortsSecRgb="ffff00" socksSecRgb="ffff00" shirtpattern="22" logo="City_Network_black.png" shirtPriRgbGoalie="073763" shortsPriRgbGoalie="073763" socksPriRgbGoalie="073763" shirtSecRgbGoalie="ffff00" shortsSecRgbGoalie="ffff00" socksSecRgbGoalie="ffff00" shirtpatternGoalie="22" logoGoalie="" country="AR" series="121">
+  <MetaData country_name="ARGENTINA" manager="orlando_20" series_name="div4.36" team_assigned_date="2006-04-07 00:02:20" rank="5081" highlight_player_id="233077881"/>
+  <HalfStatistics goals="1" freekicks="3" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="6" yellowCards="0" redCards="0" injuries="0" shotsOnGoal="3" shotsWide="1" interceptedPasses="27" goodPasses="40" oobPasses="0" tacklesWon="13" tacklesLost="13" possession="57" substitutions="0" possessionTicks="2065" distancesCovered="19589,573"/>
+  <Statistics goals="1" freekicks="4" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="11" yellowCards="0" redCards="0" injuries="0" shotsOnGoal="5" shotsWide="2" interceptedPasses="59" goodPasses="69" oobPasses="0" tacklesWon="22" tacklesLost="20" possession="57" substitutions="0" possessionTicks="4009" distancesCovered="38780,1129"/>
+ </Team>
+ <Referee>
+  <Whistle time="0:47.333" clock="0:0.0" type="normal" frame="71"/>
+  <Whistle time="7:24.0" clock="6:36.666" type="normal" frame="666"/>
+  <Whistle time="18:5.666" clock="17:18.333" type="free kick" frame="1628"/>
+  <Whistle time="26:7.333" clock="25:20.0" type="free kick" frame="2351"/>
+  <Whistle time="28:47.333" clock="28:0.0" type="free kick" frame="2591"/>
+  <Whistle time="38:17.333" clock="37:30.0" type="free kick" frame="3446"/>
+  <Whistle time="47:36.666" clock="45:0.0" type="normal" frame="4285"/>
+  <Whistle time="48:38.0" clock="45:0.0" type="normal" frame="4377"/>
+  <Whistle time="49:44.0" clock="45:0.0" type="normal" frame="4476"/>
+  <Whistle time="51:1.0" clock="46:17.0" type="free kick" frame="4591"/>
+  <Whistle time="56:35.666" clock="51:51.666" type="free kick" frame="5093"/>
+  <Whistle time="96:16.0" clock="90:0.0" type="normal" frame="8664"/>
+ </Referee>
+ <Events>
+  <Replay intervalbegin="5:40.0" intervalend="5:50.0" stoptime="6:7.0" intervalbeginframe="510" intervalendframe="525" stopframe="550" starttime="7:21.666" startframe="662"/>
+  <Replay intervalbegin="18:5.666" intervalend="18:5.666" stoptime="18:14.666" intervalbeginframe="1628" intervalendframe="1628" stopframe="1642" starttime="18:30.666" startframe="1666"/>
+  <Replay intervalbegin="25:53.666" intervalend="25:53.666" stoptime="26:2.666" intervalbeginframe="2330" intervalendframe="2330" stopframe="2344" starttime="26:30.666" startframe="2386"/>
+  <Replay intervalbegin="28:31.333" intervalend="28:31.333" stoptime="28:40.333" intervalbeginframe="2567" intervalendframe="2567" stopframe="2580" starttime="29:10.666" startframe="2626"/>
+  <Replay intervalbegin="38:9.333" intervalend="38:9.333" stoptime="38:18.333" intervalbeginframe="3434" intervalendframe="3434" stopframe="3447" starttime="38:47.333" startframe="3491"/>
+  <Replay intervalbegin="51:1.0" intervalend="51:1.0" stoptime="51:10.0" intervalbeginframe="4591" intervalendframe="4591" stopframe="4605" starttime="51:20.666" startframe="4621"/>
+  <Replay intervalbegin="56:35.666" intervalend="56:35.666" stoptime="56:44.666" intervalbeginframe="5093" intervalendframe="5093" stopframe="5107" starttime="57:14.0" startframe="5151"/>
+  <Substitution time="80:28.666" clock="75:44.666" frame="7243" playerId="235671664" teamId="46272" substitutedId="235723357" reason="preset" minute="55"/>
+ </Events>
+ <Periods>
+  <Period name="half1" start="0:47.333" end="47:36.666"/>
+  <Period name="half2" start="49:44.0" end="96:20.333"/>
+ </Periods>
+ <Stadium id="8569881" name="The Honeypot" maxSeats="2550" maxStands="8200" maxVips="220" restaurants="14" hotdogs="32" fastfoods="18" pubs="12" souvenirs="13" emergencies="1" hotels="5" stand="5831" sit="1788" vip="155"/>
+ <Possession home="43" away="57"/>
+ <Player id="234440832" internalId="3" teamId="46272" hair_color="7a5624" face_index="0" skin_color="ffc18c" name="Xavier Angel Poe" shirtno="106" position="653,617" origin="371,536">
+  <item id="20" slot="shoes"/>
+  <item id="266" slot="arm_left"/>
+  <item id="165" slot="hair"/>
+  <Statistics goals="0" owngoals="0" interceptedPasses="4" goodPasses="5" oobPasses="0" shotsWide="0" shotsOnGoal="0" freekicks="0" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="0" yellowCards="0" redCards="0" tacklesWon="2" tacklesLost="4" interceptions="0" ticks="410,16817" distancesCovered="3946,160" speeds="4241,4831" passDistances="2236"/>
+ </Player>
+ <Player id="235379026" internalId="4" teamId="46272" hair_color="7a5624" face_index="0" skin_color="cd8372" name="Mikael Brandin" shirtno="232" position="292,533" origin="554,276">
+  <item id="20" slot="shoes"/>
+  <item id="71" slot="hair"/>
+  <item id="47" slot="hair_facial"/>
+  <Card time="28:32.0" clock="27:44.666" frame="2568" type="yellow"/>
+  <Statistics goals="0" owngoals="0" interceptedPasses="2" goodPasses="5" oobPasses="0" shotsWide="0" shotsOnGoal="1" freekicks="0" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="0" yellowCards="1" redCards="0" tacklesWon="2" tacklesLost="3" interceptions="9" ticks="452,16817" distancesCovered="3628,165" speeds="3960,4888" passDistances="1575"/>
+ </Player>
+ <Player id="235379027" internalId="5" teamId="46272" hair_color="7c543a" face_index="0" skin_color="c49167" name="Elliot Åman" shirtno="222" position="505,782" origin="269,667">
+  <Miss frame="7169" time="79:39.333" clock="74:55.333" team="46272"/>
+  <Statistics goals="0" owngoals="0" interceptedPasses="5" goodPasses="4" oobPasses="0" shotsWide="1" shotsOnGoal="1" freekicks="0" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="0" yellowCards="0" redCards="0" tacklesWon="3" tacklesLost="3" interceptions="3" ticks="346,16817" distancesCovered="3617,103" speeds="3223,4516" passDistances="1189"/>
+ </Player>
+ <Player id="235482524" internalId="6" teamId="46272" hair_color="f7dc74" face_index="0" skin_color="ffc18c" name="Calle Kihlman" shirtno="241" position="340,616" origin="464,407">
+  <item id="20" slot="shoes"/>
+  <item id="165" slot="hair"/>
+  <Card time="25:54.333" clock="25:7.0" frame="2331" type="yellow"/>
+  <Statistics goals="0" owngoals="0" interceptedPasses="4" goodPasses="7" oobPasses="0" shotsWide="0" shotsOnGoal="1" freekicks="2" offsides="0" corners="1" throwins="0" penaltyshots="0" saves="0" yellowCards="1" redCards="0" tacklesWon="2" tacklesLost="2" interceptions="5" ticks="92,16817" distancesCovered="3753,14" speeds="1760,4618" passDistances="3237"/>
+ </Player>
+ <Player id="234940399" internalId="7" teamId="46272" hair_color="a94514" face_index="0" skin_color="c49167" name="Anders Runeberg" shirtno="237" position="418,534" origin="371,276">
+  <item id="20" slot="shoes"/>
+  <item id="13" slot="arm_left"/>
+  <item id="165" slot="hair"/>
+  <Statistics goals="0" owngoals="0" interceptedPasses="16" goodPasses="6" oobPasses="0" shotsWide="0" shotsOnGoal="0" freekicks="0" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="0" yellowCards="0" redCards="0" tacklesWon="3" tacklesLost="3" interceptions="16" ticks="82,16817" distancesCovered="3190,18" speeds="2435,4708" passDistances="1995"/>
+ </Player>
+ <Player id="235648758" internalId="8" teamId="46272" hair_color="f7dc74" face_index="0" skin_color="ffc18c" name="Nils Vidman" shirtno="216" position="428,709" origin="97,407">
+  <Statistics goals="0" owngoals="0" interceptedPasses="7" goodPasses="6" oobPasses="0" shotsWide="0" shotsOnGoal="0" freekicks="0" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="0" yellowCards="0" redCards="0" tacklesWon="3" tacklesLost="1" interceptions="5" ticks="214,16817" distancesCovered="3624,60" speeds="3071,4522" passDistances="1874"/>
+ </Player>
+ <Player id="234940186" internalId="9" teamId="46272" hair_color="232118" face_index="0" skin_color="dda67c" name="Verner Hjälm" shirtno="227" position="495,617" origin="280,407">
+  <item id="20" slot="shoes"/>
+  <item id="7" slot="arm_right"/>
+  <item id="286" slot="arm_left"/>
+  <item id="165" slot="hair"/>
+  <Statistics goals="0" owngoals="0" interceptedPasses="11" goodPasses="9" oobPasses="0" shotsWide="0" shotsOnGoal="0" freekicks="0" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="0" yellowCards="0" redCards="0" tacklesWon="3" tacklesLost="4" interceptions="13" ticks="156,16817" distancesCovered="3640,45" speeds="3127,4753" passDistances="2281"/>
+ </Player>
+ <Player id="234440833" internalId="10" teamId="46272" hair_color="a94514" face_index="0" skin_color="e3a165" name="Ási Brzęczyszczykiewicz" shirtno="247" position="356,867" origin="445,769">
+  <item id="20" slot="shoes"/>
+  <item id="283" slot="arm_left"/>
+  <item id="165" slot="hair"/>
+  <item id="4" slot="hair_facial"/>
+  <Miss frame="1954" time="21:42.666" clock="20:55.333" team="46272"/>
+  <Miss frame="3215" time="35:43.333" clock="34:56.0" team="46272"/>
+  <Statistics goals="0" owngoals="0" interceptedPasses="2" goodPasses="2" oobPasses="0" shotsWide="2" shotsOnGoal="8" freekicks="0" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="0" yellowCards="0" redCards="0" tacklesWon="0" tacklesLost="1" interceptions="3" ticks="447,16817" distancesCovered="3863,150" speeds="3628,4657" passDistances="1431"/>
+ </Player>
+ <Player id="235723357" internalId="11" teamId="46272" hair_color="be8b3f" face_index="0" skin_color="cd8372" name="Andy Sjögren" shirtno="246" position="787,500" origin="18,782">
+  <item id="20" slot="shoes"/>
+  <item id="8" slot="arm_left"/>
+  <item id="21" slot="hair"/>
+  <item id="4" slot="hair_facial"/>
+  <Card time="38:15.333" clock="37:28.0" frame="3443" type="yellow"/>
+  <Statistics goals="0" owngoals="0" interceptedPasses="2" goodPasses="3" oobPasses="0" shotsWide="0" shotsOnGoal="0" freekicks="0" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="0" yellowCards="1" redCards="0" tacklesWon="1" tacklesLost="3" interceptions="1" ticks="423,13962" distancesCovered="3189,124" speeds="3183,4719" passDistances="2874"/>
+ </Player>
+ <Player id="235761518" internalId="12" teamId="46272" hair_color="270c05" face_index="0" skin_color="a3704f" name="Hugo Skålberg" shirtno="235" position="543,534" origin="186,276">
+  <item id="20" slot="shoes"/>
+  <item id="7" slot="arm_left"/>
+  <item id="30" slot="hair"/>
+  <Statistics goals="0" owngoals="0" interceptedPasses="2" goodPasses="2" oobPasses="0" shotsWide="0" shotsOnGoal="0" freekicks="0" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="0" yellowCards="0" redCards="0" tacklesWon="1" tacklesLost="1" interceptions="4" ticks="130,16817" distancesCovered="3645,48" speeds="4055,4573" passDistances="3021"/>
+ </Player>
+ <Player id="232713456" internalId="13" teamId="46272" hair_color="7c543a" face_index="0" skin_color="ffc18c" name="Hp Fyra" shirtno="250" goalkeeper="1" position="369,33" origin="375,0">
+  <Save frame="1829" time="20:19.333" clock="19:32.0" team="440348"/>
+  <Save frame="2665" time="29:36.666" clock="28:49.333" team="440348"/>
+  <Save frame="2912" time="32:21.333" clock="31:34.0" team="440348"/>
+  <Save frame="5522" time="61:21.333" clock="56:37.333" team="440348"/>
+  <Save frame="6127" time="68:4.666" clock="63:20.666" team="440348"/>
+  <Statistics goals="0" owngoals="0" interceptedPasses="3" goodPasses="4" oobPasses="0" shotsWide="0" shotsOnGoal="0" freekicks="0" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="4" yellowCards="0" redCards="0" tacklesWon="0" tacklesLost="0" interceptions="0" ticks="330,16817" distancesCovered="478,37" speeds="1226,4550" passDistances="4337"/>
+ </Player>
+ <Player id="234940265" internalId="14" teamId="46272" hair_color="be8b3f" face_index="0" skin_color="ffc18c" name="Hudik Seabode" shirtno="224" goalkeeper="1" position="787,500" origin="">
+  <item id="20" slot="shoes"/>
+  <item id="79" slot="arm_right"/>
+  <item id="291" slot="arm_left"/>
+  <item id="165" slot="hair"/>
+  <item id="4" slot="hair_facial"/>
+  <Statistics goals="0" owngoals="0" interceptedPasses="0" goodPasses="0" oobPasses="0" shotsWide="0" shotsOnGoal="0" freekicks="0" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="0" yellowCards="0" redCards="0" tacklesWon="0" tacklesLost="0" interceptions="0" ticks="0,0" distancesCovered="0,0" speeds="0,0" passDistances="0"/>
+ </Player>
+ <Player id="234940338" internalId="15" teamId="46272" hair_color="be8b3f" face_index="0" skin_color="e3a165" name="Magnus Termander" shirtno="231" position="787,500" origin="">
+  <Statistics goals="0" owngoals="0" interceptedPasses="0" goodPasses="0" oobPasses="0" shotsWide="0" shotsOnGoal="0" freekicks="0" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="0" yellowCards="0" redCards="0" tacklesWon="0" tacklesLost="0" interceptions="0" ticks="0,0" distancesCovered="0,0" speeds="0,0" passDistances="0"/>
+ </Player>
+ <Player id="236847230" internalId="16" teamId="46272" hair_color="a94514" face_index="0" skin_color="e3a165" name="Marko Termander" shirtno="254" position="787,500" origin="">
+  <Statistics goals="0" owngoals="0" interceptedPasses="0" goodPasses="0" oobPasses="0" shotsWide="0" shotsOnGoal="0" freekicks="0" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="0" yellowCards="0" redCards="0" tacklesWon="0" tacklesLost="0" interceptions="0" ticks="0,0" distancesCovered="0,0" speeds="0,0" passDistances="0"/>
+ </Player>
+ <Player id="234940249" internalId="17" teamId="46272" hair_color="be8b3f" face_index="0" skin_color="cd8372" name="Aytuğ Včelák" shirtno="225" position="787,500" origin="">
+  <item id="20" slot="shoes"/>
+  <item id="13" slot="arm_right"/>
+  <item id="288" slot="arm_left"/>
+  <item id="165" slot="hair"/>
+  <item id="4" slot="hair_facial"/>
+  <Statistics goals="0" owngoals="0" interceptedPasses="0" goodPasses="0" oobPasses="0" shotsWide="0" shotsOnGoal="0" freekicks="0" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="0" yellowCards="0" redCards="0" tacklesWon="0" tacklesLost="0" interceptions="0" ticks="0,0" distancesCovered="0,0" speeds="0,0" passDistances="0"/>
+ </Player>
+ <Player id="235671664" internalId="18" teamId="46272" hair_color="7a5624" face_index="0" skin_color="ffb7a2" name="Detlef í Lon Jacobsen" shirtno="229" position="720,808" origin="">
+  <item id="12" slot="arm_right"/>
+  <item id="265" slot="arm_left"/>
+  <Statistics goals="0" owngoals="0" interceptedPasses="0" goodPasses="0" oobPasses="0" shotsWide="0" shotsOnGoal="0" freekicks="0" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="0" yellowCards="0" redCards="0" tacklesWon="0" tacklesLost="1" interceptions="0" ticks="2,2855" distancesCovered="783,0" speeds="0,5208" passDistances="0"/>
+ </Player>
+ <Player id="232927364" internalId="19" teamId="440348" hair_color="743707" face_index="0" skin_color="c4936a" name="Alejandro Celio" shirtno="33" position="490,605" origin="460,403">
+  <Miss frame="3609" time="40:6.0" clock="39:18.666" team="440348"/>
+  <Miss frame="4878" time="54:12.0" clock="49:28.0" team="440348"/>
+  <Statistics goals="0" owngoals="0" interceptedPasses="3" goodPasses="1" oobPasses="0" shotsWide="2" shotsOnGoal="1" freekicks="3" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="0" yellowCards="0" redCards="0" tacklesWon="1" tacklesLost="2" interceptions="0" ticks="230,16817" distancesCovered="3911,81" speeds="3841,4691" passDistances="2478"/>
+ </Player>
+ <Player id="234637681" internalId="20" teamId="440348" hair_color="4f250a" face_index="0" skin_color="c4936a" name="Leonardo Bakar" shirtno="31" position="343,732" origin="280,595">
+  <Statistics goals="0" owngoals="0" interceptedPasses="9" goodPasses="8" oobPasses="0" shotsWide="0" shotsOnGoal="0" freekicks="0" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="0" yellowCards="0" redCards="0" tacklesWon="0" tacklesLost="2" interceptions="11" ticks="586,16817" distancesCovered="3988,192" speeds="3549,4708" passDistances="1237"/>
+ </Player>
+ <Player id="232657333" internalId="21" teamId="440348" hair_color="4c2f06" face_index="0" skin_color="b7834c" name="Flaco Schiavi" shirtno="18" position="416,833" origin="374,752">
+  <Statistics goals="0" owngoals="0" interceptedPasses="2" goodPasses="7" oobPasses="0" shotsWide="0" shotsOnGoal="0" freekicks="0" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="0" yellowCards="0" redCards="0" tacklesWon="2" tacklesLost="3" interceptions="7" ticks="130,16817" distancesCovered="3812,38" speeds="3256,4685" passDistances="1067"/>
+ </Player>
+ <Player id="233077834" internalId="22" teamId="440348" hair_color="5a3117" face_index="0" skin_color="a05c4c" name="Marco Pellegrino" shirtno="34" position="296,828" origin="191,752">
+  <Statistics goals="0" owngoals="0" interceptedPasses="4" goodPasses="6" oobPasses="0" shotsWide="0" shotsOnGoal="0" freekicks="0" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="0" yellowCards="0" redCards="0" tacklesWon="3" tacklesLost="0" interceptions="8" ticks="188,16817" distancesCovered="3923,64" speeds="3746,4640" passDistances="1878"/>
+ </Player>
+ <Player id="234759392" internalId="23" teamId="440348" hair_color="4c2f06" face_index="0" skin_color="b97c4c" name="Conrado Tolino" shirtno="37" position="420,703" origin="464,598">
+  <Statistics goals="0" owngoals="0" interceptedPasses="8" goodPasses="7" oobPasses="0" shotsWide="0" shotsOnGoal="0" freekicks="0" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="0" yellowCards="0" redCards="0" tacklesWon="1" tacklesLost="3" interceptions="5" ticks="425,16817" distancesCovered="3822,122" speeds="3127,4410" passDistances="1168"/>
+ </Player>
+ <Player id="232657760" internalId="24" teamId="440348" hair_color="743707" face_index="0" skin_color="b97c4c" name="Roberto Mouzo" shirtno="29" position="542,828" origin="558,752">
+  <Statistics goals="0" owngoals="0" interceptedPasses="7" goodPasses="2" oobPasses="0" shotsWide="0" shotsOnGoal="0" freekicks="0" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="0" yellowCards="0" redCards="0" tacklesWon="2" tacklesLost="1" interceptions="6" ticks="277,16817" distancesCovered="3935,81" speeds="3172,4657" passDistances="1315"/>
+ </Player>
+ <Player id="233077881" internalId="25" teamId="440348" hair_color="4f250a" face_index="0" skin_color="a05c4c" name="Aureliano Pere" shirtno="24" position="436,529" origin="401,191">
+  <Goal frame="525" time="5:50.0" clock="5:2.666" team="440348" assister="233128051"/>
+  <Statistics goals="1" owngoals="0" interceptedPasses="2" goodPasses="5" oobPasses="0" shotsWide="0" shotsOnGoal="4" freekicks="0" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="0" yellowCards="0" redCards="0" tacklesWon="0" tacklesLost="1" interceptions="0" ticks="396,16817" distancesCovered="3376,130" speeds="3555,4629" passDistances="1090"/>
+ </Player>
+ <Player id="232765968" internalId="26" teamId="440348" hair_color="4c2f06" face_index="0" skin_color="c4936a" name="Dylan Gorosito" shirtno="30" position="168,803" origin="3,713">
+  <Statistics goals="0" owngoals="0" interceptedPasses="5" goodPasses="11" oobPasses="0" shotsWide="0" shotsOnGoal="0" freekicks="1" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="0" yellowCards="0" redCards="0" tacklesWon="7" tacklesLost="3" interceptions="9" ticks="286,16817" distancesCovered="3872,93" speeds="3538,4702" passDistances="1924"/>
+ </Player>
+ <Player id="233128051" internalId="27" teamId="440348" hair_color="270c05" face_index="0" skin_color="a3704f" name="Celso Claude" shirtno="35" position="346,559" origin="285,335">
+  <Statistics goals="0" owngoals="0" interceptedPasses="7" goodPasses="9" oobPasses="0" shotsWide="0" shotsOnGoal="0" freekicks="0" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="0" yellowCards="0" redCards="0" tacklesWon="0" tacklesLost="4" interceptions="2" ticks="627,16817" distancesCovered="3441,200" speeds="3442,4674" passDistances="1084"/>
+ </Player>
+ <Player id="233770978" internalId="28" teamId="440348" hair_color="130d0c" face_index="0" skin_color="4d341c" name="Carlos Fernando Navarro Montoya" shirtno="28" goalkeeper="1" position="377,965" origin="375,1000">
+  <Save frame="235" time="2:37.0" clock="1:49.666" team="46272"/>
+  <Save frame="365" time="4:3.666" clock="3:16.333" team="46272"/>
+  <Save frame="785" time="8:43.666" clock="7:56.333" team="46272"/>
+  <Save frame="968" time="10:45.666" clock="9:58.333" team="46272"/>
+  <Save frame="1689" time="18:46.333" clock="17:59.0" team="46272"/>
+  <Save frame="4234" time="47:2.666" clock="46:15.333" team="46272"/>
+  <Save frame="5247" time="58:18.0" clock="53:34.0" team="46272"/>
+  <Save frame="6453" time="71:42.0" clock="66:58.0" team="46272"/>
+  <Save frame="6765" time="75:10.0" clock="70:26.0" team="46272"/>
+  <Save frame="6860" time="76:13.666" clock="71:29.666" team="46272"/>
+  <Save frame="7019" time="77:59.666" clock="73:15.666" team="46272"/>
+  <Statistics goals="0" owngoals="0" interceptedPasses="8" goodPasses="4" oobPasses="0" shotsWide="0" shotsOnGoal="0" freekicks="0" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="11" yellowCards="0" redCards="0" tacklesWon="0" tacklesLost="0" interceptions="0" ticks="600,16817" distancesCovered="762,52" speeds="945,4685" passDistances="4741"/>
+ </Player>
+ <Player id="235000753" internalId="29" teamId="440348" hair_color="4c2f06" face_index="0" skin_color="bd7962" name="Lautaro Lollo" shirtno="41" position="674,814" origin="746,713">
+  <Statistics goals="0" owngoals="0" interceptedPasses="4" goodPasses="9" oobPasses="0" shotsWide="0" shotsOnGoal="0" freekicks="0" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="0" yellowCards="0" redCards="0" tacklesWon="6" tacklesLost="1" interceptions="10" ticks="264,16817" distancesCovered="3933,72" speeds="2958,4680" passDistances="2095"/>
+ </Player>
+ <Player id="235942480" internalId="30" teamId="440348" hair_color="5a3117" face_index="0" skin_color="bd7962" name="Primitivo Frechoso" shirtno="54" goalkeeper="1" position="787,500" origin="">
+  <Statistics goals="0" owngoals="0" interceptedPasses="0" goodPasses="0" oobPasses="0" shotsWide="0" shotsOnGoal="0" freekicks="0" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="0" yellowCards="0" redCards="0" tacklesWon="0" tacklesLost="0" interceptions="0" ticks="0,0" distancesCovered="0,0" speeds="0,0" passDistances="0"/>
+ </Player>
+ <Player id="234854206" internalId="31" teamId="440348" hair_color="4c2f06" face_index="0" skin_color="bd7962" name="Tomi Aranda" shirtno="40" position="787,500" origin="">
+  <Statistics goals="0" owngoals="0" interceptedPasses="0" goodPasses="0" oobPasses="0" shotsWide="0" shotsOnGoal="0" freekicks="0" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="0" yellowCards="0" redCards="0" tacklesWon="0" tacklesLost="0" interceptions="0" ticks="0,0" distancesCovered="0,0" speeds="0,0" passDistances="0"/>
+ </Player>
+ <Player id="234557778" internalId="32" teamId="440348" hair_color="371e05" face_index="0" skin_color="6c5348" name="Enerik Valencia" shirtno="38" position="787,500" origin="">
+  <Statistics goals="0" owngoals="0" interceptedPasses="0" goodPasses="0" oobPasses="0" shotsWide="0" shotsOnGoal="0" freekicks="0" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="0" yellowCards="0" redCards="0" tacklesWon="0" tacklesLost="0" interceptions="0" ticks="0,0" distancesCovered="0,0" speeds="0,0" passDistances="0"/>
+ </Player>
+ <Player id="235000754" internalId="33" teamId="440348" hair_color="371e05" face_index="0" skin_color="b97c4c" name="Malcolm Braida" shirtno="44" position="787,500" origin="">
+  <Statistics goals="0" owngoals="0" interceptedPasses="0" goodPasses="0" oobPasses="0" shotsWide="0" shotsOnGoal="0" freekicks="0" offsides="0" corners="0" throwins="0" penaltyshots="0" saves="0" yellowCards="0" redCards="0" tacklesWon="0" tacklesLost="0" interceptions="0" ticks="0,0" distancesCovered="0,0" speeds="0,0" passDistances="0"/>
+ </Player>
+</SoccerStatistics>
