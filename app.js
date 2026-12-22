@@ -69,6 +69,7 @@ function playerStats(list) {
     if (best && out.has(best)) out.get(best).best++;
   }
   // Passningsprocent = lyckade passningar / (lyckade + brutna). Saknas när spelaren inte har några passningar i statistiken.
+  for (const s of out.values()) s.points = s.goals + s.assists;
   for (const s of out.values()) s.passPct = s.passes + s.lost ? Math.round((s.passes / (s.passes + s.lost)) * 100) : null;
   for (const p of data.squad) {
     const s = get(p.id, p.name, p.shirt);
@@ -259,7 +260,7 @@ function matchesView() {
 // ---------- Spelare ----------
 
 const COLS = [["shirt", "Nr", "l"], ["name", "Spelare", "l"], ["age", "Ålder"], ["apps", "Matcher"], ["goals", "Mål"],
-  ["assists", "Assist", "stats"], ["passPct", "Passning %", "stats"], ["best", "Bäst i laget", "stats"], ["yellow", "Gula"], ["red", "Röda"]];
+  ["assists", "Assist", "stats"], ["points", "Poäng", "stats"], ["passPct", "Passning %", "stats"], ["yellow", "Gula"], ["red", "Röda"]];
 
 function playersView() {
   const list = inCat();
