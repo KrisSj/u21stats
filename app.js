@@ -282,6 +282,13 @@ function playersView() {
   const sum = (k) => all.reduce((t, p) => t + (p[k] || 0), 0);
   const passes = sum("passes"), lost = sum("lost");
   const teamPass = passes + lost ? Math.round((passes / (passes + lost)) * 100) : null;
+  // Målprocent: mål / skott, bara i matcher där MZ:s statistik finns.
+  let shots = 0, shotGoals = 0;
+  for (const m of playedOf(list)) {
+    const t = m.stats?.teams?.[data.team.id];
+    if (t) { shots += (t.shotsOnGoal || 0) + (t.shotsWide || 0); shotGoals += m.goalsFor; }
+  }
+  const conv = shots ? Math.round((shotGoals / shots) * 100) : null;
   const ps = all.filter((p) => (p.inSquad || p.apps) && !(p.age < 19));
   // Saknas kolumnen (t.ex. Poäng utan matchstatistik) sorteras på mål i stället.
   const shown = cols.some(([k]) => k === state.sort.key);
@@ -301,7 +308,7 @@ function playersView() {
     return typeof v === "number" ? fmt.format(v) : esc(v);
   };
   return `<div class="page">
-    <div class="intro"><div class="big num">${teamPass == null ? "–" : `${fmt.format(teamPass)} %`}<small>passningar som lyckats</small></div><div class="big num">${fmt.format(sum("yellow"))}<small>gula kort</small></div><div class="big num">${fmt.format(sum("red"))}<small>röda kort</small></div></div>
+    <div class="intro"><div class="big num">${teamPass == null ? "–" : `${fmt.format(teamPass)} %`}<small>passningar som lyckats</small></div><div class="big num">${conv == null ? "–" : `${fmt.format(conv)} %`}<small>av skotten blev mål</small></div><div class="big num">${fmt.format(sum("yellow"))}<small>gula kort</small></div><div class="big num">${fmt.format(sum("red"))}<small>röda kort</small></div></div>
     <div class="table-scroll"><table class="players num">
       <thead><tr>${cols.map(([k, l, a]) => `<th class="${a === "l" ? "l" : ""}" ${k === key ? `aria-sort="${dir < 0 ? "descending" : "ascending"}"` : ""}><button data-sort="${k}">${l}${k === key ? (dir < 0 ? " ▼" : " ▲") : ""}</button></th>`).join("")}</tr></thead>
       <tbody>${ps.map((p) => `<tr class="${p.apps ? "" : "zero"}">${cols.map(([k, , a]) => `<td class="${a === "l" ? "l" : ""} ${k === "name" ? "name" : ""} ${k === "shirt" ? "no" : ""} ${k === key ? "on" : ""}">${cell(p, k)}</td>`).join("")}</tr>`).join("")}</tbody>
