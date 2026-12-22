@@ -346,10 +346,27 @@ document.addEventListener("toggle", (e) => {
 }, true);
 window.addEventListener("hashchange", route);
 
+// Demoläge (?demo i adressen): lägger till påhittade kommande matcher för designarbete.
+// Datan på servern ändras inte och vanliga besökare ser inget av detta.
+const DEMO = new URLSearchParams(location.search).has("demo");
+function addDemo(d) {
+  const seen = new Map();
+  for (const m of d.matches) if (m.played && !seen.has(m.opponentId)) seen.set(m.opponentId, m);
+  const opps = [...seen.values()];
+  if (!opps.length) return;
+  const iso = (n, t) => { const x = new Date(); x.setDate(x.getDate() + n); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")} ${t}`; };
+  [3, 6, 9, 12, 15].forEach((n, i) => {
+    const o = opps[i % opps.length];
+    d.matches.push({ ...o, id: -1 - i, date: iso(n, o.category === "cup" ? "22:00" : "13:30"), home: i % 2 === 0, played: false,
+      goalsFor: null, goalsAgainst: null, result: null, demo: true });
+  });
+}
+
 fetch("data/bundle.json", { cache: "no-cache" })
   .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
   .then((d) => {
     data = d;
+    if (DEMO) { addDemo(d); $("#demo").hidden = false; }
     const when = new Date(d.team.updated ?? d.generated);
     $("#updated").textContent = `Data från ManagerZone, hämtad ${when.toLocaleString("sv-SE", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}.`;
     route();

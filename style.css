@@ -236,3 +236,5 @@ table.players { width: 100%; border-collapse: collapse; margin-top: 8px; }
 .nside { padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
 .nside .o { font: 600 1.35rem/1.25 var(--serif); }
 .nside .meta { font-size: 0.82rem; color: var(--navy-2); margin-top: 4px; }
+
+.demo { margin-top: 14px; margin-bottom: 0; font-size: 0.8rem; color: var(--navy-2); }
