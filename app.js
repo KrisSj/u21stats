@@ -11,7 +11,7 @@ const VIEWS = ["oversikt", "matcher", "spelare"];
 const GOAL = '<img class="goal" src="assets/goal.png" alt="mål" width="10" height="10">';
 
 let data = null;
-const state = { view: "oversikt", cat: "all", sort: { key: "apps", dir: -1 }, open: null };
+const state = { view: "oversikt", cat: "all", sort: { key: "goals", dir: -1 }, open: null };
 
 // ---------- Hjälpare ----------
 
