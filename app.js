@@ -11,6 +11,7 @@ const VIEWS = ["oversikt", "matcher", "spelare"];
 const GOAL = '<img class="goal" src="assets/goal.png" alt="mål" width="10" height="10">';
 
 let data = null;
+let cupWins = 0; // från config.json, uppdateras för hand
 const state = { view: "oversikt", cat: "all", sort: { key: "points", dir: -1 }, open: null };
 
 // ---------- Hjälpare ----------
@@ -43,7 +44,7 @@ function summarize(list) {
   for (const m of playedOf(list)) {
     s.played++; s[m.result]++; s.gf += m.goalsFor; s.ga += m.goalsAgainst;
     if (m.goalsAgainst === 0) s.clean++;
-    if (m.info?.spectators) { s.spectators += m.info.spectators; s.specN++; }
+    if (m.info?.spectators) { s.spectators += m.info.spectators; s.specN++; if (m.home) s.specMax = Math.max(s.specMax ?? 0, m.info.spectators); }
     const st = m.stats?.teams;
     if (!st) continue;
     s.withStats++;
@@ -166,8 +167,8 @@ function overview() {
         <div class="figs">
           <div class="fig"><b class="num">${s.V}–${s.O}–${s.F}</b><span>vinst–oavgjort–förlust</span></div>
           <div class="fig"><b class="num">${fmt1.format(s.gf / s.played)}</b><span>mål per match</span></div>
-          <div class="fig"><b class="num">${s.clean}</b><span>${s.clean === 1 ? "hållen nolla" : "hållna nollor"}</span></div>
-          <div class="fig"><b class="num">${s.specN ? fmt.format(Math.round(s.spectators / s.specN)) : "–"}</b><span>i publiksnitt</span></div>
+          <div class="fig"><b class="num">${fmt.format(cupWins)}</b><span>${cupWins === 1 ? "cupvinst" : "cupvinster"}</span></div>
+          <div class="fig"><b class="num">${s.specMax ? fmt.format(s.specMax) : "–"}</b><span>publikrekord, hemma</span></div>
         </div>
         <h3>Skytteliga</h3>
         ${goals.length ? goals.map((p) => `<div class="scorer"><span>${esc(p.name)}</span><b class="num">${p.goals}</b><i style="--w:${(100 * p.goals) / top}%"></i></div>`).join("") : `<p class="empty">Inga mål än.</p>`}
@@ -360,6 +361,11 @@ function addDemo(d) {
       goalsFor: null, goalsAgainst: null, result: null, demo: true });
   });
 }
+
+fetch("config.json", { cache: "no-cache" }).then((r) => r.json()).then((c) => {
+  cupWins = Number(c.cup_wins) || 0;
+  if (data) route();
+}).catch(() => {});
 
 fetch("data/bundle.json", { cache: "no-cache" })
   .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
