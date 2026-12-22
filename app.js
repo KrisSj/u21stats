@@ -1,5 +1,5 @@
 // U21-sidan: läser data/bundle.json och räknar ihop allt i webbläsaren,
-// så att varje vy kan filtreras på tävling (alla, U21-serien, U21-världsligan, U21-cuper).
+// så att varje vy kan filtreras på tävling (alla, U21-serien, U21 World League, U21-cuper).
 "use strict";
 
 const $ = (s) => document.querySelector(s);
@@ -28,8 +28,8 @@ function untilText(d) {
   const n = Math.round((b - a) / 864e5);
   return n <= 0 ? "i dag" : n === 1 ? "i morgon" : `om ${n} dagar`;
 }
-const CAT_SHORT = { serie: "Serien", vl: "Världsliga", cup: "Cup" };
-const CAT_LONG = { serie: "U21-serien", vl: "U21-världsligan", cup: "U21-cuper" };
+const CAT_SHORT = { serie: "Serien", vl: "World League", cup: "Cup" };
+const CAT_LONG = { serie: "U21-serien", vl: "U21 World League", cup: "U21-cuper" };
 const comp = (m) => (m.category === "cup" ? esc(m.typeName ?? "U21-cup") : `${CAT_LONG[m.category]}, ${esc(m.typeName)}`);
 const res = (r) => `<span class="res ${r}" title="${RES_TEXT[r]}">${r === "K" ? "" : r}</span>`;
 const resOf = (m) => (m.played ? m.result : "K");
