@@ -152,7 +152,6 @@ function overview() {
     <section class="band">
       <div class="head"><h2>Säsongen hittills</h2><div class="sum"><b>${s.played}</b> ${s.played === 1 ? "match" : "matcher"} · <b>${s.points}</b> poäng · mål <b class="num">${s.gf}–${s.ga}</b></div></div>
       ${strip(P)}
-      <div class="legend"><span>${res("V")} Vinst</span><span>${res("O")} Oavgjort</span><span>${res("F")} Förlust</span></div>
     </section>
     <section class="lower grid">
       <div class="col main">
