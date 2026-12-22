@@ -152,7 +152,7 @@ function overview() {
     <div class="score num" aria-label="Resultat ${hg}–${ag}">${hg}–${ag}</div>
     <div class="teams">
       <p class="vs">${hg > ag ? `<strong>${h}</strong>` : h}<br>${ag > hg ? `<strong>${a}</strong>` : a}</p>
-      ${scorers ? `<p class="goals">Mål: <span>${scorers}</span></p>` : ""}
+      ${scorers ? `<p class="goals">Mål: <span>${scorers}</span></p>` : `<p class="goals" aria-hidden="true">&nbsp;</p>`}
     </div>
   </div></section>
   <div class="page">
