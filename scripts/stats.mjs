@@ -1,9 +1,10 @@
 // Hämtar matchviewerns statistikfil (getMatchFiles.php?type=stats) för varje spelad U21-match
-// och sparar en kompakt version i data/match/<id>-stats.json.
+// och sparar originalet i data/match/<id>-stats.xml och en kompakt version i data/match/<id>-stats.json.
+// Med --force byggs den kompakta versionen om från sparade original (MZ rensar filerna efter några dagar).
 // Obs: filen svarar ibland tomt, och från vissa nätverk alltid tomt. I GitHub Actions fungerar den.
 // Användning: node scripts/stats.mjs [--force]
 //             node scripts/stats.mjs --file <xml>   (tolka en lokal fil, för test)
-import { readFile, access } from "node:fs/promises";
+import { readFile, writeFile, access } from "node:fs/promises";
 import { path, BASE, get, sleep, force, readJSON, writeJSON, makeParser } from "./lib.mjs";
 
 const parser = makeParser(["Team", "Player", "Goal", "Substitution", "Tactic", "Save", "Miss"]);
@@ -33,6 +34,7 @@ export function compactStats(xml) {
     out.players[p.id] = {
       team: p.teamId, gk: p.goalkeeper === "1" ? 1 : 0, goals: n(s.goals),
       passes: n(s.goodPasses), lost: n(s.interceptedPasses), saves: n(s.saves), assists: 0,
+      shots: n(s.shotsOnGoal) + n(s.shotsWide), onTarget: n(s.shotsOnGoal),
     };
     for (const g of p.Goal ?? []) {
       out.events.push({ min: minute(g.clock), type: "goal", team: g.team, pid: p.id, assist: g.assister ?? null });
@@ -67,13 +69,16 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (!m.played) continue;
     const file = `data/match/${m.id}-stats.json`;
     if (!force && (await exists(file))) continue;
-    let stats = null;
-    try { stats = compactStats(await get(`${BASE}/matchviewer/getMatchFiles.php?type=stats&mid=${m.id}&sport=soccer`)); } catch {}
+    const raw = `data/match/${m.id}-stats.xml`;
+    let xml = (await exists(raw)) ? await readFile(path(raw), "utf8") : null, fetched = false;
+    if (!xml) { try { xml = await get(`${BASE}/matchviewer/getMatchFiles.php?type=stats&mid=${m.id}&sport=soccer`); fetched = true; } catch {} }
+    const stats = xml ? compactStats(xml) : null;
     if (!stats) { missing++; continue; }
+    if (fetched) await writeFile(path(raw), xml);
     await writeJSON(file, stats, false);
     saved++;
-    console.log(`  ${m.id} ${m.date} ${m.opponent}: statistik sparad`);
-    await sleep(1500);
+    console.log(`  ${m.id} ${m.date} ${m.opponent}: statistik sparad${fetched ? "" : " (från sparat original)"}`);
+    if (fetched) await sleep(1500);
   }
   console.log(`✔ Matchstatistik: ${saved} nya${missing ? `, ${missing} gav inget svar (försöker igen nästa körning)` : ""}`);
 }

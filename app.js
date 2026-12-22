@@ -11,6 +11,7 @@ const VIEWS = ["oversikt", "matcher", "spelare"];
 const GOAL = '<img class="goal" src="assets/goal.png" alt="mål" width="10" height="10">';
 
 let data = null;
+let cupWins = 0; // från config.json, uppdateras för hand
 const state = { view: "oversikt", cat: "all", sort: { key: "points", dir: -1 }, open: null };
 
 // ---------- Hjälpare ----------
@@ -43,7 +44,7 @@ function summarize(list) {
   for (const m of playedOf(list)) {
     s.played++; s[m.result]++; s.gf += m.goalsFor; s.ga += m.goalsAgainst;
     if (m.goalsAgainst === 0) s.clean++;
-    if (m.info?.spectators) { s.spectators += m.info.spectators; s.specN++; }
+    if (m.info?.spectators) { s.spectators += m.info.spectators; s.specN++; if (m.home) s.specMax = Math.max(s.specMax ?? 0, m.info.spectators); }
     const st = m.stats?.teams;
     if (!st) continue;
     s.withStats++;
@@ -58,7 +59,7 @@ function playerStats(list) {
   const tid = data.team.id;
   const out = new Map();
   const get = (id, name, shirt) => {
-    if (!out.has(id)) out.set(id, { id, name, shirt, apps: 0, goals: 0, own: 0, yellow: 0, red: 0, V: 0, O: 0, F: 0, assists: 0, passes: 0, lost: 0, best: 0 });
+    if (!out.has(id)) out.set(id, { id, name, shirt, apps: 0, goals: 0, own: 0, yellow: 0, red: 0, V: 0, O: 0, F: 0, assists: 0, passes: 0, lost: 0, shots: 0, best: 0 });
     return out.get(id);
   };
   for (const m of playedOf(list)) {
@@ -70,7 +71,7 @@ function playerStats(list) {
     for (const [pid, ps] of Object.entries(m.stats.players ?? {})) {
       if (Number(ps.team) !== tid || !out.has(Number(pid))) continue;
       const s = out.get(Number(pid));
-      s.assists += ps.assists ?? 0; s.passes += ps.passes ?? 0; s.lost += ps.lost ?? 0;
+      s.assists += ps.assists ?? 0; s.passes += ps.passes ?? 0; s.lost += ps.lost ?? 0; s.shots += ps.shots ?? 0;
     }
     const best = Number(m.stats.best?.[tid]);
     if (best && out.has(best)) out.get(best).best++;
@@ -152,7 +153,6 @@ function overview() {
     <section class="band">
       <div class="head"><h2>Säsongen hittills</h2><div class="sum"><b>${s.played}</b> ${s.played === 1 ? "match" : "matcher"} · <b>${s.points}</b> poäng · mål <b class="num">${s.gf}–${s.ga}</b></div></div>
       ${strip(P)}
-      <div class="legend"><span>${res("V")} Vinst</span><span>${res("O")} Oavgjort</span><span>${res("F")} Förlust</span></div>
     </section>
     <section class="lower grid">
       <div class="col main">
@@ -167,8 +167,8 @@ function overview() {
         <div class="figs">
           <div class="fig"><b class="num">${s.V}–${s.O}–${s.F}</b><span>vinst–oavgjort–förlust</span></div>
           <div class="fig"><b class="num">${fmt1.format(s.gf / s.played)}</b><span>mål per match</span></div>
-          <div class="fig"><b class="num">${s.clean}</b><span>${s.clean === 1 ? "hållen nolla" : "hållna nollor"}</span></div>
-          <div class="fig"><b class="num">${s.specN ? fmt.format(Math.round(s.spectators / s.specN)) : "–"}</b><span>i publiksnitt</span></div>
+          <div class="fig"><b class="num">${fmt.format(cupWins)}</b><span>${cupWins === 1 ? "cupvinst" : "cupvinster"}</span></div>
+          <div class="fig"><b class="num">${s.specMax ? fmt.format(s.specMax) : "–"}</b><span>publikrekord, hemma</span></div>
         </div>
         <h3>Skytteliga</h3>
         ${goals.length ? goals.map((p) => `<div class="scorer"><span>${esc(p.name)}</span><b class="num">${p.goals}</b><i style="--w:${(100 * p.goals) / top}%"></i></div>`).join("") : `<p class="empty">Inga mål än.</p>`}
@@ -271,13 +271,25 @@ function matchesView() {
 // ---------- Spelare ----------
 
 const COLS = [["shirt", "Nr", "l"], ["name", "Spelare", "l"], ["age", "Ålder"], ["apps", "Matcher"], ["goals", "Mål"],
-  ["assists", "Assist", "stats"], ["points", "Poäng", "stats"], ["passPct", "Passning %", "stats"], ["yellow", "Gula"], ["red", "Röda"]];
+  ["assists", "Assist", "stats"], ["points", "Poäng", "stats"], ["shots", "Skott", "stats"], ["passPct", "Passning %", "stats"], ["yellow", "Gula"], ["red", "Röda"]];
 
 function playersView() {
   const list = inCat();
   const hasStats = list.some((m) => m.stats);
   const cols = COLS.filter(([, , t]) => t !== "stats" || hasStats);
-  const ps = playerStats(list).filter((p) => p.inSquad || p.apps);
+  const all = playerStats(list);
+  // Lagets summor räknas på alla spelare i urvalet; listan visar bara spelare från 19 år.
+  const sum = (k) => all.reduce((t, p) => t + (p[k] || 0), 0);
+  const passes = sum("passes"), lost = sum("lost");
+  const teamPass = passes + lost ? Math.round((passes / (passes + lost)) * 100) : null;
+  // Målprocent: mål / skott, bara i matcher där MZ:s statistik finns.
+  let shots = 0, shotGoals = 0;
+  for (const m of playedOf(list)) {
+    const t = m.stats?.teams?.[data.team.id];
+    if (t) { shots += (t.shotsOnGoal || 0) + (t.shotsWide || 0); shotGoals += m.goalsFor; }
+  }
+  const conv = shots ? Math.round((shotGoals / shots) * 100) : null;
+  const ps = all.filter((p) => (p.inSquad || p.apps) && !(p.age < 19));
   // Saknas kolumnen (t.ex. Poäng utan matchstatistik) sorteras på mål i stället.
   const shown = cols.some(([k]) => k === state.sort.key);
   const key = shown ? state.sort.key : "goals", dir = shown ? state.sort.dir : -1;
@@ -288,7 +300,6 @@ function playersView() {
     if (y == null) return -1;
     return (typeof x === "string" ? x.localeCompare(y, "sv") : x - y) * dir || (b.apps - a.apps) || ((a.shirt ?? 999) - (b.shirt ?? 999));
   });
-  const used = ps.filter((p) => p.apps && p.inSquad).length;
   const cell = (p, k) => {
     const v = p[k];
     if (k === "name") return `${esc(v)}${p.injury ? '<span class="tag">skadad</span>' : ""}${p.inSquad ? "" : '<span class="tag">lämnat</span>'}`;
@@ -297,7 +308,7 @@ function playersView() {
     return typeof v === "number" ? fmt.format(v) : esc(v);
   };
   return `<div class="page">
-    <div class="intro"><div class="big num">${data.squad.length}<small>spelare i U21-truppen</small></div><div class="big num">${used}<small>har spelat U21-match</small></div></div>
+    <div class="intro"><div class="big num">${teamPass == null ? "–" : `${fmt.format(teamPass)} %`}<small>passningar som lyckats</small></div><div class="big num">${conv == null ? "–" : `${fmt.format(conv)} %`}<small>av skotten blev mål</small></div><div class="big num">${fmt.format(sum("yellow"))}<small>gula kort</small></div><div class="big num">${fmt.format(sum("red"))}<small>röda kort</small></div></div>
     <div class="table-scroll"><table class="players num">
       <thead><tr>${cols.map(([k, l, a]) => `<th class="${a === "l" ? "l" : ""}" ${k === key ? `aria-sort="${dir < 0 ? "descending" : "ascending"}"` : ""}><button data-sort="${k}">${l}${k === key ? (dir < 0 ? " ▼" : " ▲") : ""}</button></th>`).join("")}</tr></thead>
       <tbody>${ps.map((p) => `<tr class="${p.apps ? "" : "zero"}">${cols.map(([k, , a]) => `<td class="${a === "l" ? "l" : ""} ${k === "name" ? "name" : ""} ${k === "shirt" ? "no" : ""} ${k === key ? "on" : ""}">${cell(p, k)}</td>`).join("")}</tr>`).join("")}</tbody>
@@ -361,6 +372,11 @@ function addDemo(d) {
       goalsFor: null, goalsAgainst: null, result: null, demo: true });
   });
 }
+
+fetch("config.json", { cache: "no-cache" }).then((r) => r.json()).then((c) => {
+  cupWins = Number(c.cup_wins) || 0;
+  if (data) route();
+}).catch(() => {});
 
 fetch("data/bundle.json", { cache: "no-cache" })
   .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
