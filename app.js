@@ -234,7 +234,15 @@ function matchDetail(m) {
   // Målvakt, backar, mittfält, anfall och sist avbytare (roll ur startformationen). Utan statistik: MZ:s ordning.
   const ORDER = { gk: 0, def: 1, mid: 2, fwd: 3, sub: 4 };
   const byRole = (list) => [...list].sort((x, y) => (ORDER[ps[x.id]?.role] ?? 2) - (ORDER[ps[y.id]?.role] ?? 2));
-  const side = (t) => `<div><h4>${crest(t.id, "small")}<span class="tn">${t.id === tid ? NAME() : esc(t.name)}</span><span class="num">${t.goals}</span></h4><ul>${byRole(t.players).map((p) => {
+  const ROLE = { gk: "Målvakt", def: "Back", mid: "Mittfältare", fwd: "Anfallare" };
+  // Formation backar-mittfältare-anfallare ur startelvans roller, t.ex. 4-3-3.
+  const formation = (t) => {
+    const c = { def: 0, mid: 0, fwd: 0 };
+    for (const p of t.players) { const r = ps[p.id]?.role; if (r in c) c[r]++; }
+    return c.def + c.mid + c.fwd ? `${c.def}-${c.mid}-${c.fwd}` : "";
+  };
+  const side = (t) => `<div><h4>${crest(t.id, "small")}<span class="tn">${t.id === tid ? NAME() : esc(t.name)}${formation(t) ? `<span class="fm">(${formation(t)})</span>` : ""}</span><span class="num">${t.goals}</span></h4><ul>${byRole(t.players).map((p) => {
+    const r = ps[p.id]?.role;
     const bits = [];
     if (p.goals) bits.push(GOAL.repeat(p.goals));
     if (p.own) bits.push("självmål");
@@ -243,7 +251,7 @@ function matchDetail(m) {
     if (p.red) bits.push('<span class="card r" title="Rött kort"></span>');
     if (subsIn.has(p.id)) bits.push(`in ${subsIn.get(p.id)}’`);
     if (subsOut.has(p.id)) bits.push(`ut ${subsOut.get(p.id)}’`);
-    return `<li><span class="no num">${p.shirt ?? ""}</span><span>${esc(p.name)}</span><span class="ev">${bits.join(" ")}</span></li>`;
+    return `<li><span class="no num">${p.shirt ?? ""}</span><span>${esc(p.name)}${ROLE[r] ? `<small class="role">${ROLE[r]}</small>` : ""}</span><span class="ev">${bits.join(" ")}</span></li>`;
   }).join("")}</ul></div>`;
   const [a, b] = [...m.info.teams].sort((x) => (x.id === tid ? -1 : 1));
   const st = m.stats?.teams;
