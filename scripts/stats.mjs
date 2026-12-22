@@ -29,12 +29,23 @@ export function compactStats(xml) {
     };
     out.best[t.id] = t.MetaData?.highlight_player_id ?? null;
   }
-  for (const p of [...(root.Player ?? []), ...root.Team.flatMap((t) => t.Player ?? [])]) {
+  const allPlayers = [...(root.Player ?? []), ...root.Team.flatMap((t) => t.Player ?? [])];
+  // Roll ur startformationen: origin = "x,y" på en plan 0–1000 lång. Målvakten står vid sitt eget mål,
+  // så djupet räknas från det. Spelare utan origin började på bänken.
+  const gkY = {};
+  for (const p of allPlayers) if (p.goalkeeper === "1" && p.origin) gkY[p.teamId] = n(String(p.origin).split(",")[1]);
+  const role = (p) => {
+    if (!p.origin) return "sub";
+    if (p.goalkeeper === "1") return "gk";
+    const y = n(String(p.origin).split(",")[1]), depth = (gkY[p.teamId] ?? 0) > 500 ? 1000 - y : y;
+    return depth < 340 ? "def" : depth < 600 ? "mid" : "fwd";
+  };
+  for (const p of allPlayers) {
     const s = p.Statistics ?? {};
     out.players[p.id] = {
       team: p.teamId, gk: p.goalkeeper === "1" ? 1 : 0, goals: n(s.goals),
       passes: n(s.goodPasses), lost: n(s.interceptedPasses), saves: n(s.saves), assists: 0,
-      shots: n(s.shotsOnGoal) + n(s.shotsWide), onTarget: n(s.shotsOnGoal),
+      shots: n(s.shotsOnGoal) + n(s.shotsWide), onTarget: n(s.shotsOnGoal), role: role(p),
     };
     for (const g of p.Goal ?? []) {
       out.events.push({ min: minute(g.clock), type: "goal", team: g.team, pid: p.id, assist: g.assister ?? null });
