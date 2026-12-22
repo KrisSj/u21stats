@@ -230,3 +230,9 @@ table.players { width: 100%; border-collapse: collapse; margin-top: 8px; }
   .intro { margin-top: 28px; gap: 16px 32px; }
   .intro .big { font-size: 2.4rem; }
 }
+
+/* Nästa match i sidokolumnen och avsparkstid i kommande-listan */
+.row .kick { font: 400 0.95rem/1 var(--sans); color: var(--navy-2); }
+.nside { padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+.nside .o { font: 600 1.35rem/1.25 var(--serif); }
+.nside .meta { font-size: 0.82rem; color: var(--navy-2); margin-top: 4px; }

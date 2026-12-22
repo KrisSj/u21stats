@@ -20,6 +20,13 @@ const day = (d) => toDate(d).toLocaleDateString("sv-SE", { day: "numeric", month
 const longDay = (d) => toDate(d).toLocaleDateString("sv-SE", { day: "numeric", month: "long" });
 const monthName = (d) => toDate(d).toLocaleDateString("sv-SE", { month: "long", year: "numeric" });
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const wday = (d) => toDate(d).toLocaleDateString("sv-SE", { weekday: "long" });
+function untilText(d) {
+  const a = new Date(); a.setHours(0, 0, 0, 0);
+  const b = toDate(d); b.setHours(0, 0, 0, 0);
+  const n = Math.round((b - a) / 864e5);
+  return n <= 0 ? "i dag" : n === 1 ? "i morgon" : `om ${n} dagar`;
+}
 const comp = (m) => (m.category === "serie" ? `U21-serien, ${esc(m.typeName)}` : esc(m.typeName ?? "U21-cup"));
 const res = (r) => `<span class="res ${r}" title="${RES_TEXT[r]}">${r === "K" ? "" : r}</span>`;
 const resOf = (m) => (m.played ? m.result : "K");
@@ -82,12 +89,12 @@ function playerStats(list) {
 
 const crest = (id, cls = "") => `<img class="crest ${cls}" src="data/badges/${id}.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`;
 
-function row(m, withCrest = false) {
+function row(m, withCrest = false, kick = false) {
   const r = resOf(m);
   return `<div class="row ${r}${withCrest ? " has-crest" : ""}">${res(r)}<span class="d">${day(m.date)}</span>${withCrest ? crest(m.opponentId) : ""}
     <span class="o">${esc(m.opponent)}<small>${m.home ? "hemma" : "borta"}</small></span>
     <span class="c">${m.category === "serie" ? "Serien" : "Cup"}</span>
-    <span class="r num">${m.played ? `${m.goalsFor}–${m.goalsAgainst}` : "kommande"}</span></div>`;
+    <span class="r num">${m.played ? `${m.goalsFor}–${m.goalsAgainst}` : kick ? `<span class="kick">${m.date.slice(11, 16)}</span>` : "kommande"}</span></div>`;
 }
 
 const STAT_ROWS = [["possession", "Bollinnehav (%)"], ["shotsOnGoal", "Skott på mål"], ["shotsWide", "Skott utanför"], ["goodPasses", "Lyckade passningar"],
@@ -151,10 +158,10 @@ function overview() {
       <div class="col main">
         <h2>Senaste matcherna</h2>${P.slice(-8).reverse().map((m) => row(m)).join("")}
         <p><a href="#matcher">Alla matcher med laguppställningar</a></p>
-        ${upcoming.length ? `<h2>Kommande</h2>${upcoming.slice(0, 5).map((m) => row(m)).join("")}` : ""}
+        ${upcoming.length ? `<h2>Kommande</h2>${upcoming.slice(0, 5).map((m) => row(m, false, true)).join("")}` : ""}
       </div>
       <aside class="col side">
-        <h3>Form, senaste fem</h3>
+        ${upcoming.length ? nextMatch(upcoming[0]) : ""}<h3>Form, senaste fem</h3>
         <div class="form">${P.slice(-5).map((m) => res(m.result)).join("")}</div>
         <h3>Säsongen</h3>
         <div class="figs">
@@ -170,6 +177,13 @@ function overview() {
   </div>`;
 }
 
+
+function nextMatch(m) {
+  return `<h3>Nästa match</h3><div class="nside">
+    <div class="o">${esc(m.opponent)}</div>
+    <div class="meta">${cap(wday(m.date))} ${day(m.date)} kl. ${m.date.slice(11, 16)} · ${untilText(m.date)}</div>
+    <div class="meta">${m.home ? "Hemma" : "Borta"} · ${m.category === "serie" ? "U21-serien" : "Cup"}</div></div>`;
+}
 
 function beforeSeason(upcoming) {
   const start = data.config.season_start;
