@@ -277,7 +277,12 @@ function playersView() {
   const list = inCat();
   const hasStats = list.some((m) => m.stats);
   const cols = COLS.filter(([, , t]) => t !== "stats" || hasStats);
-  const ps = playerStats(list).filter((p) => p.inSquad || p.apps);
+  const all = playerStats(list);
+  // Lagets summor räknas på alla spelare i urvalet.
+  const sum = (k) => all.reduce((t, p) => t + (p[k] || 0), 0);
+  const passes = sum("passes"), lost = sum("lost");
+  const teamPass = passes + lost ? Math.round((passes / (passes + lost)) * 100) : null;
+  const ps = all.filter((p) => p.inSquad || p.apps);
   // Saknas kolumnen (t.ex. Poäng utan matchstatistik) sorteras på mål i stället.
   const shown = cols.some(([k]) => k === state.sort.key);
   const key = shown ? state.sort.key : "goals", dir = shown ? state.sort.dir : -1;
@@ -288,7 +293,6 @@ function playersView() {
     if (y == null) return -1;
     return (typeof x === "string" ? x.localeCompare(y, "sv") : x - y) * dir || (b.apps - a.apps) || ((a.shirt ?? 999) - (b.shirt ?? 999));
   });
-  const used = ps.filter((p) => p.apps && p.inSquad).length;
   const cell = (p, k) => {
     const v = p[k];
     if (k === "name") return `${esc(v)}${p.injury ? '<span class="tag">skadad</span>' : ""}${p.inSquad ? "" : '<span class="tag">lämnat</span>'}`;
@@ -297,7 +301,7 @@ function playersView() {
     return typeof v === "number" ? fmt.format(v) : esc(v);
   };
   return `<div class="page">
-    <div class="intro"><div class="big num">${data.squad.length}<small>spelare i U21-truppen</small></div><div class="big num">${used}<small>har spelat U21-match</small></div></div>
+    <div class="intro"><div class="big num">${teamPass == null ? "–" : `${fmt.format(teamPass)} %`}<small>passningar som lyckats</small></div><div class="big num">${fmt.format(sum("yellow"))}<small>gula kort</small></div><div class="big num">${fmt.format(sum("red"))}<small>röda kort</small></div></div>
     <div class="table-scroll"><table class="players num">
       <thead><tr>${cols.map(([k, l, a]) => `<th class="${a === "l" ? "l" : ""}" ${k === key ? `aria-sort="${dir < 0 ? "descending" : "ascending"}"` : ""}><button data-sort="${k}">${l}${k === key ? (dir < 0 ? " ▼" : " ▲") : ""}</button></th>`).join("")}</tr></thead>
       <tbody>${ps.map((p) => `<tr class="${p.apps ? "" : "zero"}">${cols.map(([k, , a]) => `<td class="${a === "l" ? "l" : ""} ${k === "name" ? "name" : ""} ${k === "shirt" ? "no" : ""} ${k === key ? "on" : ""}">${cell(p, k)}</td>`).join("")}</tr>`).join("")}</tbody>
