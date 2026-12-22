@@ -152,8 +152,6 @@ function overview() {
         <h2>Senaste matcherna</h2>${P.slice(-8).reverse().map((m) => row(m)).join("")}
         <p><a href="#matcher">Alla matcher med laguppställningar</a></p>
         ${upcoming.length ? `<h2>Kommande</h2>${upcoming.slice(0, 5).map((m) => row(m)).join("")}` : ""}
-        ${s.withStats ? `<h2>Matchstatistik, snitt per match</h2><p class="muted">Bygger på ${s.withStats} av ${s.played} matcher.</p>
-          ${compare(avg(s.sums, s.withStats), avg(s.opp, s.withStats), name, "Motståndare", (v) => fmt1.format(v))}` : ""}
       </div>
       <aside class="col side">
         <h3>Form, senaste fem</h3>
@@ -172,7 +170,6 @@ function overview() {
   </div>`;
 }
 
-const avg = (o, n) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v / n]));
 
 function beforeSeason(upcoming) {
   const start = data.config.season_start;
