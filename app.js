@@ -104,7 +104,11 @@ const STAT_ROWS = [["possession", "Bollinnehav (%)"], ["shotsOnGoal", "Skott på
 function compare(a, b, left, right, f = (v) => fmt.format(v)) {
   const rows = STAT_ROWS.filter(([k]) => a[k] !== undefined || b[k] !== undefined);
   return `<table class="compare num"><thead><tr><th>${left}</th><th></th><th>${right}</th></tr></thead><tbody>${rows
-    .map(([k, l]) => `<tr><td>${a[k] === undefined ? "–" : f(a[k])}</td><td>${l}</td><td>${b[k] === undefined ? "–" : f(b[k])}</td></tr>`).join("")}</tbody></table>`;
+    .map(([k, l]) => {
+      // Det högre värdet fetas, oavsett lag. Lika värden fetas inte.
+      const hiA = (a[k] ?? -Infinity) > (b[k] ?? -Infinity), hiB = (b[k] ?? -Infinity) > (a[k] ?? -Infinity);
+      return `<tr><td class="${hiA ? "hi" : ""}">${a[k] === undefined ? "–" : f(a[k])}</td><td>${l}</td><td class="${hiB ? "hi" : ""}">${b[k] === undefined ? "–" : f(b[k])}</td></tr>`;
+    }).join("")}</tbody></table>`;
 }
 
 function strip(ms) {
