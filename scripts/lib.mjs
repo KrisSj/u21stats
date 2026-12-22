@@ -46,10 +46,12 @@ export async function writeJSON(file, data, pretty = true) {
   await writeFile(path(file), (pretty ? JSON.stringify(data, null, 2) : JSON.stringify(data)) + "\n");
 }
 
-// Vilken sorts U21-match är det? "serie", "cup" eller null (inte med på sidan).
+// Vilken sorts U21-match är det? "serie", "vl" (U21 World League), "cup" eller null (inte med på sidan).
+// Cup = alla sorters cuper (officiella, pris- och kompiscuper) med "U21" i namnet.
 export function category(type, typeName) {
-  const { series_types = ["u21_league"], cup_pattern = "\\bU21\\b", cup_exclude_types = ["u21_world_league"] } = config;
+  const { series_types = ["u21_league"], world_types = ["u21_world_league"], cup_pattern = "\\bU21\\b", cup_exclude_types = [] } = config;
   if (series_types.includes(type)) return "serie";
+  if (world_types.includes(type)) return "vl";
   if (cup_exclude_types.includes(type)) return null;
   if (typeName && new RegExp(cup_pattern, "i").test(typeName)) return "cup";
   return null;

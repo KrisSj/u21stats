@@ -31,8 +31,10 @@ för rubriker och resultat och IBM Plex Sans för text och siffror. Typsnitten l
 - `sport_id` (1 = fotboll), `team_id`, `username`
 - `max_age`: äldsta ålder som räknas till U21-truppen (21)
 - `series_types`: matchtyper som räknas som U21-serien (`u21_league`)
-- `cup_pattern`: reguljärt uttryck som cupens namn ska matcha för att räknas som U21-cup (`\bU21\b`)
-- `cup_exclude_types`: matchtyper som aldrig tas med (`u21_world_league`)
+- `world_types`: matchtyper som räknas som U21 World League (`u21_world_league`)
+- `cup_pattern`: reguljärt uttryck som cupens namn ska matcha för att räknas som U21-cup (`\bU21\b`). Gäller alla sorters cuper: officiella, pris- och kompiscuper.
+- `cup_exclude_types`: matchtyper som aldrig tas med (tom lista)
+- `cup_wins`: antal vunna U21-cuper, uppdateras för hand
 - `season_start`: datum. Matcher före datumet visas inte. Lämna tomt för att visa allt i arkivet.
   *Just nu (tillfälligt):* `2026-12-09`, så att alla sex U21-matcher som finns i arkivet syns medan designen tas fram. Ändras till `2026-12-29` innan den nya säsongen börjar.
 

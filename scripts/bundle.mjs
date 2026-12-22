@@ -24,4 +24,4 @@ await writeJSON("data/bundle.json", {
   matches,
 }, false);
 const n = (c) => matches.filter((m) => m.category === c).length;
-console.log(`✔ bundle.json: ${matches.length} matcher (serie ${n("serie")}, cup ${n("cup")}), ${matches.filter((m) => m.stats).length} med statistik`);
+console.log(`✔ bundle.json: ${matches.length} matcher (serie ${n("serie")}, världsliga ${n("vl")}, cup ${n("cup")}), ${matches.filter((m) => m.stats).length} med statistik`);
