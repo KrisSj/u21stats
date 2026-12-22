@@ -231,7 +231,10 @@ function matchDetail(m) {
   const subsIn = new Map(ev.filter((e) => e.type === "sub").map((e) => [Number(e.pid), e.min]));
   const subsOut = new Map(ev.filter((e) => e.type === "sub").map((e) => [Number(e.out), e.min]));
   const ps = m.stats?.players ?? {};
-  const side = (t) => `<div><h4>${crest(t.id, "small")}<span class="tn">${t.id === tid ? NAME() : esc(t.name)}</span><span class="num">${t.goals}</span></h4><ul>${t.players.map((p) => {
+  // Målvakt, backar, mittfält, anfall och sist avbytare (roll ur startformationen). Utan statistik: MZ:s ordning.
+  const ORDER = { gk: 0, def: 1, mid: 2, fwd: 3, sub: 4 };
+  const byRole = (list) => [...list].sort((x, y) => (ORDER[ps[x.id]?.role] ?? 2) - (ORDER[ps[y.id]?.role] ?? 2));
+  const side = (t) => `<div><h4>${crest(t.id, "small")}<span class="tn">${t.id === tid ? NAME() : esc(t.name)}</span><span class="num">${t.goals}</span></h4><ul>${byRole(t.players).map((p) => {
     const bits = [];
     if (p.goals) bits.push(GOAL.repeat(p.goals));
     if (p.own) bits.push("självmål");
