@@ -59,7 +59,7 @@ function playerStats(list) {
   const tid = data.team.id;
   const out = new Map();
   const get = (id, name, shirt) => {
-    if (!out.has(id)) out.set(id, { id, name, shirt, apps: 0, goals: 0, own: 0, yellow: 0, red: 0, V: 0, O: 0, F: 0, assists: 0, passes: 0, lost: 0, best: 0 });
+    if (!out.has(id)) out.set(id, { id, name, shirt, apps: 0, goals: 0, own: 0, yellow: 0, red: 0, V: 0, O: 0, F: 0, assists: 0, passes: 0, lost: 0, shots: 0, best: 0 });
     return out.get(id);
   };
   for (const m of playedOf(list)) {
@@ -71,7 +71,7 @@ function playerStats(list) {
     for (const [pid, ps] of Object.entries(m.stats.players ?? {})) {
       if (Number(ps.team) !== tid || !out.has(Number(pid))) continue;
       const s = out.get(Number(pid));
-      s.assists += ps.assists ?? 0; s.passes += ps.passes ?? 0; s.lost += ps.lost ?? 0;
+      s.assists += ps.assists ?? 0; s.passes += ps.passes ?? 0; s.lost += ps.lost ?? 0; s.shots += ps.shots ?? 0;
     }
     const best = Number(m.stats.best?.[tid]);
     if (best && out.has(best)) out.get(best).best++;
@@ -271,7 +271,7 @@ function matchesView() {
 // ---------- Spelare ----------
 
 const COLS = [["shirt", "Nr", "l"], ["name", "Spelare", "l"], ["age", "Ålder"], ["apps", "Matcher"], ["goals", "Mål"],
-  ["assists", "Assist", "stats"], ["points", "Poäng", "stats"], ["passPct", "Passning %", "stats"], ["yellow", "Gula"], ["red", "Röda"]];
+  ["assists", "Assist", "stats"], ["points", "Poäng", "stats"], ["shots", "Skott", "stats"], ["passPct", "Passning %", "stats"], ["yellow", "Gula"], ["red", "Röda"]];
 
 function playersView() {
   const list = inCat();
