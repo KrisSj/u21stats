@@ -143,8 +143,9 @@ details.match[open] .row .crest { visibility: hidden; }
 /* Jämförelse vi–motståndare */
 table.compare { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.88rem; }
 .compare td { padding: 7px 0; border-bottom: 1px solid var(--rule); }
-.compare td:first-child { font: 600 1rem/1 var(--serif); width: 22%; }
-.compare td:last-child { text-align: right; width: 22%; color: var(--navy-2); }
+.compare td:first-child, .compare td:last-child { font: 400 1rem/1 var(--serif); width: 22%; color: var(--navy-2); }
+.compare td:last-child { text-align: right; }
+.compare td.hi { font-weight: 600; color: var(--navy); }
 .compare td:nth-child(2) { text-align: center; color: var(--navy-2); }
 .compare th { font: 600 0.72rem/1 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--navy-2); text-align: left; padding: 8px 0; }
 .compare th:last-child { text-align: right; }
