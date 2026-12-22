@@ -11,7 +11,7 @@ const VIEWS = ["oversikt", "matcher", "spelare"];
 const GOAL = '<img class="goal" src="assets/goal.png" alt="mål" width="10" height="10">';
 
 let data = null;
-const state = { view: "oversikt", cat: "all", sort: { key: "goals", dir: -1 }, open: null };
+const state = { view: "oversikt", cat: "all", sort: { key: "points", dir: -1 }, open: null };
 
 // ---------- Hjälpare ----------
 
@@ -267,7 +267,9 @@ function playersView() {
   const hasStats = list.some((m) => m.stats);
   const cols = COLS.filter(([, , t]) => t !== "stats" || hasStats);
   const ps = playerStats(list).filter((p) => p.inSquad || p.apps);
-  const { key, dir } = state.sort;
+  // Saknas kolumnen (t.ex. Poäng utan matchstatistik) sorteras på mål i stället.
+  const shown = cols.some(([k]) => k === state.sort.key);
+  const key = shown ? state.sort.key : "goals", dir = shown ? state.sort.dir : -1;
   ps.sort((a, b) => {
     const x = a[key], y = b[key];
     if (x == null && y == null) return 0;
