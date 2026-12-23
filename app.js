@@ -400,8 +400,6 @@ fetch("data/bundle.json", { cache: "no-cache" })
   .then((d) => {
     data = d;
     if (DEMO) { addDemo(d); $("#demo").hidden = false; }
-    const when = new Date(d.team.updated ?? d.generated);
-    $("#updated").textContent = `Data från ManagerZone, hämtad ${when.toLocaleString("sv-SE", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}.`;
     route();
   })
   .catch((err) => {
