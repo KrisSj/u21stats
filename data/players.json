@@ -240,6 +240,36 @@
     "junior": true
   },
   {
+    "id": 234440833,
+    "name": "Ási Brzęczyszczykiewicz",
+    "shirt": 18,
+    "age": 19,
+    "birthSeason": 81,
+    "height": 186,
+    "weight": 89,
+    "country": "se",
+    "value": 5742090,
+    "salary": 61296,
+    "injury": null,
+    "injuryDays": null,
+    "junior": false
+  },
+  {
+    "id": 234594554,
+    "name": "Gabriel Lindqvist",
+    "shirt": 19,
+    "age": 19,
+    "birthSeason": 81,
+    "height": 169,
+    "weight": 68,
+    "country": "se",
+    "value": 5581962,
+    "salary": 62332,
+    "injury": null,
+    "injuryDays": null,
+    "junior": false
+  },
+  {
     "id": 237422796,
     "name": "Håkan Hansson",
     "shirt": 21,
@@ -300,21 +330,6 @@
     "junior": false
   },
   {
-    "id": 234594554,
-    "name": "Gabriel Lindqvist",
-    "shirt": 107,
-    "age": 19,
-    "birthSeason": 81,
-    "height": 169,
-    "weight": 68,
-    "country": "se",
-    "value": 5581962,
-    "salary": 62332,
-    "injury": null,
-    "injuryDays": null,
-    "junior": false
-  },
-  {
     "id": 237648788,
     "name": "Robert Forsberg",
     "shirt": 221,
@@ -328,21 +343,6 @@
     "injury": null,
     "injuryDays": null,
     "junior": true
-  },
-  {
-    "id": 234440833,
-    "name": "Ási Brzęczyszczykiewicz",
-    "shirt": 247,
-    "age": 19,
-    "birthSeason": 81,
-    "height": 186,
-    "weight": 89,
-    "country": "se",
-    "value": 5742090,
-    "salary": 61296,
-    "injury": null,
-    "injuryDays": null,
-    "junior": false
   },
   {
     "id": 232713456,
