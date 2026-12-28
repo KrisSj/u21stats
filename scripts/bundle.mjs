@@ -14,6 +14,11 @@ for (const m of await readJSON("data/matches.json", [])) {
   matches.push({ ...m, info: await load(`${m.id}.json`), stats: await load(`${m.id}-stats.json`) });
 }
 const team = { ...(await readJSON("data/team.json", {})), id: team_id };
+// Sålda spelare: datum upptäcks av fetch.mjs, pris (och ev. rättat datum) från config.sales.
+const dep = await readJSON("data/departures.json", {});
+const sold = { ...(dep.left ?? {}) };
+const released = Object.keys(dep.released ?? {}).map(Number); // släppta 18-åringar, visas inte
+for (const [id, s] of Object.entries(config.sales ?? {})) sold[id] = { ...sold[id], ...s };
 
 await writeJSON("data/bundle.json", {
   team,
@@ -21,6 +26,8 @@ await writeJSON("data/bundle.json", {
   generated: new Date().toISOString(),
   squad: await readJSON("data/players.json", []),
   history: await readJSON("data/player_history.json", {}),
+  sold,
+  released,
   matches,
 }, false);
 const n = (c) => matches.filter((m) => m.category === c).length;

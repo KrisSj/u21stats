@@ -111,6 +111,22 @@ for (const p of u21) {
   if (h.at(-1)?.date === today) h[h.length - 1] = point; else h.push(point);
 }
 
+// Spelare som försvunnit ur hela truppen sedan förra körningen. 19 år och äldre räknas som sålda den dagen;
+// 18-åringar kan inte säljas, så de har släppts och tas bort ur spelarstatistiken.
+// Priset finns inte i MZ:s XML; det skrivs in för hand under "sales" i config.json.
+const dep = fresh ? {} : await readJSON("data/departures.json", {});
+const roster = Object.fromEntries(players.map((p) => [p.id, { name: p.name, age: p.age }]));
+const left = dep.left ?? {}, released = dep.released ?? {};
+if (!useFixtures && dep.roster) {
+  for (const [id, p] of Object.entries(dep.roster)) {
+    if (id in roster || left[id] || released[id]) continue;
+    if ((p.age ?? 99) >= 19) left[id] = { name: p.name, date: today };
+    else released[id] = { name: p.name, date: today };
+  }
+}
+for (const id of [...Object.keys(left), ...Object.keys(released)]) if (id in roster) { delete left[id]; delete released[id]; } // tillbaka i truppen
+if (!useFixtures) await writeJSON("data/departures.json", { roster, left, released });
+
 await writeJSON("data/team.json", { ...team, currency, updated: now, source: useFixtures ? "fixtures" : "managerzone" });
 await writeJSON("data/players.json", u21);
 await writeJSON("data/player_history.json", history, false);

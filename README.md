@@ -36,6 +36,7 @@ för rubriker och resultat och IBM Plex Sans för text och siffror. Typsnitten l
 - `cup_exclude_types`: matchtyper som aldrig tas med (tom lista)
 - `cup_wins`: antal vunna U21-cuper, uppdateras för hand
 - `stats_lookback_hours`: hur många timmar bakåt statistik hämtas för spelade matcher (48)
+- `sales`: pris för sålda spelare, för hand, nyckel = spelar-id, t.ex. `"235379027": { "price": 1250000 }`. Datumet upptäcks automatiskt (den dag spelaren försvann ur truppen, sparas i `data/departures.json`) men kan rättas med `"date": "2027-01-05"`. Sålda spelare står i en egen grupp på truppsidan, och pris och datum visas när man håller över etiketten "Såld". Bara spelare som var 19 år eller äldre räknas som sålda; 18-åringar som försvinner ur truppen kan inte ha sålts och tas bort helt ur spelarstatistiken.
 - `season_start`: datum. Matcher före datumet visas inte. Lämna tomt för att visa allt i arkivet.
 
 ## Så hämtas datan
