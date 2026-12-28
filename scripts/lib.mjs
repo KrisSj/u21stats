@@ -58,8 +58,8 @@ export function category(type, typeName) {
 }
 
 // MZ:s tider är svensk tid. En match räknas som spelad tre timmar efter avspark.
-export const isPlayed = (date) =>
-  Date.parse(String(date).replace(" ", "T").slice(0, 16) + ":00+01:00") < Date.now() - 3 * 3600e3;
+export const kickoff = (date) => Date.parse(String(date).replace(" ", "T").slice(0, 16) + ":00+01:00");
+export const isPlayed = (date) => kickoff(date) < Date.now() - 3 * 3600e3;
 
 // Tolkar match_info.php: lag, mål, kort och laguppställningar.
 const infoParser = makeParser(["Team", "Player"]);
