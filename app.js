@@ -82,6 +82,8 @@ function playerStats(list) {
   // Passningsprocent = lyckade passningar / (lyckade + brutna). Saknas när spelaren inte har några passningar i statistiken.
   for (const s of out.values()) s.points = s.goals + s.assists;
   for (const s of out.values()) s.passPct = s.passes + s.lost ? Math.round((s.passes / (s.passes + s.lost)) * 100) : null;
+  // Släppta 18-åringar (kan inte säljas) tas bort helt ur spelarstatistiken.
+  for (const id of data.released ?? []) out.delete(id);
   for (const p of data.squad) {
     const s = get(p.id, p.name, p.shirt);
     Object.assign(s, { inSquad: true, name: p.name, shirt: p.shirt, age: p.age, value: p.value, injury: p.injury });
