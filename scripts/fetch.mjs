@@ -111,6 +111,17 @@ for (const p of u21) {
   if (h.at(-1)?.date === today) h[h.length - 1] = point; else h.push(point);
 }
 
+// Spelare som försvunnit ur hela truppen (alla åldrar) sedan förra körningen räknas som sålda den dagen.
+// Priset finns inte i MZ:s XML; det skrivs in för hand under "sales" i config.json.
+const dep = fresh ? {} : await readJSON("data/departures.json", {});
+const roster = Object.fromEntries(players.map((p) => [p.id, p.name]));
+const left = dep.left ?? {};
+if (!useFixtures && dep.roster) {
+  for (const [id, name] of Object.entries(dep.roster)) if (!(id in roster) && !left[id]) left[id] = { name, date: today };
+}
+for (const id of Object.keys(left)) if (id in roster) delete left[id]; // köpt tillbaka
+if (!useFixtures) await writeJSON("data/departures.json", { roster, left });
+
 await writeJSON("data/team.json", { ...team, currency, updated: now, source: useFixtures ? "fixtures" : "managerzone" });
 await writeJSON("data/players.json", u21);
 await writeJSON("data/player_history.json", history, false);

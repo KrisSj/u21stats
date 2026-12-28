@@ -20,6 +20,7 @@ const toDate = (d) => new Date(String(d).replace(" ", "T"));
 const day = (d) => toDate(d).toLocaleDateString("sv-SE", { day: "numeric", month: "short" }).replace(".", "");
 const longDay = (d) => toDate(d).toLocaleDateString("sv-SE", { day: "numeric", month: "long" });
 const monthName = (d) => toDate(d).toLocaleDateString("sv-SE", { month: "long", year: "numeric" });
+const CURRENCY = { SEK: "kr", EUR: "€", USD: "$" };
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const wday = (d) => toDate(d).toLocaleDateString("sv-SE", { weekday: "long" });
 function untilText(d) {
@@ -319,16 +320,25 @@ function playersView() {
   });
   const cell = (p, k) => {
     const v = p[k];
-    if (k === "name") return `${esc(v)}${p.injury ? '<span class="tag">skadad</span>' : ""}${p.inSquad ? "" : '<span class="tag">lämnat</span>'}`;
+    if (k === "name") {
+      if (p.inSquad) return `${esc(v)}${p.injury ? '<span class="tag">skadad</span>' : ""}`;
+      const s = data.sold?.[p.id];
+      if (!s) return `${esc(v)}<span class="tag">lämnat</span>`;
+      const tip = [s.date && longDay(s.date), s.price != null && `för ${fmt.format(s.price)} ${CURRENCY[data.team.currency] ?? data.team.currency ?? ""}`.trim()].filter(Boolean).join(" ");
+      return `${esc(v)}<span class="tag sold"${tip ? ` tabindex="0" data-tip="Såld ${esc(tip)}" aria-label="Såld ${esc(tip)}"` : ""}>Såld</span>`;
+    }
     if (v == null) return "–";
     if (k === "passPct") return `${fmt.format(v)} %`;
     return typeof v === "number" ? fmt.format(v) : esc(v);
   };
+  // Spelare som lämnat truppen (sålda) står i en egen grupp under de som är kvar.
+  const tr = (p) => `<tr class="${p.apps ? "" : "zero"}${p.inSquad ? "" : " gone"}">${cols.map(([k, , a]) => `<td class="${a === "l" ? "l" : ""} ${k === "name" ? "name" : ""} ${k === "shirt" ? "no" : ""} ${k === key ? "on" : ""}">${cell(p, k)}</td>`).join("")}</tr>`;
+  const gone = ps.filter((p) => !p.inSquad);
   return `<div class="page">
     <div class="intro"><div class="big num">${teamPass == null ? "–" : `${fmt.format(teamPass)} %`}<small>passningar som lyckats</small></div><div class="big num">${conv == null ? "–" : `${fmt.format(conv)} %`}<small>av skotten blev mål</small></div><div class="big num">${fmt.format(sum("yellow"))}<small>gula kort</small></div><div class="big num">${fmt.format(sum("red"))}<small>röda kort</small></div></div>
     <div class="table-scroll"><table class="players num">
       <thead><tr>${cols.map(([k, l, a]) => `<th class="${a === "l" ? "l" : ""}" ${k === key ? `aria-sort="${dir < 0 ? "descending" : "ascending"}"` : ""}><button data-sort="${k}">${l}${k === key ? (dir < 0 ? " ▼" : " ▲") : ""}</button></th>`).join("")}</tr></thead>
-      <tbody>${ps.map((p) => `<tr class="${p.apps ? "" : "zero"}">${cols.map(([k, , a]) => `<td class="${a === "l" ? "l" : ""} ${k === "name" ? "name" : ""} ${k === "shirt" ? "no" : ""} ${k === key ? "on" : ""}">${cell(p, k)}</td>`).join("")}</tr>`).join("")}</tbody>
+      <tbody>${ps.filter((p) => p.inSquad).map(tr).join("")}${gone.length ? `<tr class="grp"><td colspan="${cols.length}">Sålda under säsongen</td></tr>${gone.map(tr).join("")}` : ""}</tbody>
     </table></div>
   </div>`;
 }
