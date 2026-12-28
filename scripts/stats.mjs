@@ -1,11 +1,14 @@
 // Hämtar matchviewerns statistikfil (getMatchFiles.php?type=stats) för varje spelad U21-match
 // och sparar originalet i data/match/<id>-stats.xml och en kompakt version i data/match/<id>-stats.json.
-// Med --force byggs den kompakta versionen om från sparade original (MZ rensar filerna efter några dagar).
+// MZ skapar filen först när någon öppnat matchen i 2D-visningen och rensar den efter några dagar, så bara
+// matcher med avspark de senaste stats_lookback_hours timmarna (config.json, 48) hämtas. Äldre matcher utan
+// sparad fil försöks inte igen.
+// Med --force byggs den kompakta versionen om från sparade original.
 // Obs: filen svarar ibland tomt, och från vissa nätverk alltid tomt. I GitHub Actions fungerar den.
 // Användning: node scripts/stats.mjs [--force]
 //             node scripts/stats.mjs --file <xml>   (tolka en lokal fil, för test)
 import { readFile, writeFile, access } from "node:fs/promises";
-import { path, BASE, get, sleep, force, readJSON, writeJSON, makeParser } from "./lib.mjs";
+import { config, path, BASE, get, sleep, force, readJSON, writeJSON, makeParser, kickoff } from "./lib.mjs";
 
 const parser = makeParser(["Team", "Player", "Goal", "Substitution", "Tactic", "Save", "Miss"]);
 const n = (v) => Number(String(v ?? 0).replace(",", ".")) || 0;
@@ -75,13 +78,15 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     process.exit(0);
   }
   const exists = (f) => access(path(f)).then(() => true, () => false);
-  let saved = 0, missing = 0;
+  const since = Date.now() - (config.stats_lookback_hours ?? 48) * 3600e3;
+  let saved = 0, missing = 0, old = 0;
   for (const m of await readJSON("data/matches.json", [])) {
     if (!m.played) continue;
     const file = `data/match/${m.id}-stats.json`;
     if (!force && (await exists(file))) continue;
     const raw = `data/match/${m.id}-stats.xml`;
     let xml = (await exists(raw)) ? await readFile(path(raw), "utf8") : null, fetched = false;
+    if (!xml && kickoff(m.date) < since) { old++; continue; }
     if (!xml) { try { xml = await get(`${BASE}/matchviewer/getMatchFiles.php?type=stats&mid=${m.id}&sport=soccer`); fetched = true; } catch {} }
     const stats = xml ? compactStats(xml) : null;
     if (!stats) { missing++; continue; }
@@ -91,5 +96,5 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     console.log(`  ${m.id} ${m.date} ${m.opponent}: statistik sparad${fetched ? "" : " (från sparat original)"}`);
     if (fetched) await sleep(1500);
   }
-  console.log(`✔ Matchstatistik: ${saved} nya${missing ? `, ${missing} gav inget svar (försöker igen nästa körning)` : ""}`);
+  console.log(`✔ Matchstatistik: ${saved} nya${missing ? `, ${missing} gav inget svar (försöker igen nästa körning)` : ""}${old ? `, ${old} äldre utan statistik hoppades över` : ""}`);
 }

@@ -25,7 +25,7 @@ för rubriker och resultat och IBM Plex Sans för text och siffror. Typsnitten l
 2. **Ge flödet rätt att pusha:** Settings → Actions → General → *Workflow permissions* → *Read and write*.
 3. **Hämta data:** Actions → *Uppdatera U21-data* → *Run workflow*.
 4. **Ny säsong:** sätt `season_start` i `config.json` till säsongens första dag, så visas bara den säsongens matcher.
-   Flödet hämtar automatiskt varannan timme (`schedule` i `.github/workflows/update.yml`).
+   Flödet hämtar automatiskt en gång per dygn kl. 02.00 (03.00 sommartid; `schedule` i `.github/workflows/update.yml`). Statistik hämtas för matcher spelade de senaste 48 timmarna.
 
 ## Inställningar (`config.json`)
 - `sport_id` (1 = fotboll), `team_id`, `username`
@@ -35,6 +35,7 @@ för rubriker och resultat och IBM Plex Sans för text och siffror. Typsnitten l
 - `cup_pattern`: reguljärt uttryck som cupens namn ska matcha för att räknas som U21-cup (`\bU21\b`). Gäller alla sorters cuper: officiella, pris- och kompiscuper.
 - `cup_exclude_types`: matchtyper som aldrig tas med (tom lista)
 - `cup_wins`: antal vunna U21-cuper, uppdateras för hand
+- `stats_lookback_hours`: hur många timmar bakåt statistik hämtas för spelade matcher (48)
 - `season_start`: datum. Matcher före datumet visas inte. Lämna tomt för att visa allt i arkivet.
 
 ## Så hämtas datan

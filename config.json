@@ -8,5 +8,6 @@
   "world_types": ["u21_world_league"],
   "cup_exclude_types": [],
   "season_start": "2026-12-29",
-  "cup_wins": 0
+  "cup_wins": 0,
+  "stats_lookback_hours": 48
 }
