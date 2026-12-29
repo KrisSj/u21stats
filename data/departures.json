@@ -1,114 +1,179 @@
 {
   "roster": {
-    "232713456": {
-      "name": "Hp Fyra",
-      "age": 21
-    },
-    "234440832": {
-      "name": "Xavier Angel Poe",
-      "age": 19
-    },
     "234440833": {
       "name": "Ási Brzęczyszczykiewicz",
-      "age": 19
+      "age": 20
     },
     "234594554": {
       "name": "Gabriel Lindqvist",
-      "age": 19
+      "age": 20
     },
     "234940186": {
       "name": "Verner Hjälm",
-      "age": 18
+      "age": 19
     },
     "234940234": {
       "name": "Conny Lindblom",
-      "age": 18
+      "age": 19
     },
     "234940249": {
       "name": "Aytuğ Včelák",
-      "age": 18
+      "age": 19
     },
     "234940265": {
       "name": "Hudik Seabode",
-      "age": 18
+      "age": 19
     },
     "234940338": {
       "name": "Magnus Termander",
-      "age": 18
+      "age": 19
     },
     "234940399": {
       "name": "Anders Runeberg",
-      "age": 18
+      "age": 19
     },
     "234940470": {
       "name": "Andréas Hellström",
-      "age": 18
+      "age": 19
     },
     "235379026": {
       "name": "Mikael Brandin",
-      "age": 18
+      "age": 19
     },
     "235379027": {
       "name": "Elliot Åman",
-      "age": 18
+      "age": 19
     },
     "235482524": {
       "name": "Calle Kihlman",
-      "age": 18
+      "age": 19
     },
     "235580638": {
       "name": "Harry Samuelsson",
-      "age": 18
+      "age": 19
     },
     "235604932": {
       "name": "Mattias Lindström",
-      "age": 18
+      "age": 19
     },
     "235648758": {
       "name": "Nils Vidman",
-      "age": 18
+      "age": 19
     },
     "235671664": {
       "name": "Detlef í Lon Jacobsen",
-      "age": 18
+      "age": 19
     },
     "235723357": {
       "name": "Andy Sjögren",
-      "age": 18
+      "age": 19
     },
     "235761518": {
       "name": "Hugo Skålberg",
-      "age": 18
+      "age": 19
     },
     "236602896": {
       "name": "Anders Jelm",
-      "age": 17
+      "age": 18
     },
     "236682910": {
       "name": "Sakarias Sjödin",
-      "age": 17
+      "age": 18
     },
     "236847230": {
       "name": "Marko Termander",
-      "age": 16
+      "age": 17
     },
     "237422796": {
       "name": "Håkan Hansson",
-      "age": 16
+      "age": 17
     },
     "237499207": {
       "name": "Jörn Klintæus",
-      "age": 16
+      "age": 17
     },
     "237581675": {
       "name": "Per-Oskar Jansson",
-      "age": 16
+      "age": 17
     },
     "237648788": {
       "name": "Robert Forsberg",
+      "age": 17
+    },
+    "238238874": {
+      "name": "Sven-Edvin Kielstedt",
+      "age": 16
+    },
+    "238238875": {
+      "name": "Jonathan Svanström",
+      "age": 16
+    },
+    "238238876": {
+      "name": "Arvid Ivarsson",
+      "age": 16
+    },
+    "238238877": {
+      "name": "Emanuel Nordström",
+      "age": 16
+    },
+    "238238878": {
+      "name": "Frans Nordlund",
+      "age": 16
+    },
+    "238238879": {
+      "name": "Åke Ödmann",
+      "age": 16
+    },
+    "238238880": {
+      "name": "Erling Gustafsson",
+      "age": 16
+    },
+    "238238881": {
+      "name": "Robert Andreasson",
+      "age": 16
+    },
+    "238238882": {
+      "name": "Mark Bengtsson",
+      "age": 16
+    },
+    "238238883": {
+      "name": "Edvard Sandwall",
+      "age": 16
+    },
+    "238238884": {
+      "name": "Arne Ahlfors",
+      "age": 16
+    },
+    "238238885": {
+      "name": "Pål Walmarsson",
+      "age": 16
+    },
+    "238238886": {
+      "name": "Jonny Ahlfors",
+      "age": 16
+    },
+    "238238887": {
+      "name": "Martin Kjellqvist",
+      "age": 16
+    },
+    "238238888": {
+      "name": "Jarl Rolandsson",
+      "age": 16
+    },
+    "238238889": {
+      "name": "Allan Falkrantz",
       "age": 16
     }
   },
-  "left": {},
+  "left": {
+    "232713456": {
+      "name": "Hp Fyra",
+      "date": "2026-12-29"
+    },
+    "234440832": {
+      "name": "Xavier Angel Poe",
+      "date": "2026-12-29"
+    }
+  },
   "released": {}
 }
