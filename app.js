@@ -7,12 +7,12 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const fmt = new Intl.NumberFormat("sv-SE");
 const fmt1 = new Intl.NumberFormat("sv-SE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const RES_TEXT = { V: "Vinst", O: "Oavgjort", F: "Förlust", K: "Kommande" };
-const VIEWS = ["oversikt", "matcher", "spelare"];
+const VIEWS = ["oversikt", "matcher", "spelare", "taktik"];
 const GOAL = '<img class="goal" src="assets/goal.png" alt="mål" width="10" height="10">';
 
 let data = null;
 let cupWins = 0; // från config.json, uppdateras för hand
-const state = { view: "oversikt", cat: "all", sort: { key: "points", dir: -1 }, open: null };
+const state = { view: "oversikt", cat: "all", sort: { key: "points", dir: -1 }, open: null, tk: [{ i: 0, b: 0 }, { i: 0, b: 1 }, { i: 0, b: 2 }] };
 
 // ---------- Hjälpare ----------
 
@@ -345,11 +345,133 @@ function playersView() {
   </div>`;
 }
 
+// ---------- Taktik ----------
+// Sätter ihop tre taktiktavlor ur sparade taktiker (tactics/*.xml) till en taktik att klistra in i ManagerZone.
+// Bara positioner: sidan fyller själv i elva spelare ur dagens trupp, så taktiken aldrig saknar en spelare.
+
+const TK_STYLE = { wings: "kantspel", short: "korta passningar", long: "långa bollar", offensive: "offensiv", defensive: "defensiv", normal: "normal" };
+const tkStyle = (t) => [TK_STYLE[t.tactics] ?? t.tactics, TK_STYLE[t.playstyle] ?? t.playstyle].filter(Boolean).join(", ");
+
+// De elva platserna på tavla b: målvakten först, sedan bakifrån (högst y) och från vänster.
+const tkSlots = (t, b) => t.players.map((p) => ({ key: p.key, gk: p.gk, x: p.b[b][0], y: p.b[b][1] }))
+  .sort((u, v) => (v.gk - u.gk) || (v.y - u.y) || (u.x - v.x));
+
+// Elva spelare ur truppen i listans ordning (tröjnummer), utan skadade. Den första står i mål.
+const tkEleven = () => [...data.squad].sort((a, b) => (a.shirt ?? 999) - (b.shirt ?? 999)).filter((p) => !p.injury).slice(0, 11);
+
+function tkCombine() {
+  const T = data.tactics, pk = state.tk.map((p) => ({ i: Math.min(p.i, T.length - 1), b: p.b }));
+  const base = tkSlots(T[pk[0].i], pk[0].b), warn = [];
+  // Samma taktik: platserna följer sitt id mellan tavlorna. Olika taktiker: paras i ordningen ovan.
+  const boards = pk.map((p, n) => {
+    const s = tkSlots(T[p.i], p.b);
+    if (s.length !== 11) warn.push(`Tavla ${n + 1}: taktiken har ${s.length} spelare på planen, inte 11.`);
+    if (n === 0) return s;
+    if (p.i === pk[0].i) return base.map((q) => s.find((r) => r.key === q.key) ?? q);
+    return base.map((q, k) => s[k] ?? q);
+  });
+  const eleven = tkEleven();
+  if (eleven.length < 11) warn.push(`Bara ${eleven.length} spelare utan skada finns i truppen.`);
+  const players = base.map((_, k) => ({ pos: k === 0 ? "goalie" : "normal", player: eleven[k], b: boards.map((bd) => bd[k]) }));
+  return { team: T[pk[0].i].team, players, warn };
+}
+
+function tkXml({ team, players }) {
+  const at = (o) => Object.entries(o).filter(([, v]) => v != null && v !== "").map(([k, v]) => `${k}="${esc(v)}"`).join(" ");
+  return `<?xml version="1.0" ?>\n<SoccerTactics>\n\t<Team ${at(team)} />\n` + players.map((p, k) => `\t<Pos ${at({ pos: p.pos, pid: p.player?.id,
+    x: p.b[0].x, y: p.b[0].y, x1: p.b[1].x, y1: p.b[1].y, x2: p.b[2].x, y2: p.b[2].y, pt: k + 1, fk: k + 1 })} />`).join("\n") + "\n</SoccerTactics>\n";
+}
+
+// Planen: MZ:s tavla är 0–215 bred och 0–330 hög, eget mål nederst.
+function tkPitch(players, n) {
+  const W = 215, H = 330;
+  const ln = (s) => `<${s.replace(/^(\w+)/, '$1 class="ln"')}/>`;
+  const lines = [`rect x="0" y="0" width="${W}" height="${H}"`, `line x1="0" y1="${H / 2}" x2="${W}" y2="${H / 2}"`, `circle cx="${W / 2}" cy="${H / 2}" r="27"`,
+    `rect x="${W / 2 - 60}" y="0" width="120" height="50"`, `rect x="${W / 2 - 27}" y="0" width="54" height="17"`,
+    `rect x="${W / 2 - 60}" y="${H - 50}" width="120" height="50"`, `rect x="${W / 2 - 27}" y="${H - 17}" width="54" height="17"`].map(ln).join("");
+  let moves = "";
+  const dots = players.map((p) => {
+    const { x, y } = p.b[n];
+    if (n) { const o = p.b[n - 1]; if (Math.hypot(o.x - x, o.y - y) > 4) moves += `<line class="moved" x1="${o.x}" y1="${o.y}" x2="${x}" y2="${y}"/><circle class="ghost" cx="${o.x}" cy="${o.y}" r="8.5"/>`; }
+    const last = String(p.player?.name ?? "").split(" ").slice(-1)[0];
+    return `<g class="p${p.pos === "goalie" ? " gk" : ""}"><circle cx="${x}" cy="${y}" r="9"/><text class="no" x="${x}" y="${y}">${p.player?.shirt ?? ""}</text><text class="nm" x="${x}" y="${y + 17}">${esc(last)}</text></g>`;
+  }).join("");
+  return `<svg class="pitch" viewBox="-10 -10 ${W + 20} ${H + 28}" role="img" aria-label="Tavla ${n + 1}">${lines}${moves}${dots}</svg>`;
+}
+
+function tacticsView() {
+  const T = data.tactics ?? [];
+  const add = `<form class="tk-add" id="tk-add">
+      <label for="tk-nm">Namn</label><input type="text" id="tk-nm" placeholder="T.ex. Kantspel offensiv" required>
+      <label for="tk-xml">Taktik från ManagerZone</label><textarea id="tk-xml" placeholder="Klistra in taktikens XML här" required></textarea>
+      <button class="btn" type="submit">Spara i repot</button>
+      <p class="note">GitHub öppnas med filen ifylld, utan spelar-id. Tryck <b>Commit changes</b>, så finns taktiken här inom några minuter.</p>
+      <p class="note err" id="tk-err" hidden></p>
+    </form>`;
+  const list = `<ul class="tk-list">${T.map((t) => `<li><span class="t">${esc(t.name)}</span><span class="m">${esc(tkStyle(t.team))}</span></li>`).join("")}</ul>`;
+  if (!T.length) return `<div class="page tk"><section><div class="head"><h2>Sparade taktiker</h2></div><div class="tk-saved"><p class="empty">Inga taktiker sparade än.</p>${add}</div></section></div>`;
+  const res = tkCombine();
+  return `<div class="page tk">
+    <p class="lede">Välj en sparad taktik för varje taktiktavla. Sidan fyller i elva spelare ur dagens trupp, så den färdiga taktiken kan klistras in direkt i ManagerZone. Bara positioner; byten och andra regler görs i ManagerZone.</p>
+    <section><div class="head"><h2>Taktiktavlor</h2></div>
+      <div class="tk-boards">${state.tk.map((p, n) => `<div class="tk-board">
+        <span class="bn">Tavla ${n + 1}</span>
+        <div class="tk-pick"><select data-tk="${n}" data-f="i" aria-label="Taktik för tavla ${n + 1}">${T.map((t, i) => `<option value="${i}"${i === p.i ? " selected" : ""}>${esc(t.name)}</option>`).join("")}</select>
+        <select data-tk="${n}" data-f="b" aria-label="Vilken tavla ur taktiken">${[0, 1, 2].map((b) => `<option value="${b}"${b === p.b ? " selected" : ""}>dess tavla ${b + 1}</option>`).join("")}</select></div>
+        ${tkPitch(res.players, n)}
+        ${n ? '<p class="src">Streckad ring = var spelaren stod på tavlan innan.</p>' : ""}
+      </div>`).join("")}</div>
+    </section>
+    <section><div class="head"><h2>Färdig taktik</h2></div>
+      <div class="tk-result">
+        <div><textarea id="tk-out" readonly aria-label="Färdig taktik som XML">${esc(tkXml(res))}</textarea>
+          <div class="btns"><button class="btn" id="tk-copy" type="button">Kopiera</button><button class="btn ghost" id="tk-dl" type="button">Ladda ner .xml</button></div></div>
+        <div><h4 class="cap">Kontroll</h4><ul class="tk-check">
+          <li><span class="ok">✓</span>Elva spelare ur dagens trupp, nummer ${res.players[0].player?.shirt ?? 1} i mål</li>
+          <li><span class="ok">✓</span>Lagets inställningar från tavla 1: ${esc(tkStyle(res.team))}</li>
+          ${res.warn.map((w) => `<li><span class="warn">!</span>${esc(w)}</li>`).join("")}</ul>
+          <h4 class="cap">Spelarna i taktiken</h4><p class="tk-who">${res.players.map((p) => esc(p.player?.name ?? "–")).join(", ")}</p></div>
+      </div>
+    </section>
+    <section><div class="head"><h2>Sparade taktiker</h2></div><div class="tk-saved">${list}${add}</div></section>
+  </div>`;
+}
+
+// Den sparade filen: lagets inställningar och de elva positionerna, utan spelar-id.
+function tkStrip(xml) {
+  const doc = new DOMParser().parseFromString(xml.trim(), "text/xml");
+  const root = doc.querySelector("SoccerTactics");
+  if (!root || doc.querySelector("parsererror")) throw new Error("Det ser inte ut som en taktik från ManagerZone.");
+  const pos = [...root.querySelectorAll("Pos")];
+  if (!pos.length) throw new Error("Taktiken har inga spelare på planen.");
+  const t = root.querySelector("Team");
+  const at = (e, ks) => ks.filter((k) => e?.hasAttribute(k)).map((k) => `${k}="${esc(e.getAttribute(k))}"`).join(" ");
+  return `<?xml version="1.0" ?>\n<SoccerTactics>\n\t<Team ${at(t, ["tactics", "playstyle", "aggression"])} />\n` +
+    pos.map((e, k) => `\t<Pos ${at(e, ["pos"])} pid="p${k + 1}" ${at(e, ["x", "y", "x1", "y1", "x2", "y2"])} />`).join("\n") + "\n</SoccerTactics>\n";
+}
+
+document.addEventListener("change", (e) => {
+  const s = e.target.closest("select[data-tk]");
+  if (!s) return;
+  state.tk[+s.dataset.tk][s.dataset.f] = +s.value;
+  render();
+});
+document.addEventListener("submit", (e) => {
+  if (e.target.id !== "tk-add") return;
+  e.preventDefault();
+  const err = $("#tk-err");
+  let body;
+  try { body = tkStrip($("#tk-xml").value); err.hidden = true; } catch (x) { err.textContent = x.message; err.hidden = false; return; }
+  const name = $("#tk-nm").value.trim().replace(/[\\/:*?"<>|]/g, "-");
+  window.open(`https://github.com/KrisSj/u21stats/new/main/tactics?filename=${encodeURIComponent(name + ".xml")}&value=${encodeURIComponent(body)}`, "_blank", "noopener");
+});
+
 // ---------- Rendering och händelser ----------
 
 function render() {
   document.querySelectorAll(".views a").forEach((a) => (a.dataset.view === state.view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
-  $("#view").innerHTML = state.view === "matcher" ? matchesView() : state.view === "spelare" ? playersView() : overview();
+  $("#view").innerHTML = state.view === "matcher" ? matchesView() : state.view === "spelare" ? playersView() : state.view === "taktik" ? tacticsView() : overview();
+  $(".sub").style.display = state.view === "taktik" ? "none" : ""; // tävlingsfiltret gäller inte taktik
   document.querySelectorAll("details.match[open]").forEach(fillDetail);
 }
 
@@ -365,6 +487,8 @@ function route() {
 }
 
 document.addEventListener("click", (e) => {
+  if (e.target.id === "tk-copy") { navigator.clipboard.writeText($("#tk-out").value).then(() => { e.target.textContent = "Kopierad"; setTimeout(() => (e.target.textContent = "Kopiera"), 1500); }); return; }
+  if (e.target.id === "tk-dl") { const l = document.createElement("a"); l.href = URL.createObjectURL(new Blob([$("#tk-out").value], { type: "text/xml" })); l.download = "taktik.xml"; l.click(); return; }
   const f = e.target.closest(".sub button");
   if (f) {
     state.cat = f.dataset.cat;
