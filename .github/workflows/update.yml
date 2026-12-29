@@ -4,6 +4,10 @@ name: Uppdatera U21-data
 # Körs en gång per dygn, kl. 02.00 svensk vintertid (03.00 sommartid), och kan också köras manuellt: Actions → Uppdatera U21-data → Run workflow.
 # Matcher före config.json:s season_start visas inte på sidan.
 on:
+  # En ny eller ändrad taktik i tactics/ bygger om datan direkt.
+  push:
+    branches: [main]
+    paths: ["tactics/**"]
   schedule:
     - cron: "0 1 * * *"
   workflow_dispatch:

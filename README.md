@@ -27,6 +27,13 @@ för rubriker och resultat och IBM Plex Sans för text och siffror. Typsnitten l
 4. **Ny säsong:** sätt `season_start` i `config.json` till säsongens första dag, så visas bara den säsongens matcher.
    Flödet hämtar automatiskt en gång per dygn kl. 02.00 (03.00 sommartid; `schedule` i `.github/workflows/update.yml`). Statistik hämtas för matcher spelade de senaste 48 timmarna.
 
+## Taktik
+Fliken **Taktik** sätter ihop tre taktiktavlor ur sparade taktiker till en taktik att klistra in i ManagerZone.
+- Sparade taktiker ligger i `tactics/` som XML, en fil per taktik (filnamnet är namnet). De innehåller bara lagets inställningar och de elva positionerna, inga spelar-id.
+- Ny taktik: klistra in den på sidan och tryck **Spara i repot**. GitHub öppnas med filen ifylld; tryck *Commit changes*. En ändring i `tactics/` startar datahämtningen, så taktiken syns inom några minuter.
+- Sidan fyller i elva spelare ur dagens trupp (i tröjnummerordning, utan skadade; den första i mål). Byten, kapten och andra regler görs i ManagerZone.
+- Väljs samma taktik för flera tavlor följer varje plats sig själv mellan tavlorna; olika taktiker paras målvakt till målvakt och sedan bakifrån och från vänster.
+
 ## Inställningar (`config.json`)
 - `sport_id` (1 = fotboll), `team_id`, `username`
 - `max_age`: äldsta ålder som räknas till U21-truppen (21)
