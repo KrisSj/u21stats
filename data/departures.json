@@ -100,12 +100,36 @@
       "name": "Robert Forsberg",
       "age": 17
     },
-    "238238874": {
-      "name": "Sven-Edvin Kielstedt",
+    "237790523": {
+      "name": "Lennart Ståhlman",
       "age": 16
     },
-    "238238875": {
-      "name": "Jonathan Svanström",
+    "237790553": {
+      "name": "Simon Persson",
+      "age": 16
+    },
+    "237790592": {
+      "name": "Mattias Sandström",
+      "age": 16
+    },
+    "237790609": {
+      "name": "Daniel Sjögren",
+      "age": 16
+    },
+    "237790618": {
+      "name": "Jens-Ola Häger",
+      "age": 16
+    },
+    "237790646": {
+      "name": "Kenneth Stenberg",
+      "age": 16
+    },
+    "237790653": {
+      "name": "Robert Bäck",
+      "age": 16
+    },
+    "238238874": {
+      "name": "Sven-Edvin Kielstedt",
       "age": 16
     },
     "238238876": {
@@ -128,40 +152,16 @@
       "name": "Erling Gustafsson",
       "age": 16
     },
-    "238238881": {
-      "name": "Robert Andreasson",
-      "age": 16
-    },
     "238238882": {
       "name": "Mark Bengtsson",
-      "age": 16
-    },
-    "238238883": {
-      "name": "Edvard Sandwall",
       "age": 16
     },
     "238238884": {
       "name": "Arne Ahlfors",
       "age": 16
     },
-    "238238885": {
-      "name": "Pål Walmarsson",
-      "age": 16
-    },
-    "238238886": {
-      "name": "Jonny Ahlfors",
-      "age": 16
-    },
-    "238238887": {
-      "name": "Martin Kjellqvist",
-      "age": 16
-    },
     "238238888": {
       "name": "Jarl Rolandsson",
-      "age": 16
-    },
-    "238238889": {
-      "name": "Allan Falkrantz",
       "age": 16
     }
   },
@@ -175,5 +175,34 @@
       "date": "2026-12-29"
     }
   },
-  "released": {}
+  "released": {
+    "238238875": {
+      "name": "Jonathan Svanström",
+      "date": "2026-12-29"
+    },
+    "238238881": {
+      "name": "Robert Andreasson",
+      "date": "2026-12-29"
+    },
+    "238238883": {
+      "name": "Edvard Sandwall",
+      "date": "2026-12-29"
+    },
+    "238238885": {
+      "name": "Pål Walmarsson",
+      "date": "2026-12-29"
+    },
+    "238238886": {
+      "name": "Jonny Ahlfors",
+      "date": "2026-12-29"
+    },
+    "238238887": {
+      "name": "Martin Kjellqvist",
+      "date": "2026-12-29"
+    },
+    "238238889": {
+      "name": "Allan Falkrantz",
+      "date": "2026-12-29"
+    }
+  }
 }
