@@ -1,0 +1,15 @@
+<?xml version="1.0" ?>
+<SoccerTactics>
+	<Team tactics="wings" playstyle="offensive" aggression="normal" />
+	<Pos pos="normal" pid="p1" x="125" y="104" x1="9" y1="67" x2="9" y2="67" />
+	<Pos pos="normal" pid="p2" x="97" y="66" x1="126" y1="82" x2="123" y2="80" />
+	<Pos pos="normal" pid="p3" x="127" y="183" x1="128" y1="185" x2="128" y2="185" />
+	<Pos pos="normal" pid="p4" x="104" y="227" x1="104" y1="226" x2="104" y2="226" />
+	<Pos pos="normal" pid="p5" x="76" y="184" x1="80" y1="184" x2="80" y2="184" />
+	<Pos pos="goalie" pid="p6" x="103" y="315" x1="103" y1="315" x2="103" y2="315" />
+	<Pos pos="normal" pid="p7" x="102" y="144" x1="36" y1="116" x2="36" y2="116" />
+	<Pos pos="normal" pid="p8" x="57" y="227" x1="57" y1="226" x2="57" y2="226" />
+	<Pos pos="normal" pid="p9" x="12" y="217" x1="10" y1="226" x2="10" y2="226" />
+	<Pos pos="normal" pid="p10" x="196" y="216" x1="197" y1="226" x2="197" y2="226" />
+	<Pos pos="normal" pid="p11" x="151" y="227" x1="150" y1="227" x2="150" y2="227" />
+</SoccerTactics>
