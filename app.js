@@ -12,7 +12,7 @@ const GOAL = '<img class="goal" src="assets/goal.png" alt="mål" width="10" heig
 
 let data = null;
 let cupWins = 0; // från config.json, uppdateras för hand
-const state = { view: "oversikt", cat: "all", sort: { key: "points", dir: -1 }, open: null, tk: [{ i: -1, b: 0 }, { i: -1, b: 1 }, { i: -1, b: 2 }] };
+const state = { view: "oversikt", cat: "all", sort: { key: "points", dir: -1 }, open: null, tk: [{ i: -1, b: 0 }, { i: -1, b: 0 }, { i: -1, b: 0 }] };
 
 // ---------- Hjälpare ----------
 
