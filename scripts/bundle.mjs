@@ -44,6 +44,7 @@ await writeJSON("data/bundle.json", {
   sold,
   released,
   tactics,
+  tacticSquads: await readJSON("data/tactic_squads.json", []),
   matches,
 }, false);
 const n = (c) => matches.filter((m) => m.category === c).length;
