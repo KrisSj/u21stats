@@ -10,5 +10,6 @@
   "season_start": "2026-12-29",
   "cup_wins": 0,
   "stats_lookback_hours": 48,
-  "sales": {}
+  "sales": {},
+  "tactic_teams": [{ "id": 46272, "name": "Honung SK" }, { "id": 27191, "name": "Hockeysnubbarnas BK" }]
 }

@@ -12,7 +12,7 @@ const GOAL = '<img class="goal" src="assets/goal.png" alt="mål" width="10" heig
 
 let data = null;
 let cupWins = 0; // från config.json, uppdateras för hand
-const state = { view: "oversikt", cat: "all", sort: { key: "points", dir: -1 }, open: null, tk: [{ i: -1, b: 0 }, { i: -1, b: 0 }, { i: -1, b: 0 }] };
+const state = { view: "oversikt", cat: "all", sort: { key: "points", dir: -1 }, open: null, tk: [{ i: -1, b: 0 }, { i: -1, b: 0 }, { i: -1, b: 0 }], tkTeam: null };
 
 // ---------- Hjälpare ----------
 
@@ -356,8 +356,12 @@ const tkStyle = (t) => [TK_STYLE[t.tactics] ?? t.tactics, TK_STYLE[t.playstyle] 
 const tkSlots = (t, b) => t.players.map((p) => ({ key: p.key, gk: p.gk, x: p.b[b][0], y: p.b[b][1] }))
   .sort((u, v) => (v.gk - u.gk) || (v.y - u.y) || (u.x - v.x));
 
-// Elva spelare ur truppen i listans ordning (tröjnummer), utan skadade. Den första står i mål.
-const tkEleven = () => [...data.squad].sort((a, b) => (a.shirt ?? 999) - (b.shirt ?? 999)).filter((p) => !p.injury).slice(0, 11);
+// Lagen man kan skapa taktiker för, med sina truppar. Saknas de i datan används den egna U21-truppen.
+const tkTeams = () => (data.tacticSquads?.length ? data.tacticSquads : [{ id: data.team.id, name: data.team.name, players: data.squad }]);
+const tkSquad = () => tkTeams().find((t) => String(t.id) === String(state.tkTeam))?.players ?? [];
+
+// Elva spelare ur det valda lagets trupp i listans ordning (tröjnummer), utan skadade. Den första står i mål.
+const tkEleven = () => [...tkSquad()].sort((a, b) => (a.shirt ?? 999) - (b.shirt ?? 999)).filter((p) => !p.injury).slice(0, 11);
 
 function tkCombine() {
   const T = data.tactics, pk = state.tk;
@@ -411,12 +415,15 @@ function tacticsView() {
   const list = `<ul class="tk-list">${T.map((t) => `<li><span class="t">${esc(t.name)}</span><span class="m">${esc(tkStyle(t.team))}</span></li>`).join("")}</ul>`;
   if (!T.length) return `<div class="page tk"><section><div class="head"><h2>Sparade taktiker</h2></div><div class="tk-saved"><p class="empty">Inga taktiker sparade än.</p>${add}</div></section></div>`;
   // Inga taktiker är valda från början; den färdiga taktiken visas när alla tre tavlorna har en.
-  const ready = state.tk.every((p) => T[p.i]);
+  const teams = tkTeams(), team = teams.find((t) => String(t.id) === String(state.tkTeam));
+  const teamPick = `<div class="tk-team" role="group" aria-label="Lag">${teams.map((t) => `<button type="button" class="btn${team === t ? "" : " ghost"}" data-tkteam="${esc(t.id)}" aria-pressed="${team === t}">${esc(t.name ?? t.id)}</button>`).join("")}</div>`;
+  const ready = !!team && state.tk.every((p) => T[p.i]);
   const res = ready ? tkCombine() : null;
   const shown = (n) => (res ? res.players : T[state.tk[n].i] ? tkSlots(T[state.tk[n].i], state.tk[n].b).map((s, k) => ({ pos: s.gk ? "goalie" : "normal", player: tkEleven()[k], b: [s, s, s] })) : []);
   return `<div class="page tk">
-    <p class="lede">Välj en sparad taktik för varje taktiktavla. Sidan fyller i elva spelare ur dagens trupp, så den färdiga taktiken kan klistras in direkt i ManagerZone. Bara positioner; byten och andra regler görs i ManagerZone.</p>
-    <section><div class="head"><h2>Taktiktavlor</h2></div>
+    <p class="lede">Välj lag och sedan en sparad taktik för varje taktiktavla. Sidan fyller i elva spelare ur lagets trupp, så den färdiga taktiken kan klistras in direkt i ManagerZone. Bara positioner; byten och andra regler görs i ManagerZone.</p>
+    <section><div class="head"><h2>Lag</h2></div><p class="tk-q">Vilket lag gäller taktiken? Spelarna fylls i ur det lagets trupp.</p>${teamPick}</section>
+    ${team ? `    <section><div class="head"><h2>Taktiktavlor</h2></div>
       <div class="tk-boards">${state.tk.map((p, n) => `<div class="tk-board">
         <span class="bn">Tavla ${n + 1}</span>
         <div class="tk-pick"><select data-tk="${n}" data-f="i" aria-label="Taktik för tavla ${n + 1}"><option value="-1"${p.i < 0 ? " selected" : ""}>Välj taktik</option>${T.map((t, i) => `<option value="${i}"${i === p.i ? " selected" : ""}>${esc(t.name)}</option>`).join("")}</select>
@@ -430,12 +437,13 @@ function tacticsView() {
         <div><textarea id="tk-out" readonly aria-label="Färdig taktik som XML">${esc(tkXml(res))}</textarea>
           <div class="btns"><button class="btn" id="tk-copy" type="button">Kopiera</button><button class="btn ghost" id="tk-dl" type="button">Ladda ner .xml</button></div></div>
         <div><h4 class="cap">Kontroll</h4><ul class="tk-check">
-          <li><span class="ok">✓</span>Elva spelare ur dagens trupp, nummer ${res.players[0].player?.shirt ?? 1} i mål</li>
+          <li><span class="ok">✓</span>Elva spelare ur ${esc(team.name ?? "truppen")}, nummer ${res.players[0].player?.shirt ?? 1} i mål</li>
           <li><span class="ok">✓</span>Lagets inställningar från tavla 1: ${esc(tkStyle(res.team))}</li>
           ${res.warn.map((w) => `<li><span class="warn">!</span>${esc(w)}</li>`).join("")}</ul>
           <h4 class="cap">Spelarna i taktiken</h4><p class="tk-who">${res.players.map((p) => esc(p.player?.name ?? "–")).join(", ")}</p></div>
       </div>
     </section>` : `<section><div class="head"><h2>Färdig taktik</h2></div><p class="empty">Välj en taktik för alla tre tavlorna, så visas den färdiga taktiken här.</p></section>`}
+    ` : ""}
     <section><div class="head"><h2>Sparade taktiker</h2></div><div class="tk-saved">${list}${add}</div></section>
   </div>`;
 }
@@ -457,6 +465,12 @@ document.addEventListener("change", (e) => {
   const s = e.target.closest("select[data-tk]");
   if (!s) return;
   state.tk[+s.dataset.tk][s.dataset.f] = +s.value;
+  render();
+});
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-tkteam]");
+  if (!b) return;
+  state.tkTeam = b.dataset.tkteam;
   render();
 });
 document.addEventListener("submit", (e) => {

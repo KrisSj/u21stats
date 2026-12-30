@@ -128,6 +128,25 @@ for (const id of [...Object.keys(left), ...Object.keys(released)]) if (id in ros
 if (!useFixtures) await writeJSON("data/departures.json", { roster, left, released });
 
 await writeJSON("data/team.json", { ...team, currency, updated: now, source: useFixtures ? "fixtures" : "managerzone" });
+
+// Trupperna som taktiksidan fyller i spelare ur (config.tactic_teams). Bara id, namn, tröjnummer och skada behövs.
+// Det egna laget är redan hämtat; övriga lag hämtas här. Misslyckas en hämtning behålls förra körningens trupp.
+if (!useFixtures) {
+  const prevSquads = await readJSON("data/tactic_squads.json", []);
+  const squads = [];
+  for (const { id, name } of config.tactic_teams ?? [{ id: team_id }]) {
+    try {
+      const pl = String(id) === String(team_id) ? { teamName, players } : parsePlayers(await get(`${BASE}/xml/team_playerlist.php?sport_id=${sport_id}&team_id=${id}`));
+      if (!pl.players.length) throw new Error("tom trupp");
+      squads.push({ id, name: name ?? pl.teamName, players: pl.players.map(({ id, name, shirt, injury }) => ({ id, name, shirt, injury })) });
+    } catch (e) {
+      const old = prevSquads.find((s) => String(s.id) === String(id));
+      console.warn(`  trupp ${id}: kunde inte hämtas (${e.message})${old ? ", behåller förra" : ""}`);
+      if (old) squads.push(old);
+    }
+  }
+  await writeJSON("data/tactic_squads.json", squads);
+}
 await writeJSON("data/players.json", u21);
 await writeJSON("data/player_history.json", history, false);
 await writeJSON("data/matches.json", matches);
