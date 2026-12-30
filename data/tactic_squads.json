@@ -1,0 +1,566 @@
+[
+  {
+    "id": 46272,
+    "name": "Honung SK",
+    "players": [
+      {
+        "id": 236682910,
+        "name": "Sakarias Sjödin",
+        "shirt": 1,
+        "injury": null
+      },
+      {
+        "id": 234940399,
+        "name": "Anders Runeberg",
+        "shirt": 2,
+        "injury": null
+      },
+      {
+        "id": 235379026,
+        "name": "Mikael Brandin",
+        "shirt": 3,
+        "injury": null
+      },
+      {
+        "id": 234940338,
+        "name": "Magnus Termander",
+        "shirt": 4,
+        "injury": null
+      },
+      {
+        "id": 235761518,
+        "name": "Hugo Skålberg",
+        "shirt": 5,
+        "injury": null
+      },
+      {
+        "id": 234940470,
+        "name": "Andréas Hellström",
+        "shirt": 6,
+        "injury": null
+      },
+      {
+        "id": 235379027,
+        "name": "Elliot Åman",
+        "shirt": 7,
+        "injury": null
+      },
+      {
+        "id": 234940265,
+        "name": "Hudik Seabode",
+        "shirt": 8,
+        "injury": null
+      },
+      {
+        "id": 235723357,
+        "name": "Andy Sjögren",
+        "shirt": 9,
+        "injury": null
+      },
+      {
+        "id": 235671664,
+        "name": "Detlef í Lon Jacobsen",
+        "shirt": 10,
+        "injury": null
+      },
+      {
+        "id": 236602896,
+        "name": "Anders Jelm",
+        "shirt": 12,
+        "injury": null
+      },
+      {
+        "id": 234940249,
+        "name": "Aytuğ Včelák",
+        "shirt": 13,
+        "injury": null
+      },
+      {
+        "id": 235580638,
+        "name": "Harry Samuelsson",
+        "shirt": 14,
+        "injury": null
+      },
+      {
+        "id": 234940186,
+        "name": "Verner Hjälm",
+        "shirt": 15,
+        "injury": null
+      },
+      {
+        "id": 235482524,
+        "name": "Calle Kihlman",
+        "shirt": 16,
+        "injury": null
+      },
+      {
+        "id": 234940234,
+        "name": "Conny Lindblom",
+        "shirt": 17,
+        "injury": null
+      },
+      {
+        "id": 234440833,
+        "name": "Ási Brzęczyszczykiewicz",
+        "shirt": 18,
+        "injury": null
+      },
+      {
+        "id": 234594554,
+        "name": "Gabriel Lindqvist",
+        "shirt": 19,
+        "injury": null
+      },
+      {
+        "id": 236847230,
+        "name": "Marko Termander",
+        "shirt": 20,
+        "injury": null
+      },
+      {
+        "id": 237422796,
+        "name": "Håkan Hansson",
+        "shirt": 21,
+        "injury": null
+      },
+      {
+        "id": 235648758,
+        "name": "Nils Vidman",
+        "shirt": 22,
+        "injury": null
+      },
+      {
+        "id": 235604932,
+        "name": "Mattias Lindström",
+        "shirt": 25,
+        "injury": null
+      },
+      {
+        "id": 237499207,
+        "name": "Jörn Klintæus",
+        "shirt": 26,
+        "injury": null
+      },
+      {
+        "id": 237581675,
+        "name": "Per-Oskar Jansson",
+        "shirt": 29,
+        "injury": null
+      },
+      {
+        "id": 237648788,
+        "name": "Robert Forsberg",
+        "shirt": 30,
+        "injury": null
+      },
+      {
+        "id": 237790553,
+        "name": "Simon Persson",
+        "shirt": 40,
+        "injury": null
+      },
+      {
+        "id": 237790592,
+        "name": "Mattias Sandström",
+        "shirt": 41,
+        "injury": null
+      },
+      {
+        "id": 237790609,
+        "name": "Daniel Sjögren",
+        "shirt": 42,
+        "injury": null
+      },
+      {
+        "id": 237790618,
+        "name": "Jens-Ola Häger",
+        "shirt": 43,
+        "injury": null
+      },
+      {
+        "id": 237790646,
+        "name": "Kenneth Stenberg",
+        "shirt": 44,
+        "injury": null
+      },
+      {
+        "id": 238238880,
+        "name": "Erling Gustafsson",
+        "shirt": 45,
+        "injury": null
+      },
+      {
+        "id": 237790653,
+        "name": "Robert Bäck",
+        "shirt": 46,
+        "injury": null
+      },
+      {
+        "id": 238238874,
+        "name": "Sven-Edvin Kielstedt",
+        "shirt": 47,
+        "injury": null
+      },
+      {
+        "id": 237790523,
+        "name": "Lennart Ståhlman",
+        "shirt": 48,
+        "injury": null
+      },
+      {
+        "id": 238238876,
+        "name": "Arvid Ivarsson",
+        "shirt": 49,
+        "injury": null
+      },
+      {
+        "id": 238238884,
+        "name": "Arne Ahlfors",
+        "shirt": 50,
+        "injury": null
+      },
+      {
+        "id": 238238879,
+        "name": "Åke Ödmann",
+        "shirt": 51,
+        "injury": null
+      },
+      {
+        "id": 238238877,
+        "name": "Emanuel Nordström",
+        "shirt": 52,
+        "injury": null
+      },
+      {
+        "id": 238238878,
+        "name": "Frans Nordlund",
+        "shirt": 53,
+        "injury": null
+      },
+      {
+        "id": 238238882,
+        "name": "Mark Bengtsson",
+        "shirt": 54,
+        "injury": null
+      },
+      {
+        "id": 238238888,
+        "name": "Jarl Rolandsson",
+        "shirt": 55,
+        "injury": null
+      }
+    ]
+  },
+  {
+    "id": 27191,
+    "name": "Hockeysnubbarnas BK",
+    "players": [
+      {
+        "id": 226354301,
+        "name": "Fredrik Bäckström",
+        "shirt": 1,
+        "injury": null
+      },
+      {
+        "id": 226160658,
+        "name": "Paco Murillo",
+        "shirt": 2,
+        "injury": null
+      },
+      {
+        "id": 226190640,
+        "name": "Arman Wallin",
+        "shirt": 3,
+        "injury": null
+      },
+      {
+        "id": 227902461,
+        "name": "Elof Hedbom",
+        "shirt": 4,
+        "injury": null
+      },
+      {
+        "id": 228207892,
+        "name": "Håkan Tinglöf",
+        "shirt": 5,
+        "injury": null
+      },
+      {
+        "id": 232010961,
+        "name": "Brian Ahlén",
+        "shirt": 6,
+        "injury": null
+      },
+      {
+        "id": 227135336,
+        "name": "Zhang Ke Hui",
+        "shirt": 7,
+        "injury": null
+      },
+      {
+        "id": 225413106,
+        "name": "Baybars Yılmaz",
+        "shirt": 8,
+        "injury": null
+      },
+      {
+        "id": 226005778,
+        "name": "Niklas Norberg",
+        "shirt": 9,
+        "injury": null
+      },
+      {
+        "id": 225361794,
+        "name": "Tobias Ahlkvist",
+        "shirt": 10,
+        "injury": null
+      },
+      {
+        "id": 224425780,
+        "name": "Rodrygo Goes",
+        "shirt": 11,
+        "injury": null
+      },
+      {
+        "id": 228253222,
+        "name": "Ingvar Mikkelsen",
+        "shirt": 12,
+        "injury": null
+      },
+      {
+        "id": 227072165,
+        "name": "Andreas Huri",
+        "shirt": 13,
+        "injury": null
+      },
+      {
+        "id": 225465805,
+        "name": "Nicanor Iraido",
+        "shirt": 14,
+        "injury": null
+      },
+      {
+        "id": 226536178,
+        "name": "Jiang Zhan Jun",
+        "shirt": 15,
+        "injury": null
+      },
+      {
+        "id": 232954962,
+        "name": "Marcus Kjellqvist",
+        "shirt": 17,
+        "injury": null
+      },
+      {
+        "id": 228012052,
+        "name": "Fred Söderlund",
+        "shirt": 19,
+        "injury": null
+      },
+      {
+        "id": 230053232,
+        "name": "Eddie Kråk",
+        "shirt": 146,
+        "injury": null
+      },
+      {
+        "id": 235674715,
+        "name": "Hokky Bøll",
+        "shirt": 176,
+        "injury": null
+      },
+      {
+        "id": 236684641,
+        "name": "Wiktor Lundgren",
+        "shirt": 179,
+        "injury": null
+      },
+      {
+        "id": 236685033,
+        "name": "Casper Lekberg",
+        "shirt": 180,
+        "injury": null
+      },
+      {
+        "id": 237651523,
+        "name": "Sixten Hammarström",
+        "shirt": 181,
+        "injury": null
+      },
+      {
+        "id": 234685400,
+        "name": "André Lindholm",
+        "shirt": 182,
+        "injury": null
+      },
+      {
+        "id": 236679901,
+        "name": "Claes Sandström",
+        "shirt": 183,
+        "injury": null
+      },
+      {
+        "id": 234791478,
+        "name": "Esbjörn Fribäck",
+        "shirt": 184,
+        "injury": null
+      },
+      {
+        "id": 235724560,
+        "name": "Jörgen Wik",
+        "shirt": 188,
+        "injury": null
+      },
+      {
+        "id": 237600603,
+        "name": "Jerry Källberg",
+        "shirt": 189,
+        "injury": null
+      },
+      {
+        "id": 233068539,
+        "name": "Hokky Sundin",
+        "shirt": 190,
+        "injury": null
+      },
+      {
+        "id": 234709850,
+        "name": "Stefan Skoglund",
+        "shirt": 191,
+        "injury": null
+      },
+      {
+        "id": 234662339,
+        "name": "Malte Billock",
+        "shirt": 193,
+        "injury": null
+      },
+      {
+        "id": 236684993,
+        "name": "Axel Wall",
+        "shirt": 195,
+        "injury": null
+      },
+      {
+        "id": 236670532,
+        "name": "Freddie Bruse",
+        "shirt": 196,
+        "injury": null
+      },
+      {
+        "id": 236575110,
+        "name": "Dan Åkerman",
+        "shirt": 197,
+        "injury": null
+      },
+      {
+        "id": 237635484,
+        "name": "Markus Linberg",
+        "shirt": 198,
+        "injury": null
+      },
+      {
+        "id": 235368891,
+        "name": "Hokky Goalkeeper K",
+        "shirt": 200,
+        "injury": null
+      },
+      {
+        "id": 235368892,
+        "name": "Hokky Head",
+        "shirt": 201,
+        "injury": null
+      },
+      {
+        "id": 237627632,
+        "name": "Elliot Svensson",
+        "shirt": 202,
+        "injury": null
+      },
+      {
+        "id": 235368894,
+        "name": "Verner Lindberg",
+        "shirt": 203,
+        "injury": null
+      },
+      {
+        "id": 237468820,
+        "name": "Jens-Erik Holmberg",
+        "shirt": 204,
+        "injury": null
+      },
+      {
+        "id": 237519162,
+        "name": "Elof Västerstrand",
+        "shirt": 205,
+        "injury": null
+      },
+      {
+        "id": 237539544,
+        "name": "Ingmar Frisck",
+        "shirt": 206,
+        "injury": null
+      },
+      {
+        "id": 237633800,
+        "name": "Sven-Olof Hård",
+        "shirt": 207,
+        "injury": null
+      },
+      {
+        "id": 237281683,
+        "name": "Claes Holm",
+        "shirt": 208,
+        "injury": null
+      },
+      {
+        "id": 237281684,
+        "name": "Tobias Bivall",
+        "shirt": 209,
+        "injury": null
+      },
+      {
+        "id": 237538321,
+        "name": "Kennet Hellqvist",
+        "shirt": 210,
+        "injury": null
+      },
+      {
+        "id": 237442223,
+        "name": "Torbjörn Överman",
+        "shirt": 211,
+        "injury": null
+      },
+      {
+        "id": 238228683,
+        "name": "Marcus Springfält",
+        "shirt": 212,
+        "injury": null
+      },
+      {
+        "id": 237790580,
+        "name": "Timmy Wallgren",
+        "shirt": 213,
+        "injury": null
+      },
+      {
+        "id": 238228685,
+        "name": "Rickard Vall",
+        "shirt": 214,
+        "injury": null
+      },
+      {
+        "id": 237790573,
+        "name": "Malcolm Liljeström",
+        "shirt": 215,
+        "injury": null
+      },
+      {
+        "id": 238228687,
+        "name": "Adam Wållander",
+        "shirt": 216,
+        "injury": null
+      }
+    ]
+  }
+]
