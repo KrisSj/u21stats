@@ -36,6 +36,10 @@
       "name": "Andréas Hellström",
       "age": 19
     },
+    "235368891": {
+      "name": "Hokky Goalkeeper K",
+      "age": 19
+    },
     "235379026": {
       "name": "Mikael Brandin",
       "age": 19
@@ -52,8 +56,8 @@
       "name": "Harry Samuelsson",
       "age": 19
     },
-    "235604932": {
-      "name": "Mattias Lindström",
+    "235593530": {
+      "name": "Javier Gauargi",
       "age": 19
     },
     "235648758": {
@@ -173,6 +177,10 @@
     "234440832": {
       "name": "Xavier Angel Poe",
       "date": "2026-12-29"
+    },
+    "235604932": {
+      "name": "Mattias Lindström",
+      "date": "2027-01-01"
     }
   },
   "released": {

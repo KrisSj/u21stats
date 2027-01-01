@@ -150,6 +150,21 @@
     "junior": false
   },
   {
+    "id": 235593530,
+    "name": "Javier Gauargi",
+    "shirt": 11,
+    "age": 19,
+    "birthSeason": 82,
+    "height": 184,
+    "weight": 85,
+    "country": "ar",
+    "value": 2792832,
+    "salary": 72530,
+    "injury": null,
+    "injuryDays": null,
+    "junior": false
+  },
+  {
     "id": 236602896,
     "name": "Anders Jelm",
     "shirt": 12,
@@ -315,16 +330,16 @@
     "junior": false
   },
   {
-    "id": 235604932,
-    "name": "Mattias Lindström",
+    "id": 235368891,
+    "name": "Hokky Goalkeeper K",
     "shirt": 25,
     "age": 19,
     "birthSeason": 82,
-    "height": 163,
-    "weight": 72,
+    "height": 195,
+    "weight": 95,
     "country": "se",
-    "value": 3505927,
-    "salary": 50994,
+    "value": 6124896,
+    "salary": 66810,
     "injury": null,
     "injuryDays": null,
     "junior": false

@@ -64,6 +64,12 @@
         "injury": null
       },
       {
+        "id": 235593530,
+        "name": "Javier Gauargi",
+        "shirt": 11,
+        "injury": null
+      },
+      {
         "id": 236602896,
         "name": "Anders Jelm",
         "shirt": 12,
@@ -130,8 +136,8 @@
         "injury": null
       },
       {
-        "id": 235604932,
-        "name": "Mattias Lindström",
+        "id": 235368891,
+        "name": "Hokky Goalkeeper K",
         "shirt": 25,
         "injury": null
       },
@@ -457,12 +463,6 @@
         "id": 237635484,
         "name": "Markus Linberg",
         "shirt": 198,
-        "injury": null
-      },
-      {
-        "id": 235368891,
-        "name": "Hokky Goalkeeper K",
-        "shirt": 200,
         "injury": null
       },
       {
