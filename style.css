@@ -54,7 +54,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .res.V { background: var(--navy); color: var(--paper); }
 .res.F { background: var(--paper); border: 1.5px solid var(--navy); color: var(--navy); }
 .res.O { background: var(--cream); color: var(--navy); }
-.res.K { border: 1.5px dashed var(--navy-3); }
+.res.K { border: 1.5px dashed var(--navy-3); background: var(--cream); color: var(--navy); }
 
 /* Rubrikresultatet */
 .hero { background: var(--cream); margin-top: 36px; padding: 40px 0 36px; position: relative; }

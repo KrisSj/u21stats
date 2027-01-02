@@ -33,6 +33,10 @@ const CAT_SHORT = { serie: "Serien", vl: "World League", cup: "Cup" };
 const CAT_LONG = { serie: "U21-serien", vl: "U21 World League", cup: "U21-cuper" };
 const comp = (m) => (m.category === "cup" ? esc(m.typeName ?? "U21-cup") : `${CAT_LONG[m.category]}, ${esc(m.typeName)}`);
 const res = (r) => `<span class="res ${r}" title="${RES_TEXT[r]}">${r === "K" ? "" : r}</span>`;
+// Kommande match: ett hus för hemma, en pil för borta.
+const HOUSE = `<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5V13h-3.5V9.5h-4V13H2.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
+const AWAY = `<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const resUpcoming = (m) => `<span class="res K" title="Kommande, ${m.home ? "hemma" : "borta"}">${m.home ? HOUSE : AWAY}</span>`;
 const resOf = (m) => (m.played ? m.result : "K");
 const us = (m) => m.info?.teams?.find((t) => t.id === data.team.id);
 const NAME = () => "Honung SK";
@@ -97,7 +101,7 @@ const crest = (id, cls = "") => `<img class="crest ${cls}" src="data/badges/${id
 
 function row(m, withCrest = false, kick = false) {
   const r = resOf(m);
-  return `<div class="row ${r}${withCrest ? " has-crest" : ""}">${res(r)}<span class="d">${day(m.date)}</span>${withCrest ? crest(m.opponentId) : ""}
+  return `<div class="row ${r}${withCrest ? " has-crest" : ""}">${r === "K" ? resUpcoming(m) : res(r)}<span class="d">${day(m.date)}</span>${withCrest ? crest(m.opponentId) : ""}
     <span class="o">${esc(m.opponent)}<small>${m.home ? "hemma" : "borta"}</small></span>
     <span class="c">${CAT_SHORT[m.category] ?? "Cup"}</span>
     <span class="r num">${m.played ? `${m.goalsFor}–${m.goalsAgainst}` : kick ? `<span class="kick">${m.date.slice(11, 16)}</span>` : "kommande"}</span></div>`;
