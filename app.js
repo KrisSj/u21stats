@@ -426,8 +426,7 @@ function tacticsView() {
     ${team ? `    <section><div class="head"><h2>Taktiktavlor</h2></div>
       <div class="tk-boards">${state.tk.map((p, n) => `<div class="tk-board">
         <span class="bn">Tavla ${n + 1}</span>
-        <div class="tk-pick"><select data-tk="${n}" data-f="i" aria-label="Taktik för tavla ${n + 1}"><option value="-1"${p.i < 0 ? " selected" : ""}>Välj taktik</option>${T.map((t, i) => `<option value="${i}"${i === p.i ? " selected" : ""}>${esc(t.name)}</option>`).join("")}</select>
-        <select data-tk="${n}" data-f="b" aria-label="Vilken tavla ur taktiken">${[0, 1, 2].map((b) => `<option value="${b}"${b === p.b ? " selected" : ""}>Tavla ${b + 1}</option>`).join("")}</select></div>
+        <div class="tk-pick"><select data-tk="${n}" data-f="i" aria-label="Taktik för tavla ${n + 1}"><option value="-1"${p.i < 0 ? " selected" : ""}>Välj taktik</option>${T.map((t, i) => `<option value="${i}"${i === p.i ? " selected" : ""}>${esc(t.name)}</option>`).join("")}</select></div>
         ${tkPitch(shown(n), res ? n : 0, !!res && n > 0)}
         ${n && res ? '<p class="src">Streckad ring = var spelaren stod på tavlan innan.</p>' : ""}
       </div>`).join("")}</div>
@@ -448,7 +447,7 @@ function tacticsView() {
   </div>`;
 }
 
-// Den sparade filen: lagets inställningar och de elva positionerna, utan spelar-id.
+// Den sparade filen: lagets inställningar och de elva positionerna på taktikens första tavla (x, y), utan spelar-id.
 function tkStrip(xml) {
   const doc = new DOMParser().parseFromString(xml.trim(), "text/xml");
   const root = doc.querySelector("SoccerTactics");
@@ -458,7 +457,7 @@ function tkStrip(xml) {
   const t = root.querySelector("Team");
   const at = (e, ks) => ks.filter((k) => e?.hasAttribute(k)).map((k) => `${k}="${esc(e.getAttribute(k))}"`).join(" ");
   return `<?xml version="1.0" ?>\n<SoccerTactics>\n\t<Team ${at(t, ["tactics", "playstyle", "aggression"])} />\n` +
-    pos.map((e, k) => `\t<Pos ${at(e, ["pos"])} pid="p${k + 1}" ${at(e, ["x", "y", "x1", "y1", "x2", "y2"])} />`).join("\n") + "\n</SoccerTactics>\n";
+    pos.map((e, k) => `\t<Pos ${at(e, ["pos"])} pid="p${k + 1}" ${at(e, ["x", "y"])} />`).join("\n") + "\n</SoccerTactics>\n";
 }
 
 document.addEventListener("change", (e) => {
